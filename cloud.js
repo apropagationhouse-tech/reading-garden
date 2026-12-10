@@ -1,7 +1,7 @@
 /* Account and syncing. Gives the app the small "db" it expects, kept in the owner's own Supabase project. */
 (() => {
   const C = window.GARDEN || {}, on = !!(C.url && C.key && window.supabase);
-  const PARTS = ['meta', 'books', 'series', 'tbr', 'quotes', 'club', 'sess', 'days'], KEY = 'reading-tracker-2027', UID = 'garden-uid';
+  const PARTS = ['meta', 'books', 'series', 'tbr', 'quotes', 'club', 'journal', 'sess', 'days'], KEY = 'reading-tracker-2027', UID = 'garden-uid';
   const ls = { get: k => { try { return localStorage.getItem(k) } catch (e) { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch (e) {} }, del: k => { try { localStorage.removeItem(k) } catch (e) {} } };
   const sb = on ? window.supabase.createClient(C.url, C.key, { auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true } }) : null;
   const cache = new Map(), seen = new Map(), subs = new Map();
@@ -53,7 +53,7 @@
   const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch), alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let dev = ls.get('garden-dev'); if (!dev) { dev = Math.random().toString(36).slice(2, 9); ls.set('garden-dev', dev) }
-  window.Cloud = { seen: (p, rev) => rev > (seen.get(p) || 0) && !!seen.set(p, rev), on, dev, ios, alone, name: /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'iPad' : /Android/.test(ua) ? 'phone' : 'computer',
+  window.Cloud = { rpc: async (f, a) => { if (!sb || !uid) throw new Error('Sign in first.'); const { data, error } = await sb.rpc(f, a || {}); if (error) throw error; return data }, url: C.url, key: C.key, seen: (p, rev) => rev > (seen.get(p) || 0) && !!seen.set(p, rev), on, dev, ios, alone, name: /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'iPad' : /Android/.test(ua) ? 'phone' : 'computer',
     get user() { return uid },
     signIn: () => gate('in'),
     signOut: async () => { await sb.auth.signOut({ scope: 'local' }); ls.del(KEY); ls.del(UID); location.reload() } };
