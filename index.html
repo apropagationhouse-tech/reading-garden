@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reading Garden</title>
+<meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reading Garden"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f6f3ea">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css"></head><body data-r="home">
+
+<header class="top"><div class="wrap">
+ <div class="hd"><div><h1>My 2027 propagation bench</h1><p id="sub">Every book you finish takes root here. Taller stems mean more pages; more leaves mean a higher rating.</p></div>
+ <div class="hdr"><div class="hdb"><a class="btn sm" href="#help">Help</a></div><a class="goal" href="#stats" aria-label="See your year"><b id="gnum">0</b><span>of <span id="ggoal">52</span> books<br><span class="save" id="savestat"></span></span></a></div></div>
+ <div class="meter" aria-hidden="true"><i id="gbar" style="width:0"></i></div>
+ <div class="bench" id="bench"><div class="sky" id="sky" aria-hidden="true"></div><div class="shelf" id="shelf"></div></div>
+</div></header>
+
+<div class="shellx"><nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
+<main><div class="wrap" id="view"></div></main></div>
+
+<div id="vines" aria-hidden="true"></div>
+<div id="gfin" role="dialog" aria-modal="true" aria-labelledby="gft"></div>
+<div class="joy" id="joy" role="dialog" aria-modal="true" aria-labelledby="joyt"></div>
+<a id="tmchip" href="#days"></a>
+<div class="toast" id="toast" role="status"><span id="tmsg"></span><button id="undo">Undo</button></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ft"><div class="sheet" id="sheet"></div></div>
+<datalist id="dl-pub"></datalist><datalist id="dl-series"></datalist><datalist id="dl-author"></datalist>
+
+<script src="config.js"></script><script src="supabase.js"></script><script src="cloud.js"></script><script src="app.js"></script></body></html>
