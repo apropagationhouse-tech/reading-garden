@@ -33,22 +33,40 @@ const b0 = G.bigFlower;
 G.bigFlower = (b, g) => plate(b, num(g));
 function num(v) { const n = parseFloat(v); return isFinite(n) ? n : 0 }
 
-/* play the calendula forward from where it was to where it is now */
+/* play the calendula forward from where it was to where it is now.
+   Round 8: it also grows from bud the first time the garden opens each day, it waits until a frame
+   is ready before choosing one (it used to show the bud by mistake), and when a phone won't play
+   video (iPhone Low Power Mode) it steps through the painted frames instead. */
+const today = () => new Date().toDateString();
+function steps(v, from, to, D) {
+  const a = lvl(from), z = lvl(to); let i = a;
+  const step = () => { v.poster = 'art7/bloom-' + i + '.jpg'; if (v.readyState >= 2) { try { v.currentTime = Math.min(D - .05, i / 10 * D) } catch (e) {} } if (i < z) { i++; setTimeout(step, 170) } else { try { v.currentTime = Math.min(D - .05, to * D) } catch (e) {} } };
+  step();
+}
 function wake() {
   document.querySelectorAll('.r7-anim').forEach(el => {
     const v = el.querySelector('video'); if (!v || v.dataset.on) return; v.dataset.on = 1;
-    const id = el.dataset.b, g = num(el.dataset.g), key = 'r7g-' + id, was = ls.get(key) == null ? g : num(ls.get(key));
-    ls.set(key, String(g));
+    const id = el.dataset.b, g = num(el.dataset.g), key = 'r7g-' + id, dk = 'r7d-' + id;
+    let was = ls.get(key) == null ? g : num(ls.get(key));
+    if (!still && ls.get(dk) !== today() && g > .02) was = Math.min(was, 0);
+    ls.set(key, String(g)); ls.set(dk, today());
+    const D0 = 5.16, at = t => { try { v.currentTime = t } catch (e) {} };
+    const settle = to => { at(to); v.addEventListener('seeked', () => { if (Math.abs(v.currentTime - to) > .2) at(to) }, { once: true }) };
     const go = () => {
-      const D = v.duration || 5.16, to = Math.min(D - .05, g * D);
-      if (still || g <= was + .001) { try { v.currentTime = to } catch (e) {} return }
-      try { v.currentTime = Math.max(0, was * D) } catch (e) {}
-      el.classList.add('r7-grow');
-      v.play().catch(() => { try { v.currentTime = to } catch (e) {} });
-      const tick = () => { if (v.currentTime >= to || v.paused) { v.pause(); el.classList.remove('r7-grow'); return } requestAnimationFrame(tick) };
-      requestAnimationFrame(tick);
+      const D = v.duration || D0, to = Math.min(D - .05, g * D);
+      if (still || g <= was + .001) { settle(to); return }
+      at(Math.max(0, was * D)); el.classList.add('r7-grow');
+      const end = () => { v.pause(); el.classList.remove('r7-grow'); settle(to) };
+      const tick = () => { if (v.currentTime >= to - .02 || v.paused) { end(); return } requestAnimationFrame(tick) };
+      v.play().then(() => requestAnimationFrame(tick)).catch(() => { el.classList.remove('r7-grow'); steps(v, was, g, D) });
     };
-    if (v.readyState >= 1) go(); else v.addEventListener('loadedmetadata', go, { once: true });
+    let done = false; const once = () => { if (done) return; done = true; go() };
+    if (v.readyState >= 2) once(); else {
+      v.addEventListener('loadeddata', once, { once: true }); v.addEventListener('canplay', once, { once: true });
+      v.addEventListener('error', () => { if (!done) { done = true; if (!still && g > was + .001) steps(v, was, g, D0) } }, { once: true });
+      /* iPhones may load nothing until asked: a quick play and pause wakes the first frame */
+      setTimeout(() => { if (done || v.readyState >= 2) return; v.play().then(() => { v.pause(); once() }).catch(() => { if (!done) { done = true; if (!still && g > was + .001) steps(v, was, g, D0); else v.poster = 'art7/bloom-' + lvl(g) + '.jpg' } }) }, 1500);
+    }
   });
 }
 /* a tap on the flower: a little breath of light, and the bloom replays its last moment */

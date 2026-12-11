@@ -1,0 +1,43 @@
+READING GARDEN · ROUND 9: TIDIER AND LIGHTER · December 11, 2026
+
+This zip includes everything from Round 8, so you can upload just this one.
+
+HOW TO INSTALL
+1. Copy the files in this zip into your app folder (the GitHub repo), replacing the old ones.
+2. Delete these ten old stylesheets from the repo. They're all inside garden.css now:
+   style.css, round4.css, polish.css, watercolor.css, round5.css, garden-look.css,
+   round6.css, round6-keepsakes.css, round7.css, round8.css
+   (Leaving them does no harm, since nothing loads them. Deleting just keeps the folder tidy.)
+3. If you haven't yet, run round8-social.sql once in Supabase > SQL Editor > New query > paste > Run.
+4. Phones pick up the new version on their next open.
+
+WHAT CHANGED
+1. Book club tabs: Picks, Club night, Friends and Messages now fit on a phone.
+   Calendar opens from a button at the top of Picks.
+2. More menu: three entries become one, and two become one.
+   - "Your year" opens Your year, with a switch at the top for Months and Harvest.
+   - "Bouquets and pressed flowers" opens Bouquets, with a switch for Pressed flowers.
+   The Look back page shrinks the same way. Every page is still there.
+3. First open is lighter.
+   - The star-chart code loads after the garden is showing, not before. Night pages wait for it if they're opened first.
+   - The calendula video went from 536 KB to 324 KB at the same size and look. It also has more
+     keyframes, so jumping to a growth stage is quicker.
+   - Ten stylesheet downloads became one.
+   On a slow phone connection (tested at 1.6 Mbps with gzip like GitHub Pages), the garden showed in about
+   4.7 seconds, down from about 5.8 seconds with Round 8.
+4. Style files: all ten are merged into garden.css, in the same order, with a heading before each part.
+   It looks exactly the same. A later round can clear out the rules that override one another.
+
+HOW IT WAS CHECKED
+Headless browser at phone, iPad and Mac sizes with demo data: Garden, Book club (signed out and with pretend
+friends), Calendar, More, Your year, Months, Harvest, Bouquets, Pressed flowers, Night, Chart, Journal and
+Look back. No script errors, and every row of tabs fits.
+
+NOT TESTED
+A real phone, real accounts, and offline use after the update.
+
+HOOKS (for later rounds)
+- index.html: one stylesheet (garden.css); astronomy.js removed from the page (round9.js loads it); round9.js last.
+- sw.js: cache garden-r9-20261211; lists garden.css and round9.js, keeps astronomy.js for offline.
+- app.js: Calendar removed from the Book club tab list (one line, in render).
+- round9.js: groups for the More menu, the Picks calendar button, and the star-chart loader.

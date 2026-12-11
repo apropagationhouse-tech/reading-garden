@@ -1,0 +1,73 @@
+READING GARDEN · ROUND 8: FRIENDS · December 11, 2026
+
+Built on top of your GitHub copy as it stood this morning (the "complete app" with Round 7, the Ace look).
+Round 7 was already taken by the Ace look, so this round is called Round 8.
+
+HOW TO INSTALL
+1. Copy the files in this zip into your app folder (the GitHub repo), replacing the old ones:
+   index.html, sw.js, round6-keepsakes.js, round7.js, round8.js, round8.css.
+   Keep your own config.js and everything else.
+2. Run round8-social.sql once in Supabase > SQL Editor > New query > paste > Run.
+   It only adds new tables and functions. Your book clubs, messages and gardens stay as they are.
+   It is safe to run again.
+3. Phones pick up the new version on their next open (the offline cache name changed).
+
+Until step 2 is done, Book club > Friends looks the same as before, and nothing breaks.
+
+WHERE TO FIND IT
+Book club > Friends and Book club > Messages. You have to be signed in.
+(This is why you didn't see messaging and video before: they only showed on Book club > Friends,
+only when signed in and already in a club garden.)
+
+WHAT'S NEW
+1. Friends
+   - Choose a username and the name friends see.
+   - Find someone by username, or share your invite link. Opening the link asks to add you.
+   - Accept or say not now to requests. Remove, block or report from a friend's More button.
+   - Blocked people can't find you, see you or write to you.
+2. Here now: a green dot shows which friends have the app open. "Appear offline" hides you.
+3. What friends see: everything is off until each reader turns it on.
+   - My current book and how far I've read
+   - My garden, so friends can visit (a read-only peek, plus "leave a little note")
+   - Books I start and finish, in the friends feed
+   Turning one off removes what was shared.
+4. Messages between two friends, arriving live.
+   - Send a quote from your quote bank as a seed.
+   - Leave a note for a page: it stays closed until they reach that page, so nothing gets spoiled.
+   - Video call: one tap opens a free Jitsi room and sends your friend the link.
+     The first person into a Jitsi room may be asked to sign in (Google, GitHub or Facebook). That's Jitsi's rule.
+   - A red dot on Book club and a count on Messages show what's new.
+5. More than one book club garden. Switch between them, or start or join another (up to 12).
+   Club talk and the club video call stay as they were, for the garden that's open.
+6. Garden page lettering: green ink, gilded with gold. Evening uses a pale green with a gold glow.
+7. The bloom animation
+   - Fixed: on first open it often showed the bud instead of the right stage.
+   - It now grows from bud the first time you open the garden each day, then holds still.
+   - When an iPhone won't play video (Low Power Mode), it steps through the painted stages instead.
+   - "Reduce Motion" in iPhone settings still keeps it still, on purpose.
+8. Keepsake prints: under Make a keepsake, "Picture" lets you use your own photo or painting
+   instead of the day's art. It stays on the device and isn't uploaded anywhere.
+9. Pressed flowers and Bouquets each have an "About" section explaining what's on them.
+
+SAFETY AND PRIVACY
+- Row Level Security is on for every new table. The app reaches them only through checked functions.
+- You can only message, visit or see friends. Limits stop floods of requests, messages and reports.
+- Reports go to the rg_reports table in Supabase (Table Editor) for you to read.
+
+HOW IT WAS CHECKED
+- The SQL was run twice on a local copy of your Supabase setup and tested as three pretend readers:
+  asking, accepting, messaging, visiting, the feed, blocking, reporting, two club gardens, and a stranger
+  or signed-out person being refused.
+- The app was opened in a headless browser at phone, iPad and Mac sizes with demo data and pretend
+  friends: no script errors. Screenshots are in screenshots/.
+
+NOT TESTED
+- Real accounts on your Supabase, live message delivery between two phones, and a real Jitsi call.
+- A real iPhone in Low Power Mode (the fallback was written for it, not tried on one).
+
+HOOKS (for later rounds)
+- index.html: round8.css after round7.css; round8.js last.
+- sw.js: cache garden-r8-20261211, plus round8 files.
+- round6-keepsakes.js artCanvas(): asks window.RG8.ownCanvas() first for the uploaded picture.
+- round7.js wake(): rewritten (see its comment).
+- round8.js wraps V.friends (keeps the old page underneath), V.press and V.bouquet, and adds routes msgs and visit.

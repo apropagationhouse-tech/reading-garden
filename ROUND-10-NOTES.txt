@@ -1,0 +1,105 @@
+READING GARDEN · ROUND 10: THE 30 WISHES · December 11, 2026
+
+This zip includes everything from Rounds 8 and 9, so you can upload just this one.
+
+HOW TO INSTALL
+1. Copy the files in this zip into your app folder (the GitHub repo), replacing the old ones.
+   round10.js is new. index.html, sw.js, app.js, round8.js and garden.css changed.
+2. If you haven't yet, run round8-social.sql once in Supabase > SQL Editor > New query > paste > Run.
+3. Then run round10.sql the same way. It is safe to run twice.
+   It adds: book tips between friends, chapter talk for book clubs, and a reply and screenshot
+   column on feedback. Everything new is private, with row level security on.
+4. Phones pick up the new version on their next open.
+Everything that doesn't need a friend works even before you run round10.sql.
+
+WHERE THINGS ARE
+- Garden page: a new Today panel under the garden, the companion, and real weather.
+- Reading diary: rest day, reading sounds and the one-line diary.
+- Book editor: a "Mood and pace" section before Ratings. Content notes, Cast list and Private
+  are under More details. Below the form: petals, rereads, a pairing, library and Send to a friend.
+- Seeds: tips from friends at the top, and links to Pick by mood and the Comfort shelf.
+- More > Little extras: Pick by mood, Comfort shelf, Word bank, A shared bed, Year recap,
+  Best reading times and What's new.
+- Settings > Little extras: daily goal, companion, library, town, wind-down, text size,
+  and the private check-in switches.
+
+THE 30 WISHES
+1. Mood and pace tags: pick up to 3 moods and a pace on any book or seed. Pick by mood finds seeds first.
+2. Rest days: in the Reading diary, mark today a rest day. One rest day in any 7 keeps the streak.
+3. Quick check-in: energy, mood and sleep on the Today panel, once a day, with "Not today".
+4. Garden companion: a hedgehog by default (or a bee, a wren, or none), with a name you choose.
+   It grows with books read and your streak, and gets a flower crown later. Tap it to say hello.
+5. What's new: a short line on the Garden page after an update, and a What's new page.
+   When you mark someone's feedback built (see below), they see it as "Planted".
+6. Finish date: the Today panel guesses when you'll finish each book you're reading,
+   from the pages you logged in the last 14 days.
+7. Reading sounds: rain, a creek or a fire, made on the phone, so nothing downloads.
+8. Chapter talk: in Club night, notes are tied to a chapter. You only see notes up to the
+   chapter you're on, and it says how many are waiting further on.
+9. Today's goal: pages or minutes per day, set in Settings, shown as a ring on the Today panel.
+10. Cast list: a box under More details for characters.
+11. Word bank: save a word, its meaning and the sentence, with a dictionary link.
+12. Rereads: "Start a reread" keeps the old finish date and ratings, and shows how they changed.
+13. Library button: WorldCat by default, which finds nearby libraries. Choose Libby in Settings
+    and type your library's Libby name to search there instead.
+14. Content notes: pick from a list on each book. Friends see them when they visit your garden.
+15. Half petals: the rating already took half points (tap a number twice). The overall rating now
+    shows as petals, including part-filled ones.
+16. Year recap: a tall picture of your year to send with the phone's share button, or download.
+17. Cycle-aware goals: off by default. When on, the daily goal halves on inner winter days in
+    the Moon room, and the comfort shelf is offered.
+18. Comfort shelf: books tagged Comfort read, Would reread, Cozy or Hopeful, or rated highly.
+    The Today panel offers it on gentle days (low energy, tired, sad, anxious, little sleep).
+19. Best reading times: when you read most, by time of day, and against your check-ins.
+20. Private books: tick Private on a book and friends never see it, in the feed or your garden.
+21. Wind-down hour: set a time in Settings. The garden warms and dims for 4 hours, and a small
+    card suggests one more chapter, then rest.
+22. One-line diary: "Today in a line" on the Today panel, saved with that day.
+23. Pairings: each book suggests a tea or snack from its moods and genre.
+24. Real seasons: type your town in Settings. The garden shows the season, and rain, snow,
+    fog or sun from the real weather.
+25. Send a seed: from a book, send it to a friend. It lands in their Seeds with your note,
+    and they can plant it or let it go.
+26. Shared bed: pick a friend and see your flowers and theirs side by side.
+27. Small celebrations: a quiet note at 10, 25, 50, 75, 100, 150, 200, 300 and 500 books.
+28. First-day tour: four short cards on an empty garden, ending at Add a book.
+29. Bigger text: Regular, Larger or Largest in Settings.
+30. Feedback history: add a screenshot to feedback, and see everything you've sent and its status.
+
+PRIVACY
+- These stay on the phone and are never synced or shown to friends: the check-in, cycle-aware
+  goals, Best reading times, reading sounds, wind-down, town, text size and the first-day tour.
+  Settings has "Erase my check-ins".
+- Moods, content notes, cast, words, rereads, the daily goal and the companion sync to the
+  reader's own account like the rest of their books.
+- Private books are left out of the friends feed and the garden snapshot friends visit.
+- Seeds can only go to friends, and only 30 an hour. Chapter notes are only seen inside the
+  same book club, never from blocked people.
+
+TO MARK FEEDBACK AS BUILT
+In Supabase > Table editor > feedback, set status to built on that row, and type a reply if
+you like. The tester sees "Planted" and your reply in their feedback history.
+(Or in SQL: update public.feedback set status='built', reply='Added in Round 10!' where id=12;)
+
+WHAT A WEB APP CAN'T DO WELL
+- Reading sounds start only after a tap, and an iPhone may stop them when the screen locks.
+- Home-screen widgets and Apple Health minutes aren't possible from a web app, so they're left out.
+- Libby has no general search link. It needs your library's Libby name (the part after
+  libbyapp.com/library/), so WorldCat is the default.
+- Weather sends only the town name, and then its map position, to Open-Meteo, a free weather
+  service with no account or key. It checks at most every 30 minutes.
+- Bigger text uses the browser's zoom setting, so it is a whole-page zoom rather than font sizes.
+- The year recap uses the phone's share sheet where there is one. On a computer it downloads.
+
+WHAT I TESTED
+- Phone, iPad and Mac sizes in a headless browser: no errors and no sideways scrolling on any
+  new page, at Regular and Largest text.
+- Daily goal, finish dates, the one-line diary, rest days and the streak, the word bank,
+  mood and content-note tags, private books, the year recap, wind-down, the cycle-aware goal,
+  the tour, and weather with a stand-in weather answer.
+- round10.sql on a copy of your database setup with three test readers: seeds to a friend work
+  and to a stranger are refused, chapter notes past your chapter are hidden, nobody can delete
+  someone else's note, screenshots only attach to your own feedback, and signed-out visitors
+  are refused everything.
+NOT TESTED: a real phone, real accounts, or the real Open-Meteo service (this workspace can't
+reach it). Try sending a seed and a chapter note between two test accounts after you run the SQL.

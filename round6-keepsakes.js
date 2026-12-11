@@ -177,7 +177,7 @@ function rng(s) { let h = 2166136261; for (const c of String(s)) h = Math.imul(h
 const fonts = async () => { try { await Promise.all(['60px Marcellus', '40px Barlow', '600 40px "Barlow Condensed"'].map(f => document.fonts.load(f))) } catch (e) {} };
 async function svgImg(svg, w, h) { const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode(); const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(im, 0, 0, w, h); return c }
 let artC = null, artK = '';
-async function artCanvas() { const svg = await A().svg(), key = svg.length + ':' + svg.slice(-400) + svg.slice(0, 600); if (artK === key && artC) return artC;
+async function artCanvas() { if (window.RG8 && RG8.ownCanvas) { const o = await RG8.ownCanvas(); if (o) return o } const svg = await A().svg(), key = svg.length + ':' + svg.slice(-400) + svg.slice(0, 600); if (artK === key && artC) return artC;
   artC = await svgImg(svg.replace(/width="1200" height="1500"/, 'width="2400" height="3000"'), 2400, 3000); artK = key; return artC }
 const cover = (g, im, x, y, w, h, fy = .45) => { const iw = im.width, ih = im.height, k = Math.max(w / iw, h / ih), sw = w / k, sh = h / k; g.drawImage(im, (iw - sw) / 2, (ih - sh) * fy, sw, sh, x, y, w, h) };
 const fit = (iw, ih, w, h) => { const k = Math.min(w / iw, h / ih); return [iw * k, ih * k] };
