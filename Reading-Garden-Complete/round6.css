@@ -1,0 +1,37 @@
+/* Reading Garden, Round 6: menu order, progress sheet, seed search, sky header, club talk, save pill. */
+#tabs a[data-k="home"]{order:1}#tabs a[data-k="tbr"]{order:2}#tabs a[data-k="journal"]{order:3}#tabs a[data-k="club"]{order:4}
+#tabs a[data-k="sky"]{order:5}#tabs a[data-k="look"]{order:6}#tabs a[data-k="more"]{order:7}
+@media (max-width:899px){#tabs a[data-k="look"]{display:none}#tabs a{font-size:12px!important;padding-left:2px!important;padding-right:2px!important}}
+.r6-seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.r6-seg .btn.on,.r6-seg .btn.on:hover{background:#3f5a36!important;color:#fffaf0!important;border-color:#3f5a36!important}
+.r6-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:6px 0}
+.r6-three{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:12px}
+.r6-two label,.r6-pct{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+.r6-pct input{width:100%;accent-color:var(--rose)}
+.r6-sheet{position:fixed;inset:0;z-index:40;display:grid;place-items:end center;background:rgba(42,44,69,.32);animation:r6f .2s ease}
+.r6-card{width:min(520px,100%);background:var(--card);border-radius:22px 22px 0 0;padding:20px 20px calc(20px + var(--sab,0px));box-shadow:0 -10px 40px rgba(42,44,69,.25);animation:r6u .28s cubic-bezier(.2,.8,.2,1)}
+@media (min-width:700px){.r6-sheet{place-items:center}.r6-card{border-radius:22px}}
+.r6-card h2{margin:0 0 2px}.r6-act{margin-top:14px;flex-wrap:wrap;gap:8px}.r6-more{margin-left:auto}
+@keyframes r6f{from{opacity:0}}@keyframes r6u{from{transform:translateY(30px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.r6-sheet,.r6-card{animation:none}}
+.r6-pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + var(--sab,0px));z-index:30;border:0;border-radius:999px;padding:12px 18px;font:600 15px Barlow,system-ui,sans-serif;background:var(--rose);color:var(--on);box-shadow:0 8px 24px rgba(42,44,69,.3);cursor:pointer}
+@media (min-width:900px){.r6-pill{bottom:24px}}
+.r6-search{margin-bottom:14px}.r6-lab{display:block;font-weight:600;margin-bottom:6px}
+.r6-search .nowf .in{flex:1 1 200px}
+.r6-hit{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.r6-hit span{display:flex;flex-direction:column}.r6-hit small{color:var(--mute)}
+.r6-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 18px}
+.r6-stats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px;text-align:center}
+.r6-stats b{display:block;font-family:Marcellus,Georgia,serif;font-size:28px;font-weight:400}.r6-stats span{font-size:13px;color:var(--mute)}
+.r6-sky{margin-bottom:14px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,#a796c9),var(--card))}
+.r6-sh{font-family:Marcellus,Georgia,serif;font-size:19px;margin:0 0 4px}.r6-sl{margin:0 0 8px;line-height:1.5}
+.r6-sky .row{flex-wrap:wrap;gap:10px;align-items:center}.r6-chk{display:flex;gap:8px;align-items:center;font-size:14px;flex:1 1 220px}
+.r6-club{margin-top:14px}.r6-on{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.r6-dot{width:9px;height:9px;border-radius:50%;background:#5f9a55;box-shadow:0 0 0 3px rgba(95,154,85,.2)}
+.r6-call{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 14px}.r6-call details{flex-basis:100%;font-size:14px}.r6-call summary{cursor:pointer;color:var(--mute)}
+.r6-msgs{max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 2px 10px;overscroll-behavior:contain}
+.r6-m{position:relative;align-self:flex-start;max-width:85%;background:color-mix(in srgb,var(--bg) 70%,var(--card));border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:8px 12px}
+.r6-m.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:color-mix(in srgb,var(--rose) 14%,var(--card))}
+.r6-m small{color:var(--mute);font-size:12px}.r6-m p{margin:2px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.r6-x{position:absolute;top:2px;right:4px;border:0;background:none;color:var(--mute);font-size:16px;cursor:pointer;width:28px;height:28px}
+.r6-club textarea{flex:1 1 220px;resize:vertical}

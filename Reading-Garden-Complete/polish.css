@@ -1,0 +1,100 @@
+/* Reading Garden, design pass ("quiet refinement")
+   Loads last, after style.css and round4.css. It refines the look and never
+   replaces it: same greens, golds, Marcellus and Barlow, same garden.
+   Delete this file and its <link> line to go back to the old look. */
+
+/* ---------- tokens ---------- */
+:root{
+ --terra:#94535d;                                   /* a shade deeper, so white text on it passes AA */
+ --well:color-mix(in srgb,var(--bg) 60%,var(--card)); /* fields sit in a soft well */
+ --edge:#c9ccb8;                                    /* firmer outline for fields, chips and plain buttons */
+ --ease:cubic-bezier(.2,.7,.2,1);
+ --halo:0 0 0 4px color-mix(in srgb,var(--rose) 22%,transparent);
+ --lift:0 1px 0 rgba(38,57,45,.04),0 10px 24px -16px rgba(38,57,45,.30);
+ --lift-hi:0 1px 0 rgba(38,57,45,.05),0 18px 30px -18px rgba(38,57,45,.38);
+ --tab:77px;
+}
+:root[data-eve][data-eve]{
+ --well:color-mix(in srgb,var(--bg) 70%,var(--card));
+ --edge:#3b5649;
+ --lift:0 1px 0 rgba(0,0,0,.18),0 12px 26px -18px rgba(0,0,0,.7);
+ --lift-hi:0 1px 0 rgba(0,0,0,.2),0 18px 32px -18px rgba(0,0,0,.8);
+}
+:root[data-cel][data-cel][data-cel]{--edge:#4c4c88;--well:color-mix(in srgb,var(--bg) 70%,var(--card))}
+
+/* ---------- type ---------- */
+body{text-rendering:optimizeLegibility;font-kerning:normal}
+p,li,.note,.by{text-wrap:pretty}
+.tile b,.clk span,.mbtn b,.goal b,.hm-ft b,.oth span{font-variant-numeric:tabular-nums lining-nums}
+.vt{font-size:clamp(30px,7.4vw,40px);line-height:1.1;letter-spacing:-.01em;margin-bottom:21px}
+.panel h2,.cp h2{letter-spacing:-.005em}
+.note{line-height:1.5}
+::selection{background:color-mix(in srgb,var(--gold) 34%,transparent)}
+input,textarea{caret-color:var(--rose)}
+html{scrollbar-color:color-mix(in srgb,var(--mute) 40%,transparent) transparent}
+
+/* More: group headings read as quiet signposts, card titles stay the voice */
+.mh{display:flex;align-items:center;gap:13px;margin:34px 0 13px;font-size:17px;color:var(--mute)}
+.mh::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--gold) 55%,transparent),transparent)}
+.vt+.mh{margin-top:8px}
+.mg b{font-size:19px;line-height:1.2}
+
+/* links inside text: garden green, not browser blue, with room to tap */
+main :is(p,li,.note) a:not([class]){color:var(--rose);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:color-mix(in srgb,var(--rose) 45%,transparent);padding-block:8px}
+
+/* ---------- buttons and chips ---------- */
+label.btn{display:inline-flex;align-items:center;justify-content:center}
+.btn,.chip{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s,box-shadow .2s,filter .2s,transform .15s var(--ease);-webkit-user-select:none;user-select:none}
+.btn:not(.p):not(.seed *),.chip:not([aria-pressed=true]):not(.seed *){border-color:var(--edge)}
+.chip{min-height:40px;padding:0 15px;font-weight:500}
+.chip[aria-pressed=true]{font-weight:600}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:not(:disabled):active,.chip:active{transform:scale(.97)}
+@media (hover:hover){
+ .btn:not(.p):not(:disabled):not(.seed *):hover,.chip:not([aria-pressed=true]):not(.seed *):hover{border-color:color-mix(in srgb,var(--rose) 55%,var(--edge));background-color:color-mix(in srgb,var(--blush) 45%,var(--card))}
+ .btn.p:not(:disabled):hover{filter:brightness(.93)}
+ :root[data-eve] .btn.p:not(:disabled):hover{filter:brightness(1.07)}
+}
+@media (pointer:coarse){.chip,.btn.sm{min-height:44px}}
+
+/* ---------- fields ---------- */
+.in{background-color:var(--well);border-color:var(--edge);transition:border-color .2s,box-shadow .2s,background-color .2s}
+.in::placeholder{color:color-mix(in srgb,var(--mute) 82%,transparent);opacity:1}
+@media (hover:hover){.in:hover{border-color:color-mix(in srgb,var(--rose) 40%,var(--edge))}}
+.in:focus,.in:focus-visible{outline:none;border-color:var(--rose);box-shadow:var(--halo);background-color:var(--card)}
+select.in:not(.seed *):not(.sf *){appearance:none;-webkit-appearance:none;padding-right:42px;cursor:pointer;background-repeat:no-repeat;background-position:right 15px center;background-size:14px;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5.2 7 9l4-3.8' fill='none' stroke='%235f6d5f' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+:root[data-eve] select.in:not(.seed *):not(.sf *),:root[data-cel] select.in:not(.seed *):not(.sf *){
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3 5.2 7 9l4-3.8' fill='none' stroke='%23a9baa8' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+input[type=checkbox],input[type=radio]{accent-color:var(--rose)}
+.ck input{flex:none;width:24px;height:24px}
+input[type=date].in,input[type=time].in{min-height:44px}
+
+/* ---------- cards: things you can tap lift a little; panels stay flat ---------- */
+.mg a,button.tile:enabled,button.bk,.mbtn:not(.mt0){box-shadow:var(--lift);transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+@media (hover:hover){.mg a:hover,button.tile:enabled:hover,button.bk:hover,.mbtn:not(.mt0):hover{transform:translateY(-2px);box-shadow:var(--lift-hi)}}
+.mg a:active,button.tile:enabled:active,button.bk:active,.mbtn:active{transform:scale(.98)}
+
+/* empty or not-yet states: still readable, shown by a dashed edge instead of fading */
+button.tile:disabled,.hvt:disabled,.mbtn.mt0{opacity:1;background:transparent;border:1px dashed var(--line);box-shadow:none}
+button.lk:disabled{opacity:1}
+:is(button.tile:disabled,.hvt:disabled,button.lk:disabled,.mbtn.mt0) :is(b,span,small,.l,.v){color:var(--mute)}
+
+/* ---------- the rose seed card ---------- */
+.seed .note{color:inherit;opacity:.92}
+.seed .how>p{color:#fff;opacity:.92}
+
+/* ---------- navigation: the current room gets a soft leaf-shaped pill, not colour alone ---------- */
+nav.tabs #tabs a,.shellx nav.tabs #tabs a{padding:4px;gap:3px;line-height:1.2;font-weight:600}
+nav.tabs .ic{box-sizing:content-box;padding:4px 16px;border-radius:16px;transition:background-color .3s var(--ease),transform .35s cubic-bezier(.3,1.9,.4,1)}
+nav.tabs a[aria-current] .ic{background:color-mix(in srgb,var(--rose) 16%,transparent);transform:none}
+@media (hover:hover){nav.tabs #tabs a:not([aria-current]):hover{color:var(--ink)}nav.tabs #tabs a:not([aria-current]):hover .ic{background:color-mix(in srgb,var(--rose) 7%,transparent)}}
+
+/* ---------- small things ---------- */
+.back{gap:2px;font-size:15px}
+.toast{box-shadow:0 12px 30px -12px rgba(20,30,20,.35)}
+
+/* month picker sits in a tidy grid instead of a ragged wrap */
+.r4months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.r4months .chip{padding:0 4px}
+@media (max-width:360px){.r4months{grid-template-columns:repeat(4,minmax(0,1fr))}}

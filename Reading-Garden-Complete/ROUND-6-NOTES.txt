@@ -1,0 +1,40 @@
+READING GARDEN · ROUND 6 (product-testing build) · December 11, 2026
+
+HOW TO INSTALL
+Copy every file in this folder into your app's folder (the GitHub repo), replacing the old ones.
+Keep your own config.js, supabase.js, style.css, astronomy.js, fonts and icons; they aren't in this zip.
+This zip includes Rounds 4 and 5 too, so it works on top of the version currently on GitHub.
+Note: sw.js has a new version name, so phones pick up the update on their next open.
+
+WHAT'S NEW
+1. Menu: Journal is a main tab. On a computer or iPad, Look back is in the side panel too.
+   On a phone, Look back is the top group in More.
+   - Journal has tabs: Journal, Quote bank, Highlights, Prompts.
+   - Look back shows this year's books, pages and hours, then Bouquets, Your year, Months, Harvest, the Reading diary and more.
+2. Seeds: a "Find a seed" search at the top. Type part of a title, author or series and tap "Plant it".
+   No more spinning to find a book. "Scan a book" sits next to the search.
+3. Progress: tap the "Page 120 of 368" line under your book to track by page, chapter (12 of 78) or percent.
+   Chapter and percent still fill in pages for your stats when the book's page count is known.
+   Books in ElevenReader get an "Open ElevenReader" button there.
+4. Saving: Settings > "Saving to your account" has two options, "As I go" (the default) or "Only when I tap Save".
+   With tap-to-save, a "Save to account" button floats up whenever you have changes. Everything is always kept on the device first.
+5. Ideas and feedback: More > Helpful things. Testers pick idea, bug, love or other.
+   Messages land in your Supabase project, in the "feedback" table (Table Editor).
+6. Journal sky header: shows today's Moon sign and how it meets your Sun, plus your Sun, Moon and rising signs.
+   "Birth details" takes your birthday, birth time and city; these are the same details Night uses.
+   New entries start with a ✶ line for the day's sky (you can turn that off).
+   Everything is worked out on your device. No paid service is used.
+7. Book club (Book club > Friends, invite code only):
+   - Club talk: messages, delete your own, "Here now", and who's reading right now.
+   - "Start a video call" makes a free Jitsi room for the club and opens it. Everyone sees a "Join the video call" button.
+   - Or paste a Zoom, Meet or FaceTime link instead.
+
+TESTED HERE
+- No errors in Chrome on a phone size and a desktop size.
+- Planting from search, chapter and percent progress, the journal sky line, feedback and club talk were all tested.
+  The club and feedback tests used stand-in account data.
+
+NOT TESTED YET
+- Real iPhone Safari.
+- Real sign-in against your Supabase project: feedback sending, club talk, the "Here now" live list and tap-to-save.
+- Jitsi: the first person into a meet.jit.si room may be asked to sign in with Google or GitHub to open it. That's Jitsi's rule.

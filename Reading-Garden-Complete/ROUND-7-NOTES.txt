@@ -1,0 +1,106 @@
+READING GARDEN · ROUND 7: THE ACE LOOK · December 11, 2026
+
+This is the full build. It has every feature from Rounds 4, 5 and 6, now drawn from your Ace pictures.
+The Round 5 you sent (greenhouse, pruning, wildflowers, rare blooms, plots, pollinators, welcome, StoryGraph import) is included.
+
+HOW TO INSTALL
+Copy everything in this folder into your app folder (the GitHub repo), replacing the old files.
+Keep your own config.js, supabase.js, style.css, astronomy.js, fonts and icons; they aren't in this zip.
+- Delete round5-flowers.js if it's there. It's now called garden-flowers.js.
+- If you haven't yet, run round5-pollinators.sql once in Supabase > SQL Editor so bees and butterflies can fly to friends.
+- Phones pick up the new version on their next open.
+
+WHAT'S NEW TO LOOK AT
+1. The garden flower is your Ace calendula, playing your own video.
+   - It warms from pale apricot to deep gold as you read the book.
+   - When you log pages, it plays forward from where it was to where it is now.
+   - Tap it for a little breath of light.
+   - Its window breathes gently, with warm light drifting across it, like the video.
+2. Choose the flower: the brush in the garden opens all 57 of your pet-safe seed varieties, with a search.
+   - Four show their Ace paintings now: Pacific Apricot Beauty (animated), Orange Flash, Ivory Princess and Flamingo Purple.
+   - Paintings ripen from pale to full colour as the book grows.
+   - "Use for new books too" makes a variety the default.
+3. Colours from the paintings: parchment paper, umber ink, calendula gold, pothos-green buttons and a celosia Listen button.
+   Evening is songbird-dusk plum.
+4. Art swapped everywhere for Ace pieces:
+   - Corners use the bouquet with ribbon and the calendula with songbird.
+   - Badges and empty pages use the record vignette.
+   - Stamps use Plant Kindness.
+   - Evening uses the moon arch.
+   - The flying butterfly and the Celosia plate (birth cards and prints) are also from your Ace set.
+5. Your record-and-songbird video plays in a round frame on the Garden, Journal, Book club and Night pages.
+
+ADDING MORE PAINTINGS LATER (no code needed)
+Save a square Ace painting as a .webp file in art7/v/, named after the variety in lowercase with dashes, for example:
+  art7/v/zinnia-queeny-lemon-peach.webp
+  art7/v/sweet-pea-elegance-lipstick.webp
+The garden finds it by itself the next time that variety shows up.
+All 57 file names are listed at the bottom of this note.
+
+TESTED HERE
+- Chrome at phone, desktop and evening sizes with made-up books: no script errors.
+- The video plays forward when pages grow (checked: from 1.2 seconds to 4.2 seconds for a jump from page 40 to page 300).
+- The variety picker works, and so do every Round 6 check (seed search, chapter progress, journal sky, feedback, club talk).
+
+NOT TESTED YET
+- A real iPhone. Safari should play muted inline video; if it won't, the still frame for that much growth shows instead.
+- Your real account and Supabase.
+
+FILE NAMES FOR THE 57 VARIETIES
+  art7/v/calendula-ivory-princess.webp    Calendula Ivory Princess
+  art7/v/calendula-orange-flash.webp    Calendula Orange Flash
+  art7/v/calendula-pacific-apricot-beauty.webp    Calendula Pacific Apricot Beauty
+  art7/v/celosia-flamingo-purple.webp    Celosia Flamingo Purple
+  art7/v/celosia-shimmer-og.webp    Celosia Shimmer OG
+  art7/v/citrus-basil-mrs-burns-lemon.webp    Citrus Basil Mrs. Burns' Lemon
+  art7/v/dill-bouquet.webp    Dill Bouquet
+  art7/v/lisianthus-corelli-iii-light-pink.webp    Lisianthus Corelli III Light Pink
+  art7/v/lisianthus-corelli-sugoi-iii-white.webp    Lisianthus Corelli Sugoi III White
+  art7/v/lisianthus-lisadora-apricot-iii.webp    Lisianthus Lisadora Apricot III
+  art7/v/lisianthus-rosanne-2-terracotta.webp    Lisianthus Rosanne 2 Terracotta
+  art7/v/lisianthus-voyage-2-lavender.webp    Lisianthus Voyage 2 Lavender
+  art7/v/pansy-got-the-blues.webp    Pansy Got the Blues
+  art7/v/pansy-matrix-rose-blotch.webp    Pansy Matrix Rose Blotch
+  art7/v/snapdragon-avignon-apricot-ii.webp    Snapdragon Avignon Apricot II
+  art7/v/snapdragon-cannes-mix-ii-iii.webp    Snapdragon Cannes Mix II-III
+  art7/v/snapdragon-chantilly-light-salmon.webp    Snapdragon Chantilly Light Salmon
+  art7/v/snapdragon-potomac-ivory.webp    Snapdragon Potomac Ivory
+  art7/v/statice-hipster-apricot.webp    Statice Hipster Apricot
+  art7/v/statice-johnnys-pastel-mix.webp    Statice Johnny's Pastel Mix
+  art7/v/stock-iron-pastel-mix.webp    Stock Iron Pastel Mix
+  art7/v/stock-katz-apricot.webp    Stock Katz Apricot
+  art7/v/stock-katz-yellow.webp    Stock Katz Yellow
+  art7/v/sunflower-daydream-mixture.webp    Sunflower Daydream Mixture
+  art7/v/sunflower-sunrich-lime.webp    Sunflower Sunrich Lime
+  art7/v/viola-imperial-antique-shades.webp    Viola Imperial Antique Shades
+  art7/v/zinnia-agave.webp    Zinnia Agave
+  art7/v/zinnia-ballerina.webp    Zinnia Ballerina
+  art7/v/zinnia-benarys-giant-coral.webp    Zinnia Benary's Giant Coral
+  art7/v/zinnia-benarys-giant-white.webp    Zinnia Benary's Giant White
+  art7/v/zinnia-coral.webp    Zinnia Coral
+  art7/v/zinnia-jazzy-mix.webp    Zinnia Jazzy Mix
+  art7/v/zinnia-oklahoma-salmon.webp    Zinnia Oklahoma Salmon
+  art7/v/zinnia-queeny-lemon-peach.webp    Zinnia Queeny Lemon Peach
+  art7/v/zinnia-queeny-lime-with-blush.webp    Zinnia Queeny Lime with Blush
+  art7/v/zinnia-zinderella-pastels-blend.webp    Zinnia Zinderella Pastels Blend
+  art7/v/zinnia-zinderella-peach.webp    Zinnia Zinderella Peach
+  art7/v/cosmos-apricotta.webp    Cosmos Apricotta
+  art7/v/cosmos-double-click-cranberries.webp    Cosmos Double Click Cranberries
+  art7/v/cosmos-versailles-flush.webp    Cosmos Versailles Flush
+  art7/v/gomphrena-raspberry-cream.webp    Gomphrena Raspberry Cream
+  art7/v/lavender-ellagance-white.webp    Lavender Ellagance White
+  art7/v/morning-glory-chocolate.webp    Morning Glory Chocolate
+  art7/v/morning-glory-pinwheel-blend.webp    Morning Glory Pinwheel Blend
+  art7/v/morning-glory-sunrise-blend.webp    Morning Glory Sunrise Blend
+  art7/v/mountain-mint.webp    Mountain Mint
+  art7/v/poppy-breadseed-laurens-grape.webp    Poppy Breadseed Lauren's Grape
+  art7/v/poppy-california-sparky-apricot.webp    Poppy California Sparky Apricot
+  art7/v/poppy-corn-amazing-grey.webp    Poppy Corn Amazing Grey
+  art7/v/poppy-corn-pandora.webp    Poppy Corn Pandora
+  art7/v/strawflower-king-size-silvery-rose.webp    Strawflower King Size Silvery Rose
+  art7/v/sweet-pea-elegance-lipstick.webp    Sweet Pea Elegance Lipstick
+  art7/v/sweet-pea-perfume-delight.webp    Sweet Pea Perfume Delight
+  art7/v/sweet-pea-spencer-princess-elizabeth.webp    Sweet Pea Spencer Princess Elizabeth
+  art7/v/verbena-brazilian-vervain.webp    Verbena Brazilian Vervain
+  art7/v/viola-floral-power-plum-antique-f1.webp    Viola Floral Power Plum Antique F1
+  art7/v/wild-marjoram-og.webp    Wild Marjoram OG

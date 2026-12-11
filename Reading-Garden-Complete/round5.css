@@ -1,0 +1,110 @@
+/* Reading Garden, Round 5: welcome, keep a copy, nudges, greenhouse, pruning, wildflowers, rare blooms, pollinators, plots.
+   Loads after watercolor.css. Uses the same paper, gold and wash colors, with fallbacks if those layers are removed. */
+.r5lead{color:var(--mute);max-width:62ch;margin:-4px 0 14px;line-height:1.5}
+.r5c{text-align:center;margin-top:18px}
+.r5h3{font-size:19px;margin:16px 0 6px}
+.r5ul{margin:8px 0 0;padding-left:20px;line-height:1.7}
+.r5links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.r5set{margin-top:14px}
+.r5del{color:var(--terra,#94535d)}
+.r5back{font-size:15px;color:var(--rose);padding:8px 0;min-height:44px}
+
+/* the sheet */
+.r5sheet{text-align:left}
+.r5sheet h2{margin-top:4px}
+.r5sheet .f{margin-top:10px}
+.r5art{display:flex;justify-content:center;margin:2px 0 6px}
+.r5art svg{height:150px;width:auto;overflow:visible}
+.r5pots svg{height:96px}
+.r5dots{display:flex;gap:6px;justify-content:center;margin:0 0 8px}
+.r5dots i{width:7px;height:7px;border-radius:50%;background:color-mix(in srgb,var(--mute) 35%,transparent)}
+.r5dots i.on{background:var(--gilt,var(--gold));width:20px;border-radius:4px}
+.r5eyebrow{margin:0;text-align:center;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:14px;color:var(--mute)}
+.r5open svg{height:170px}
+.r5seg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.r5seg label{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer}
+.r5seg label:has(input:checked){border-color:var(--rose);box-shadow:inset 0 0 0 1px var(--rose)}
+.r5seg input{width:18px;height:18px;margin:0;accent-color:var(--rose)}
+
+/* gentle nudge on the garden */
+.r5nudge{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px;padding:9px 12px 9px 14px;border-radius:14px;
+ background:linear-gradient(100deg,color-mix(in srgb,var(--teal,#7fb2ad) 14%,var(--card)),color-mix(in srgb,var(--lav,#a796c9) 12%,var(--card)));border:1px solid color-mix(in srgb,var(--gilt,#c9a04f) 30%,var(--line));font-size:15px}
+.r5nudge .plainb{white-space:nowrap;color:var(--rose);font-weight:600;min-height:44px;padding:0 4px}
+.r5prev{margin-top:14px}
+
+/* greenhouse shelf: pots on wooden sills */
+.r5sill{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:0 6px;padding:6px 6px 0;margin-top:12px;
+ background:repeating-linear-gradient(to bottom,transparent 0 148px,color-mix(in srgb,#a88462 55%,var(--card)) 148px 156px,transparent 156px 160px)}
+.r5pot{display:flex;flex-direction:column;align-items:center;gap:2px;height:160px;padding:4px 4px 12px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:12px;font:inherit;text-align:center}
+.r5pot:focus-visible{outline:2px solid var(--rose);outline-offset:-2px}
+.r5pot svg{height:80px;width:auto;overflow:visible;transition:transform .3s var(--ease,ease)}
+.r5pot:hover svg{transform:translateY(-3px) rotate(-2deg)}
+.r5pot b{font-weight:600;font-size:13px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px}
+.r5pot span{font-size:12px;color:var(--mute)}
+
+/* pruning */
+.r5pr{display:grid;gap:8px;margin-top:8px}
+.r5prr{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;min-height:52px}
+.r5prr input{width:24px;height:24px;accent-color:var(--rose);flex:none}
+.r5prr span{display:flex;flex-direction:column}
+.r5prr:has(input:checked){border-color:color-mix(in srgb,var(--gilt,#c9a04f) 70%,var(--line));background:color-mix(in srgb,var(--gilt,#c9a04f) 8%,var(--card))}
+.r5prr:has(input:disabled){cursor:default;opacity:.85}
+.r5prgo{position:sticky;bottom:calc(var(--tab,70px) + 8px);z-index:3}
+.r5cp{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.r5cp span{display:flex;flex-direction:column}
+.r5fall svg{height:120px}
+.r5leaf{animation:r5fall 2.4s var(--ease,ease) both;animation-delay:calc(var(--i)*.18s)}
+@keyframes r5fall{0%{opacity:0;translate:0 -10px;rotate:-20deg}20%{opacity:1}100%{opacity:.9;translate:calc((var(--i) - 2)*-4px) 60px;rotate:40deg}}
+
+/* wildflowers */
+.r5mead{position:relative;height:150px;border-radius:22px;overflow:hidden;border:1px solid color-mix(in srgb,var(--gilt,#c9a04f) 30%,var(--line));
+ background:radial-gradient(120% 70% at 50% 120%,color-mix(in srgb,#9fbf7f 45%,var(--card)),transparent 70%),linear-gradient(color-mix(in srgb,var(--teal,#7fb2ad) 10%,var(--card)),var(--card))}
+.r5mead svg{position:absolute;inset:0;width:100%;height:100%}
+.r5mead p{position:absolute;inset:auto 0 50% 0;text-align:center;margin:0;color:var(--mute)}
+.r5wk{display:flex;flex-wrap:wrap;gap:4px 16px;margin:10px 2px 0;font-size:13px;color:var(--mute)}
+.r5wk span{display:flex;align-items:center;gap:4px}.r5wk svg{width:14px;height:34px;overflow:visible}
+.r5wr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.r5wr svg{width:18px;height:42px;flex:none;overflow:visible}.r5wr>span{display:flex;flex-direction:column}
+
+/* rare blooms: stamps */
+.r5rare{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:6px}
+.r5rb{--r:5px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;padding:calc(10px + 3*var(--r)) calc(10px + 3*var(--r));
+ background:radial-gradient(110% 90% at 0 0,color-mix(in srgb,var(--teal,#7fb2ad) 9%,transparent),transparent 65%),var(--card);
+ box-shadow:inset 0 0 0 calc(1.5*var(--r)) var(--card),inset 0 0 0 calc(1.5*var(--r) + 1px) color-mix(in srgb,var(--gilt,#c9a04f) 60%,transparent);
+ -webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+.r5rb svg{width:100px;height:100px;overflow:visible}
+.r5rb .r5lock{color:color-mix(in srgb,var(--gilt,#c9a04f) 55%,var(--mute))}
+.r5rb b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:18px}
+.r5rb span{font-size:13px;color:var(--mute);line-height:1.35}
+.r5rb:not(.on) b{color:var(--mute)}
+
+/* stamp frames for the new More tiles, like the Make something cards */
+.mg a:is([href="#greenhouse"],[href="#wild"],[href="#plots"],[href="#blooms"],[href="#prune"]){
+ --r:5px;border:0;border-radius:0;padding:calc(8px + 3*var(--r)) calc(10px + 3*var(--r));
+ background:radial-gradient(110% 90% at 0 0,color-mix(in srgb,var(--teal,#7fb2ad) 9%,transparent),transparent 65%),var(--card);
+ box-shadow:inset 0 0 0 calc(1.5*var(--r)) var(--card),inset 0 0 0 calc(1.5*var(--r) + 1px) color-mix(in srgb,var(--gilt,#c9a04f) 60%,transparent);
+ -webkit-mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r));
+ mask:radial-gradient(var(--r),#0000 97%,#000) round calc(-1.5*var(--r)) calc(-1.5*var(--r))/calc(3*var(--r)) calc(3*var(--r)),linear-gradient(#000 0 0) no-repeat 50%/calc(100% - 3*var(--r)) calc(100% - 3*var(--r))}
+
+/* pollinators */
+.r5por{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.r5por>span:first-child{display:flex;flex-direction:column}
+.r5pob{display:flex;gap:8px}.r5pob .btn{display:inline-flex;align-items:center;gap:4px;min-height:44px}.r5pob svg{width:20px;height:20px}
+.r5bugs{position:absolute;inset:0;pointer-events:none;z-index:4}
+.r5bug{position:absolute;width:26px;height:26px;animation:r5fly 7s ease-in-out infinite;animation-delay:calc(var(--i)*-1.3s)}
+@keyframes r5fly{0%,100%{translate:0 0;rotate:-6deg}25%{translate:14px -10px;rotate:4deg}50%{translate:4px -20px;rotate:-2deg}75%{translate:-12px -8px;rotate:6deg}}
+
+/* garden plots */
+.r5plots{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.r5plot{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--gilt,#c9a04f) 28%,var(--line));border-radius:20px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:var(--lift,none)}
+.r5plot b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:19px;margin-top:4px}.r5plot span{font-size:13px;color:var(--mute)}
+.r5plot.big{cursor:default;width:100%;padding:14px 10px;margin:4px 0 6px;align-items:stretch}
+.r5bed{width:100%;height:110px;overflow:visible}.r5plot.big .r5bed{height:190px}
+.r5soil{width:100%;height:110px;border-radius:0 0 40% 40%/0 0 30% 30%;background:linear-gradient(transparent 70%,color-mix(in srgb,#8a6a4f 35%,transparent) 70%)}
+.r5meter{height:8px;border-radius:5px;background:color-mix(in srgb,var(--line) 70%,transparent);overflow:hidden;margin:0 0 10px;max-width:420px}
+.r5meter i{display:block;height:100%;background:linear-gradient(90deg,var(--teal,#7fb2ad),var(--lav,#a796c9),var(--gilt,#c9a04f))}
+
+@media (prefers-reduced-motion:reduce){.r5bug,.r5leaf{animation:none}.r5pot svg{transition:none}}
+:root[data-eve] .r5sill{background:repeating-linear-gradient(to bottom,transparent 0 148px,color-mix(in srgb,#6b5440 70%,var(--card)) 148px 156px,transparent 156px 160px)}
+.r5pn{font-size:26px;line-height:1.15;margin:4px 0 6px}

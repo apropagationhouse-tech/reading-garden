@@ -1,0 +1,184 @@
+/* Reading Garden, Round 5: the watercolor redesign
+   Loads last, after style.css, round4.css, polish.css and watercolor.css.
+   Uses the real watercolor pieces cut from Keaton's art sheet (the art/ folder):
+   daffodils, hellebores, berries, the songbird, butterflies and the iridescent record.
+   Day is cream paper with loose florals. Evening and Night turn to songbird dusk,
+   where the art sits inside framed prints and postage stamps instead.
+   Delete this file and its <link> line to go back to the watercolor layer alone. */
+
+/* ---------- pigments, picked from the art sheet ---------- */
+:root{
+ --bg:#f8ecd4;--card:#fffaf0;--blush:#f2e4c7;--line:#e6d4ae;--edge:#ccb88c;
+ --ink:#2a2c45;            /* songbird indigo, for titles and text */
+ --mute:#5b574a;           /* warm brown-grey, passes AA on the paper and the washes */
+ --rose:#3f5a36;           /* evergreen leaf, for main buttons and links */
+ --terra:#9b2f2a;          /* holly berry */
+ --gold:#b5852a;--gilt:#c49a45;
+ --teal:#6f9f9c;--lav:#9a86c0;--daff:#e8b23a;--bird:#34386e;
+ --iri:linear-gradient(100deg,#7fb2ad,#a796c9 45%,#e1bd6e 80%,#7fb2ad);
+ --record:conic-gradient(from 210deg,#8fc0ba,#b7a6d6,#f1d9a0,#9fcac3,#c3b2dd,#e9cf93,#8fc0ba);
+ --grooves:repeating-radial-gradient(circle,rgba(40,40,70,.10) 0 1px,transparent 1.2px 3.4px);
+ --print:0 1px 0 rgba(80,60,20,.06),0 16px 30px -20px rgba(80,60,20,.42);
+ --frame:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gilt) 45%,transparent);
+ --star:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+}
+:root[data-eve][data-eve][data-eve]{
+ --bg:#161a2b;--card:#20253b;--blush:#2a3050;--line:#353b5c;--edge:#4a5078;
+ --ink:#f3ecda;--mute:#bdb7cc;--rose:#bcd6a3;--terra:#e39a88;--gold:#e2bf6c;--gilt:#d9b66a;
+ --frame:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gilt) 35%,transparent);
+ --print:0 1px 0 rgba(0,0,0,.2),0 18px 34px -20px rgba(0,0,0,.75);
+}
+html{background:var(--bg)}
+body{color:var(--ink)}
+
+/* ---------- type: Marcellus titles in songbird ink ---------- */
+h1,h2,.vt,.nhero h1,.hm-top h1{color:var(--ink)}
+h1.vt{position:relative;padding-right:46px;width:fit-content;max-width:100%}
+/* a watercolor butterfly lands by each page title (replaces the plain star) */
+h1.vt::after{content:"";position:absolute;right:0;top:-6px;width:34px;height:31px;margin:0;opacity:1;clip-path:none;
+ background:url(art/butterfly.webp) center/contain no-repeat;transform:rotate(12deg);animation:wcFlit 7s ease-in-out infinite}
+@keyframes wcFlit{0%,100%{transform:rotate(12deg) translateY(0)}40%{transform:rotate(4deg) translateY(-4px)}55%{transform:rotate(16deg) translateY(-2px)}}
+.back{color:var(--mute)}
+
+/* ---------- the paper: florals in the corners of every page ---------- */
+.shellx{position:relative}
+.shellx::before,.shellx::after{content:"";position:fixed;z-index:-1;pointer-events:none;background-repeat:no-repeat;background-size:contain}
+/* top right: the daffodil and songbird spray, mirrored so the bird looks into the page */
+.shellx::before{top:0;right:-14px;width:clamp(120px,19vw,270px);aspect-ratio:400/550;background-image:url(art/spray.webp);
+ transform:scaleX(-1);opacity:.95;
+ -webkit-mask:linear-gradient(200deg,#000 55%,transparent 92%);mask:linear-gradient(200deg,#000 55%,transparent 92%)}
+/* bottom left: the record bouquet, tucked above the tab bar */
+.shellx::after{left:-26px;bottom:calc(var(--tab,77px) + env(safe-area-inset-bottom) - 10px);width:clamp(130px,20vw,290px);aspect-ratio:445/465;background-image:url(art/bouquet.webp);
+ opacity:.9;-webkit-mask:linear-gradient(30deg,#000 50%,transparent 88%);mask:linear-gradient(30deg,#000 50%,transparent 88%)}
+body[data-r=home] .shellx::before,body[data-r=home] .shellx::after{display:none}
+/* on phones the words come first: smaller and softer, so text over them stays easy to read */
+@media (max-width:699px){
+ .shellx::before{width:104px;opacity:.55;right:-18px}
+ .shellx::after{width:118px;opacity:.38}
+}
+/* the old pink vines step back so the watercolor leads (they still grow with your streak) */
+body:not([data-r=home]) #vines{opacity:.38;filter:sepia(.35) saturate(.8)}
+
+/* ---------- the bench (top of Books) ---------- */
+.bench{border-radius:22px;box-shadow:var(--frame),var(--print);border:1px solid color-mix(in srgb,var(--gilt) 30%,var(--line))}
+.meter{background:color-mix(in srgb,var(--gilt) 16%,var(--blush))}
+.meter i,.gp i,.pbar i{background:var(--iri);background-size:200% 100%;animation:wcSheen 9s linear infinite}
+@keyframes wcSheen{to{background-position:200% 0}}
+.hd h1{color:var(--ink)}
+
+/* the yearly goal is the iridescent record: your count sits on its label */
+.goal{display:flex;align-items:center;gap:10px}
+.goal b{position:relative;display:grid;place-items:center;width:62px;height:62px;flex:none;border-radius:50%;
+ color:var(--ink);font-size:20px;line-height:1;
+ background:radial-gradient(circle,#fdf6e6 0 17px,#2a2c45 17.5px 19px,transparent 19.5px),var(--grooves),var(--record);
+ box-shadow:0 0 0 1px rgba(60,50,30,.18),0 8px 18px -10px rgba(52,56,110,.55)}
+.goal b::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 40%,transparent 60%,rgba(255,255,255,.25));pointer-events:none}
+
+/* ---------- panels: printed cards with a thin gold inner frame ---------- */
+.panel,.cp{border-radius:20px;box-shadow:var(--frame),var(--print);
+ border:1px solid color-mix(in srgb,var(--gilt) 32%,var(--line));
+ background:
+  radial-gradient(120% 80% at 0% 0%,color-mix(in srgb,var(--teal) 9%,transparent),transparent 58%),
+  radial-gradient(110% 70% at 100% 100%,color-mix(in srgb,var(--lav) 10%,transparent),transparent 60%),
+  radial-gradient(60% 50% at 100% 0%,color-mix(in srgb,var(--daff) 7%,transparent),transparent 70%),
+  var(--card)}
+.panel h2,.cp h2,.cp summary{color:var(--ink)}
+.panel h2::after{content:"";display:block;width:54px;height:1px;margin-top:8px;background:linear-gradient(90deg,var(--gilt),transparent)}
+.r4two .panel h2::after,.seed h2::after{display:none}
+
+/* More: every tile a little card, the making and keeping ones are postage stamps */
+.mg a{border-radius:16px;box-shadow:var(--frame),var(--print);background:
+  radial-gradient(90% 70% at 100% 0%,color-mix(in srgb,var(--daff) 8%,transparent),transparent 65%),var(--card)}
+.mg a b{color:var(--ink)}
+.mg a:is([href="#scan"],[href="#art"],[href="#birth"],[href="#press"],[href="#bouquet"]){position:relative}
+@media (min-width:600px){.mg a:is([href="#scan"],[href="#art"],[href="#birth"],[href="#press"],[href="#bouquet"]){padding-right:calc(70px + 3*var(--r))}}
+@media (max-width:599px){.mg a:is([href="#scan"],[href="#art"],[href="#birth"],[href="#press"],[href="#bouquet"])::after{display:none}}
+.mg a:is([href="#scan"],[href="#art"],[href="#birth"],[href="#press"],[href="#bouquet"])::after{content:"";position:absolute;right:calc(10px + 2*var(--r));top:50%;width:52px;height:52px;transform:translateY(-50%);
+ background:url(art/medallion.webp) center/contain no-repeat}
+.mg a[href="#art"]::after{background-image:url(art/bouquet.webp)}
+.mg a[href="#birth"]::after{background-image:url(art/spray.webp)}
+.mg a[href="#press"]::after{background-image:url(art/butterfly.webp);width:40px;height:40px}
+.mg a[href="#bouquet"]::after{background-image:url(art/bouquet.webp)}
+.mh{color:var(--ink)}
+
+/* ---------- buttons: evergreen and berry with a gold hairline, like inked labels ---------- */
+.btn.p:not(.seed *){background:linear-gradient(180deg,color-mix(in srgb,var(--rose) 88%,#fff),var(--rose));border-color:var(--rose);
+ box-shadow:inset 0 0 0 1px rgba(255,236,190,.28),0 8px 16px -12px rgba(40,60,35,.7)}
+:root:not([data-eve]) .btn.p:not(.seed *){color:#fffaf0}
+.btn:not(.p):not(.seed *){background-color:var(--card);border-color:color-mix(in srgb,var(--gilt) 45%,var(--edge))}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card);box-shadow:inset 0 -2px 0 var(--gilt)}
+:root[data-eve] .chip[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#1a1f33}
+.in{border-color:color-mix(in srgb,var(--gilt) 38%,var(--edge))}
+main :is(p,li,.note) a:not([class]){color:var(--rose)}
+
+/* ---------- the seed packet: songbird blue with washes and a gold frame ---------- */
+.seed{color:#fbf4e4;border:0;border-radius:24px;
+ background:
+  radial-gradient(70% 60% at 8% 0%,rgba(127,178,173,.38),transparent 70%),
+  radial-gradient(70% 60% at 100% 100%,rgba(167,150,201,.42),transparent 70%),
+  radial-gradient(40% 40% at 90% 10%,rgba(225,189,110,.22),transparent 70%),
+  linear-gradient(160deg,#3b3f78,#2b2d52);
+ outline:1px solid rgba(225,189,110,.5);outline-offset:-7px;box-shadow:0 18px 34px -20px rgba(30,32,70,.8)}
+.seed h2{color:#fff8e8}
+.seed .btn.p{color:#2b2d52}
+.seed .sd-card{box-shadow:inset 0 0 0 1px rgba(196,154,69,.35)}
+
+/* ---------- home: a corsage where the garden meets your book ---------- */
+.dock{position:relative;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--gilt) 45%,transparent)}
+:root:not([data-eve]) .dock::before{content:"";position:absolute;right:2px;top:-92px;width:104px;aspect-ratio:445/465;pointer-events:none;
+ background:url(art/bouquet.webp) center/contain no-repeat;transform:rotate(8deg)}
+@media (min-width:700px){:root:not([data-eve]) .dock::before{width:150px;top:-132px}}
+.hm-top h1::after{content:"";display:inline-block;width:30px;height:28px;margin-left:8px;vertical-align:.4em;background:url(art/butterfly.webp) center/contain no-repeat}
+.str{color:#6f521d}
+
+/* ---------- empty states: the round print from the sheet ---------- */
+.emptyv::before{width:132px;height:132px;border:0;background:url(art/medallion.webp) center/contain no-repeat;margin-bottom:6px}
+
+/* ---------- sheets and pop-ups ---------- */
+#sheet,.r4sheet{position:relative;background:
+  radial-gradient(80% 40% at 100% 0%,color-mix(in srgb,var(--daff) 9%,transparent),transparent 70%),var(--card);
+ box-shadow:var(--frame),0 -10px 40px rgba(30,30,50,.25)}
+:root:not([data-eve]) #sheet::before,:root:not([data-eve]) .r4sheet::before{content:"";position:absolute;top:4px;right:4px;width:84px;aspect-ratio:400/550;pointer-events:none;
+ background:url(art/spray.webp) center/contain no-repeat;transform:scaleX(-1);opacity:.9;
+ -webkit-mask:linear-gradient(210deg,#000 50%,transparent 95%);mask:linear-gradient(210deg,#000 50%,transparent 95%)}
+#sheet>h2,.r4sheet>h2{padding-right:72px}
+.toast{background:var(--bird);color:#fbf4e4}
+.toast button{color:#f1d38a}
+
+/* ---------- tab bar: cream with a gold rule, the current room in record sheen ---------- */
+nav.tabs{background:color-mix(in srgb,var(--card) 94%,transparent);border-color:color-mix(in srgb,var(--gilt) 40%,var(--line))}
+nav.tabs #tabs a[aria-current]{color:var(--ink)}
+nav.tabs a[aria-current] .ic{background:linear-gradient(100deg,rgba(127,178,173,.34),rgba(167,150,201,.34) 50%,rgba(225,189,110,.34))}
+nav.subs a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--gilt)}
+
+/* ---------- Round 4 pages ---------- */
+.r4poster svg{border-radius:6px;box-shadow:var(--print),0 0 0 1px color-mix(in srgb,var(--gilt) 40%,transparent)}
+.r4cam{box-shadow:0 0 0 1px color-mix(in srgb,var(--gilt) 40%,transparent)}
+.r4win{border-color:#f1d38a}
+.r4win::after{background:var(--iri)}
+
+/* ---------- evening and night: songbird dusk, art as framed prints ---------- */
+:root[data-eve] .shellx::before{transform:rotate(5deg);right:14px;top:14px;width:clamp(88px,12vw,150px);aspect-ratio:296/440;background-image:url(art/moon.webp);opacity:.9;
+ -webkit-mask:none;mask:none;border-radius:4px;box-shadow:0 14px 26px -14px #000}
+:root[data-eve] .shellx::after{left:16px;transform:rotate(-6deg);width:clamp(70px,9vw,110px);aspect-ratio:260/437;background-image:url(art/stamp.webp);opacity:.85;
+ -webkit-mask:none;mask:none;box-shadow:0 12px 22px -12px #000}
+@media (max-width:699px){:root[data-eve] .shellx::before{width:70px;opacity:.5}:root[data-eve] .shellx::after{display:none}}
+:root[data-eve] .emptyv::before{background-image:url(art/card.webp);width:96px;height:114px;border-radius:4px;box-shadow:0 10px 20px -10px #000}
+:root[data-eve] .seed{background:
+  radial-gradient(70% 60% at 8% 0%,rgba(127,178,173,.28),transparent 70%),
+  radial-gradient(70% 60% at 100% 100%,rgba(167,150,201,.32),transparent 70%),
+  linear-gradient(160deg,#2f3366,#1f2142)}
+:root[data-eve] .str{color:#e9cf93}
+:root[data-eve] .mg a:is([href="#scan"],[href="#art"],[href="#birth"],[href="#bouquet"])::after{background-image:url(art/stamp.webp);width:34px;height:56px}
+
+/* ---------- comfort ---------- */
+@media (prefers-reduced-motion:reduce){h1.vt::after,.meter i,.gp i,.pbar i{animation:none}}
+@media (prefers-reduced-transparency:reduce){.shellx::before,.shellx::after,.dock::before{display:none}}
+@media print{.shellx::before,.shellx::after{display:none}}
+
+/* ---------- watercolor flowers (round5-flowers.js) ---------- */
+.wcw{transform-box:fill-box;transform-origin:100% 50%;animation:wcflap 4.2s ease-in-out infinite}
+.wcw.r{transform-origin:0 50%}
+@keyframes wcflap{0%,70%,100%{transform:scaleX(1)}78%,90%{transform:scaleX(.45)}}
+@media (prefers-reduced-motion:reduce){.wcw{animation:none}}
+.btn.p.lis:not(.seed *){background:linear-gradient(180deg,color-mix(in srgb,var(--terra) 88%,#fff),var(--terra));border-color:var(--terra)}
