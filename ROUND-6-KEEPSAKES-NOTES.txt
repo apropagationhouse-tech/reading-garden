@@ -1,0 +1,87 @@
+READING GARDEN, ROUND 6
+Journal uploads, flower key, art keepsakes
+
+WHAT'S NEW
+1. Journal uploads
+   - "Add a picture or file" under the journal box. Photos, PDFs, text notes,
+     voice memos (mp3, m4a, wav) and Word files.
+   - Photos shrink on the phone before upload (about 100 to 300 KB each), and
+     a small preview is saved with the entry so it shows right away.
+   - PDFs and other files go up as they are, up to 10 MB each, 40 per entry.
+   - Each person has 100 MB. Files are private: only the person who added them
+     can see them, through short-lived private links.
+   - Tap a file to open it; "Remove from entry" asks twice. Deleting an entry
+     removes its files too.
+   - Until the SQL below has been run, the upload button stays hidden and the
+     journal works exactly as before.
+
+2. Flower key (new; the GitHub copy had no flower key, so this was built fresh)
+   - On the Harvest page, under the garden: the flowers you've grown, each
+     with its meaning, plus a list of every book in bloom.
+   - Tap a book (or a plant in the garden itself) for its details: flower and
+     meaning, author, started and finished dates, pages, rating, format,
+     genre, memory, quotes and journal entries for that book.
+     "Open the book" opens the usual editor; "Write about it" goes to the
+     journal with that book picked.
+   - "The whole key" opens all 12 flowers, grown or not.
+
+3. Art keepsakes (on the Art page, under the day, month and year art)
+   - Shapes: postcard 6x4, square print 8x8, phone wallpaper, canvas 8x10,
+     sticker sheet (letter), shirt design (transparent PNG, 10x12).
+   - Frames: plain, circle, postage stamp edge, torn paper.
+   - "Save picture" downloads a full-size PNG; Print shows for postcard,
+     square and stickers.
+   - Gift note: To, message, From, saved as a matching note card or printed.
+   - No print service or ordering; files are for any print shop.
+
+FILES IN THIS ZIP (replace or add in the repo)
+   app.js, cloud.js, round4.js, index.html, sw.js      (changed)
+   round6.js, round6.css                               (new)
+   round6-journal-files.sql                            (run once in Supabase)
+   These are built on Round 4, Design Pass, Watercolor and Round 5, so app.js,
+   index.html and sw.js already include those rounds. config.js is untouched.
+
+SMALL HOOKS ADDED TO EXISTING FILES
+   app.js     R6() helper; file picker after the journal box; files on each
+              entry; save/delete pass files along; data-bk on garden plants;
+              window.RG6H bridge.
+   cloud.js   Cloud.files (Supabase storage handle).
+   round4.js  window.RG4 bridge so keepsakes can reuse the day/month/year art.
+   index.html round6.css and round6.js added after Round 5's.
+   sw.js      cache name garden-round6-20261211, plus the two new files.
+
+MERGE AND SETUP
+   1. Upload the 7 app files to GitHub (main branch), as with past rounds.
+   2. Supabase > SQL Editor > New query: paste round6-journal-files.sql, Run.
+      It makes the private "journal-files" bucket, its access rules and the
+      100 MB per-person limit. Safe to run again.
+      To change the limit, edit the number in journal_files_cap() and rerun.
+   3. Open the app and pull down to refresh (or close and reopen the home
+      screen app) so the new version loads.
+
+WHAT WAS TESTED (headless Chrome, made-up demo garden, no real account)
+   Phone, iPad and Mac sizes. 119 of 127 checks passed before testing stopped:
+   photo shrink (457 KB PNG became 110 KB), PDF upload, private folder paths,
+   saving, removing and deleting files, wrong-type and too-big messages,
+   flower key and book details, all 24 keepsake shape/frame previews,
+   full-size keepsake sizes, transparent shirt corners, downloads, no script
+   errors, and day/evening contrast for the journal pieces.
+
+KNOWN LOOSE ENDS FROM TESTING
+   - Tapping a plant in the garden picture didn't open its details in the
+     test (the book list in the key does). It may be the test's click, or a
+     real miss; worth a try on a phone.
+   - Evening mode on the Mac size: keepsake chips and buttons, and the
+     "Open the book" button, measured below the contrast goal. Day mode and
+     the phone and iPad sizes passed.
+   - The "save waits while a file is still uploading" check failed on phone
+     and iPad; likely the test file finished too fast, but worth a try with a
+     big photo on a slow connection.
+   - Keepsake chips were 40px tall on Mac; now 44px (not re-tested).
+
+NOT TESTED
+   - Real phones, iPad Safari and the home screen app.
+   - Real Supabase storage and the SQL (it has not been run anywhere).
+   - iPhone HEIC photos (Safari usually converts them; if not, they're
+     uploaded as they are).
+   - Actual printing and print shop results.

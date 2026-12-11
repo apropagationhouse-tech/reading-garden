@@ -53,7 +53,7 @@
   const ua = navigator.userAgent, touch = navigator.maxTouchPoints > 1;
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch), alone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   let dev = ls.get('garden-dev'); if (!dev) { dev = Math.random().toString(36).slice(2, 9); ls.set('garden-dev', dev) }
-  window.Cloud = { rpc: async (f, a) => { if (!sb || !uid) throw new Error('Sign in first.'); const { data, error } = await sb.rpc(f, a || {}); if (error) throw error; return data }, url: C.url, key: C.key, seen: (p, rev) => rev > (seen.get(p) || 0) && !!seen.set(p, rev), on, dev, ios, alone, name: /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'iPad' : /Android/.test(ua) ? 'phone' : 'computer',
+  window.Cloud = { sb, files: sb ? sb.storage : null, rpc: async (f, a) => { if (!sb || !uid) throw new Error('Sign in first.'); const { data, error } = await sb.rpc(f, a || {}); if (error) throw error; return data }, url: C.url, key: C.key, seen: (p, rev) => rev > (seen.get(p) || 0) && !!seen.set(p, rev), on, dev, ios, alone, name: /iPhone/.test(ua) ? 'iPhone' : /iPad/.test(ua) || (/Macintosh/.test(ua) && touch) ? 'iPad' : /Android/.test(ua) ? 'phone' : 'computer',
     get user() { return uid },
     signIn: () => gate('in'),
     signOut: async () => { await sb.auth.signOut({ scope: 'local' }); ls.del(KEY); ls.del(UID); location.reload() } };

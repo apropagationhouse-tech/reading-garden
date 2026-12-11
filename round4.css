@@ -1,0 +1,27 @@
+/* Reading Garden, Round 4: scanning, art and birth month */
+.r4t{font-family:Marcellus,Georgia,serif}.r4b{font-family:Barlow,system-ui,sans-serif}.r4s{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:600;font-size:26px}
+.r4acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.r4scan{margin-bottom:14px}.r4scan p{margin:6px 0 0}
+.r4file{position:relative;overflow:hidden;cursor:pointer}.r4file input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.r4isbn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}.r4isbn .in{flex:1 1 200px;width:auto;letter-spacing:.06em}
+.r4sb{margin-left:8px}
+.r4ov{position:fixed;inset:0;z-index:60;background:rgba(10,18,12,.55);display:flex;align-items:flex-end;justify-content:center;padding:0;animation:r4fade .2s ease}
+@media (min-width:700px){.r4ov{align-items:center;padding:24px}}
+.r4sheet{background:var(--card);color:var(--ink);width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.25)}
+@media (min-width:700px){.r4sheet{border-radius:22px}}
+.r4sheet h2{font-size:26px;margin-bottom:4px}
+.r4cam{position:relative;margin:12px 0 4px;border-radius:16px;overflow:hidden;background:#0b120d;aspect-ratio:4/3}
+.r4cam video{width:100%;height:100%;object-fit:cover;display:block}
+.r4win{position:absolute;left:12%;right:12%;top:30%;bottom:30%;border:2px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
+.r4win::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:var(--terra);opacity:.85;animation:r4sweep 2.2s ease-in-out infinite alternate}
+@keyframes r4sweep{from{transform:translateY(-34px)}to{transform:translateY(34px)}}@keyframes r4fade{from{opacity:0}}
+.r4book{display:flex;gap:16px;align-items:flex-start;margin:4px 0 8px}.r4book img,.r4nocov{width:86px;height:128px;object-fit:cover;border-radius:6px;flex:none;background:var(--blush);box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.r4book p{margin:4px 0 0}.r4msg{min-height:1.2em}
+.r4two{display:grid;gap:18px}.r4two .panel{margin-bottom:14px}.r4two .panel p{margin:6px 0 0}
+@media (min-width:900px){.r4two{grid-template-columns:minmax(280px,380px) 1fr;align-items:start}.r4poster{position:sticky;top:12px}}
+.r4mode,.r4months,.r4pal{margin:0 0 12px}
+.r4f{display:block;margin:0 0 10px;font-weight:600;font-size:14px;color:var(--mute)}.r4f .in{margin-top:4px;font-weight:400;color:var(--ink)}.r4f textarea{resize:vertical}
+.r4f.row{display:flex;gap:10px}.r4f.row .in{flex:1;margin:0}
+.r4poster{max-width:560px;width:100%;margin:0 auto}.r4poster svg{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 6px 24px rgba(20,40,25,.16)}
+#r4print{display:none}
+@media print{body.r4printing>*:not(#r4print){display:none!important}body.r4printing{background:#fff}body.r4printing #r4print{display:block}#r4print svg{width:100%;height:auto;max-height:100vh}@page{margin:10mm}}

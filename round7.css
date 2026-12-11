@@ -1,0 +1,96 @@
+/* Reading Garden, Round 7: the Ace look. Loads last.
+   Colours come from Keaton's Ace paintings: parchment, umber ink, calendula gold,
+   pothos green, celosia magenta, songbird navy and the iridescent record. */
+
+/* ---------- pigments ---------- */
+:root:root:root:root:not([data-eve]){
+ --bg:#f1e3c6;--card:#fbf2df;--blush:#ecdcbc;--line:#e2cfa8;--edge:#c6a873;
+ --ink:#3a2618;            /* engraving umber */
+ --mute:#664d36;           /* faded ink, AA on parchment */
+ --rose:#4e6a2f;           /* pothos leaf: main buttons and links */
+ --terra:#8c2f63;          /* celosia plume: Listen and accents */
+ --gold:#a85f12;--gilt:#c9953e;--daff:#e3a33a;--bird:#26305a;
+ --teal:#6f9f9c;--lav:#8f78b5;
+ --on:#fffaf0;
+ --print:0 1px 0 rgba(90,60,20,.08),0 18px 32px -22px rgba(90,55,15,.5);
+ --frame:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,var(--gilt) 55%,transparent);
+}
+:root[data-eve][data-eve][data-eve][data-eve]{
+ --bg:#1e1a2a;--card:#29233a;--blush:#332b47;--line:#3d3454;--edge:#5a4e78;
+ --ink:#f4e8d0;--mute:#cdbfa8;--rose:#c3d79a;--terra:#e8a4c6;--gold:#f0b25a;--gilt:#d9ad62;--on:#1e1a2a;
+}
+
+/* ---------- paper and light (the warm light from the calendula video) ---------- */
+html.r7 body{background:
+  radial-gradient(120% 70% at 12% -5%,rgba(255,214,150,.42),transparent 60%),
+  radial-gradient(90% 60% at 100% 100%,rgba(168,95,18,.10),transparent 70%),var(--bg)}
+html.r7[data-eve] body{background:
+  radial-gradient(100% 60% at 85% -5%,rgba(240,220,170,.14),transparent 60%),
+  radial-gradient(90% 60% at 0% 100%,rgba(143,120,181,.16),transparent 70%),var(--bg)}
+
+/* titles: engraved plate captions */
+html.r7 h1.vt,html.r7 .hm-top h1{color:var(--ink);letter-spacing:.01em}
+html.r7 h2.mh{font-variant:small-caps;letter-spacing:.08em;color:var(--gold)}
+html.r7 .panel,html.r7 .mg a{box-shadow:var(--print),var(--frame)}
+
+/* buttons: pothos green, celosia for Listen */
+html.r7 .btn.p:not(.seed *){background:linear-gradient(180deg,color-mix(in srgb,var(--rose) 86%,#fff),var(--rose));border-color:var(--rose);color:var(--on)}
+html.r7 .btn.p.lis:not(.seed *){background:linear-gradient(180deg,color-mix(in srgb,var(--terra) 86%,#fff),var(--terra));border-color:var(--terra);color:var(--on)}
+html.r7 .btn:not(.p):not(.seed *){border-color:color-mix(in srgb,var(--gilt) 70%,transparent)}
+
+/* menu: gold underline for the current place */
+html.r7 nav.tabs #tabs a[aria-current=page]{color:var(--gold)}
+html.r7 nav.tabs #tabs a[aria-current=page] .ic{filter:drop-shadow(0 2px 4px rgba(168,95,18,.25))}
+html.r7 nav.subs a[aria-current=page]{border-color:var(--gold);color:var(--ink)}
+
+/* progress bars: the record's iridescence running into calendula gold */
+html.r7 .gp span i,html.r7 .pbar i{background:linear-gradient(90deg,#7fb2ad,#a796c9 40%,#e3a33a 80%,#a85f12)}
+
+/* ---------- the garden: one painted Ace bloom under warm light ---------- */
+.stage:has(.r7-bloom) .hill,.stage:has(.r7-bloom) .mead{display:none}
+.stage:has(.r7-bloom){background:radial-gradient(70% 55% at 30% 18%,rgba(255,206,130,.45),transparent 65%),radial-gradient(80% 50% at 50% 100%,rgba(120,80,30,.12),transparent 70%)}
+html[data-eve] .stage:has(.r7-bloom){background:radial-gradient(70% 55% at 70% 15%,rgba(240,225,180,.16),transparent 65%)}
+.fbtn .r7-bloom{pointer-events:auto;cursor:pointer}
+.r7-bloom{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(80%,54dvh,460px);margin:0 auto;-webkit-tap-highlight-color:transparent}
+.r7-win{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:50% 50% 16px 16px/36% 36% 16px 16px;overflow:hidden;background:#efe0c0;
+ box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--gilt),0 26px 40px -26px rgba(90,55,15,.6),0 2px 0 rgba(90,60,20,.08);
+ transform-origin:50% 100%;animation:r7breathe 8s ease-in-out infinite}
+.r7-win video,.r7-win img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.r7-win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 6px var(--card),inset 0 0 0 7px var(--gilt),inset 0 0 40px rgba(90,55,15,.18);pointer-events:none}
+/* a painting that isn't animated still ripens: muted and pale as a seed, full colour at the end */
+.r7-still .r7-img{filter:saturate(calc(.45 + .55*var(--g))) sepia(calc(.28 - .28*var(--g))) brightness(calc(1.07 - .07*var(--g)));transform:scale(calc(.94 + .06*var(--g)));transition:filter 1.6s ease,transform 1.6s ease}
+.r7-light{position:absolute;inset:0;background:radial-gradient(60% 50% at 22% 14%,rgba(255,220,150,.55),transparent 70%);mix-blend-mode:soft-light;opacity:calc(.25 + .45*var(--g));animation:r7flicker 11s ease-in-out infinite;pointer-events:none}
+.r7-grow .r7-light{opacity:.95;transition:opacity 1.2s}
+.r7-tap .r7-win{animation:r7tap 1s cubic-bezier(.3,.7,.2,1),r7breathe 8s ease-in-out 1s infinite}
+.r7-cap{font:500 13px/1.3 Barlow,system-ui,sans-serif;color:var(--mute);background:color-mix(in srgb,var(--card) 88%,transparent);border:1px solid color-mix(in srgb,var(--gilt) 60%,transparent);border-radius:999px;padding:5px 12px;text-align:center;max-width:100%}
+.r7-cap i{font-style:normal;font-variant:small-caps;letter-spacing:.06em;color:var(--gold);margin-right:3px}
+@keyframes r7breathe{0%,100%{transform:rotate(-.5deg) scale(1)}50%{transform:rotate(.5deg) scale(1.012)}}
+@keyframes r7flicker{0%,100%{transform:translate(0,0)}50%{transform:translate(3%,2%)}}
+@keyframes r7tap{0%{transform:scale(1)}35%{transform:scale(1.035) rotate(-1deg)}100%{transform:scale(1)}}
+
+/* ---------- the record and songbird, playing in a round frame ---------- */
+.r7-song{float:right;width:76px;height:76px;margin:-4px 0 0 10px;border-radius:50%;overflow:hidden;box-shadow:inset 0 0 0 3px var(--card),0 0 0 1px var(--gilt),0 10px 18px -12px rgba(60,40,10,.6);background:#f2e6cc;position:relative;z-index:2}
+.r7-song video,.r7-song img{width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.08)}
+.hm-top .r7-song{position:absolute;right:16px;top:58px;float:none;margin:0}
+nav.subs+.r7-song{margin:6px 0 0 10px}
+
+/* ---------- choose a flower ---------- */
+.r7-pc{max-height:86dvh;display:flex;flex-direction:column}
+.r7-pc #r7pq{margin:10px 0}
+.r7-vl{overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;padding:2px;overscroll-behavior:contain}
+.r7-vo{display:flex;flex-direction:column;text-align:left;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:6px;cursor:pointer;color:var(--ink);font:inherit;min-height:44px}
+.r7-vo img,.r7-ph{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:grid;place-items:center;background:var(--blush);color:var(--gilt);font-size:34px}
+.r7-vo b{font-weight:600;font-size:13.5px;line-height:1.25}.r7-vo small{display:block;color:var(--mute);font-size:12px}
+.r7-vo.on{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose)}
+
+@media (prefers-reduced-motion:reduce){.r7-win,.r7-light,.r7-tap .r7-win{animation:none}}
+
+/* fixes after the first look */
+html.r7 .hm-top h1{white-space:nowrap;font-size:clamp(23px,6.4vw,38px)}
+html.r7 .dock::before{display:none}
+.r7-vo{height:auto!important;min-height:0;white-space:normal;justify-content:flex-start;align-items:stretch}
+.r7-vl{grid-auto-rows:max-content}
+.r7-cap{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hm-top .r7-song{top:calc(100% + 4px);right:18px;width:64px;height:64px}
+html[data-eve] .hm-top .r7-song{display:none}
+html.r7[data-eve] .btn.p:not(.seed *),html.r7[data-eve] .btn.p.lis:not(.seed *){color:#1e1a2a}
