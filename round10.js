@@ -264,7 +264,7 @@ if (cn0) V.clubnight = (...a) => { const out = cn0(...a), m = /<\/p><h1>([^<]+)<
 const dy0 = V.days;
 if (dy0) V.days = (...a) => { const out = dy0(...a), e = X.dayOf(T()), did = e && (num(e.m) > 0 || num(e.p) > 0), rest = e && e.rest;
   const recent = S().days.some(x => x.rest && x.d !== T() && (new Date(T()) - new Date(x.d)) / 864e5 < 7);
-  const box = `<section class="panel r10-rest"><h2>Today</h2><p class="note">One rest day a week keeps your streak growing.</p>${did ? '<p class="note">You’ve read today, so there’s nothing to rest.</p>' : rest ? '<p>Today is a rest day. Your streak is safe.</p><button class="btn sm" data-r10="rest">Undo the rest day</button>' : recent ? '<p class="note">You’ve had a rest day this week. Even a page or two keeps it going.</p>' : '<button class="btn" data-r10="rest">Make today a rest day</button>'}${sounds()}${checkin()}</section>`;
+  const box = `<section class="panel r10-rest"><h2>Rest day</h2><p class="note">One rest day a week keeps your streak growing.</p>${did ? '<p class="note">You’ve read today, so there’s nothing to rest.</p>' : rest ? '<p>Today is a rest day. Your streak is safe.</p><button class="btn sm" data-r10="rest">Undo the rest day</button>' : recent ? '<p class="note">You’ve had a rest day this week. Even a page or two keeps it going.</p>' : '<button class="btn" data-r10="rest">Make today a rest day</button>'}</section>`;
   return out.replace('</div><section class="seed" id="wform">', '</div>' + box + '<section class="seed" id="wform">') };
 
 /* ---------- 1. Pick by mood tag, and the Seed tray ---------- */
@@ -274,19 +274,18 @@ const seedsLoad = () => { if (!signed()) return; if (SEEDS === undefined) { SEED
 const tb0 = V.tbr;
 if (tb0) V.tbr = (...a) => { seedsLoad(); const out = tb0(...a);
   const inbox = Array.isArray(SEEDS) && SEEDS.length ? `<section class="panel r10-inbox"><h2>Seeds from friends</h2>${SEEDS.map(x => `<div class="r10-sd"><div><b>${esc(x.t)}</b>${x.a ? ` <span class="note">by ${esc(x.a)}</span>` : ''}<small>From ${esc(x.from)}${x.n ? ': “' + esc(x.n) + '”' : ''}</small></div><div class="row"><button class="btn sm p" data-r10="seedkeep" data-id="${num(x.id)}">Plant it</button><button class="btn sm" data-r10="seedgo" data-id="${num(x.id)}">Let it go</button></div></div>`).join('')}</section>` : '';
-  return inbox + `<p class="r10-bar"><a class="btn sm" href="#mood">Pick by mood tag</a><a class="btn sm" href="#comfort">Comfort shelf</a></p>` + out };
+  return inbox + `<p class="r10-bar"><a class="btn sm" href="#mood">Pick by mood</a><a class="btn sm" href="#comfort">Comfort shelf</a></p>` + out };
 V.mood = () => { const s = S(), m = b => (!pickM || (b.mood || []).includes(pickM)) && (!pickP || b.mpace === pickP);
   const seeds = s.tbr.filter(t => t.status !== 'read' && (pickM || pickP) && m(t)), loved = s.books.filter(b => isRead(b) && (pickM || pickP) && m(b) && rating(b) >= 4).slice(0, 12);
   const untagged = s.tbr.filter(t => !(t.mood || []).length).length;
-  return `<h1 class="vt">Pick by mood</h1><section class="panel"><p class="note">Tap a mood and a pace. Your seeds tagged that way come up first.</p><div class="r10-chips">${MOOD.map(v => `<button class="chip" data-r10="pm" data-v="${v}" aria-pressed="${pickM === v}">${v}</button>`).join('')}</div><div class="r10-chips">${PACE.map(v => `<button class="chip" data-r10="pp" data-v="${v}" aria-pressed="${pickP === v}">${v}</button>`).join('')}</div></section>
-  ${pickM || pickP ? `<section class="panel"><h2>Seeds that fit</h2>${seeds.length ? seeds.map(t => `<button class="r10-li" data-edit="tbr" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.author || '')}</span></button>`).join('') : '<p class="note">None tagged that way yet.</p>'}${untagged ? `<p class="note">${untagged} ${untagged === 1 ? 'seed has' : 'seeds have'} no mood yet. Open one to tag it, or try the mood wheel on the Seed tray, which reads what you type.</p>` : ''}</section>
+  return `<h1 class="vt">Pick by mood</h1><section class="panel"><p class="note">Tap a mood and a pace. Your seeds tagged that way come up first.</p><div class="r10-chips">${MOOD.map(v => `<button class="chip" data-r10="pm" data-v="${v}" aria-pressed="${pickM === v}">${v}</button>`).join('')}</div><div class="r10-chips">${PACE.map(v => `<button class="chip" data-r10="pp" data-v="${v}" aria-pressed="${pickP === v}">${v}</button>`).join('')}</div></section>${X.moodBox ? X.moodBox() : ''}
+  ${pickM || pickP ? `<section class="panel"><h2>Seeds that fit</h2>${seeds.length ? seeds.map(t => `<button class="r10-li" data-edit="tbr" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.author || '')}</span></button>`).join('') : '<p class="note">None tagged that way yet.</p>'}${untagged ? `<p class="note">${untagged} ${untagged === 1 ? 'seed has' : 'seeds have'} no mood yet. Open one to tag it, and it shows up here.</p>` : ''}</section>
   <section class="panel"><h2>Loved before, with the same feel</h2>${loved.length ? loved.map(b => `<button class="r10-li" data-edit="book" data-id="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.author || '')}</span></button>`).join('') : '<p class="note">Nothing yet. Tag the books you finish, and this fills in.</p>'}</section>` : ''}` };
 
 /* ---------- 18. Comfort shelf ---------- */
 V.comfort = () => { const c = comfort(), e = wb() || {};
   return `<h1 class="vt">Comfort shelf</h1><section class="panel"><p class="note">Books you tagged as comfort reads or would reread, and cozy or hopeful ones.${phase() === 0 ? ' It’s an inner winter day, so be gentle with yourself.' : ''}</p>${c.books.length ? c.books.slice(0, 30).map(b => `<button class="r10-li" data-edit="book" data-id="${esc(b.id)}"><b>${esc(b.title)}</b><span>${esc(b.author || '')}</span>${petals(rating(b))}</button>`).join('') : '<p class="note">Nothing here yet. In a book’s details, tag it “Comfort read” or pick the Cozy mood.</p>'}</section>
-  ${c.seeds.length ? `<section class="panel"><h2>Cozy seeds waiting</h2>${c.seeds.slice(0, 20).map(t => `<button class="r10-li" data-edit="tbr" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.author || '')}</span></button>`).join('')}</section>` : ''}
-  <section class="panel">${checkin()}</section>` };
+  ${c.seeds.length ? `<section class="panel"><h2>Cozy seeds waiting</h2>${c.seeds.slice(0, 20).map(t => `<button class="r10-li" data-edit="tbr" data-id="${esc(t.id)}"><b>${esc(t.title)}</b><span>${esc(t.author || '')}</span></button>`).join('')}</section>` : ''}` };
 
 /* ---------- 11. Word bank ---------- */
 let wbMsg = '';

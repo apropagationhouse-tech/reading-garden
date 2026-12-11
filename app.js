@@ -249,7 +249,7 @@ const V={
   <label class="ck"><input type="checkbox" id="po"${pickF.own?' checked':''}>Only books I have</label><label class="ck"><input type="checkbox" id="pw"${pickF.wheel?' checked':''}>Only “on the wheel”</label></div>${howCard()}
   <div class="sd-card" aria-live="polite">${pick?`<p class="note" style="margin:0">${spinning?'Shuffling the packet…':'Plant this one next'}</p><h2 id="pickt">${esc(pick.title)}</h2><p style="margin:2px 0 0">${spinning?'&nbsp;':esc(pick.author||'')+(serOf(pick)?' · '+esc(serOf(pick))+(num(pick.seriesNo)?' #'+esc(pick.seriesNo):''):'')}${spinning?'':pick.pages?` · ${esc(pick.pages)} pages`:''}${!spinning&&pick.grRating?` · Goodreads ${esc(pick.grRating)}`:''}</p>${spinning?'':fmHave(pick)}${!spinning&&pick.summary?`<p class="note" style="margin:8px 0 0">${esc(pick.summary)}</p>`:''}`:`<p style="margin:0">${pool.length?'Tap the button and let the packet decide.':'No seeds match these filters yet.'}</p>`}</div>
   <div class="row" style="margin:12px 0 0"><button class="btn p" id="spin"${spinning||!pool.length?' disabled':''}>${pick?'Pick again':'Pick a seed'}</button>${pick&&pick.id&&!spinning?`<button class="btn" id="plant">Plant it — start reading</button>`:''}</div>
-  ${SAMPLE?`<div class="sd-mood"><input class="in" id="mood" placeholder="Or describe a mood: cozy and short, make me cry…" value="${esc(moodText)}" aria-label="Describe a reading mood"><button class="btn" id="moodgo"${moodBusy||!pool.length?' disabled':''}>${moodBusy?'Choosing…':'Pick by mood'}</button></div>${moodCards(pool)}`:''}</section>
+  </section>
   ${seedShell(counts)}`;
  },
  quotes(){
@@ -1461,6 +1461,7 @@ window.RG={V,TABS,MOREG,O,DECK,GEMS,esc,uid,isRead,tkey,todayISO,moonDeg,save,to
  /* Round 6 */ NAV,IC,upDay,get push(){return push},get dirtyN(){return dirty.size},get prog(){return prog},set prog(f){prog=f},set render(f){render=f}};
 window.RG5={mini,headSVG,fkOf,palOf,growth,gCur,rating,num,isNF,monthOf,prettyD,waterStreaks,YB,frLoad,get curMonth(){return curMonth},get FR(){return FR}};
 window.RG6H={FK,SPFOR,SPECIES,species,gl,cover,plant,fmtN,prettyD,jbook,setLook};
-/* Round 10 */ window.RG10={SPEC,O,dayOf,cWhere,cPh,CN,stats,YB,tmTotals,isoOf,yestISO,waterStreaks,get curMonth(){return curMonth}};
+/* Round 10 */ const moodBox=()=>{if(!SAMPLE)return'';const pool=seedPool();return`<section class="panel r11-mood"><h2>Or describe it</h2><div class="sd-mood"><input class="in" id="mood" placeholder="Cozy and short, make me cry…" value="${esc(moodText)}" aria-label="Describe a reading mood"><button class="btn" id="moodgo"${moodBusy||!pool.length?' disabled':''}>${moodBusy?'Choosing…':'Find a seed'}</button></div>${moodCards(pool)}</section>`};
+window.RG10={moodBox,SPEC,O,dayOf,cWhere,cPh,CN,stats,YB,tmTotals,isoOf,yestISO,waterStreaks,get curMonth(){return curMonth}};
 render();
 }

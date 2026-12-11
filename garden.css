@@ -1578,3 +1578,19 @@ body[data-r=home] #view .str{color:var(--ink);border-color:color-mix(in srgb,#c9
 @keyframes r10fall{to{transform:translateY(340px) rotate(220deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.r10-pet-bee,#stage[data-wx]::after,.r10-celc i,.r10-pet.hop{animation:none}}
 @media (forced-colors:active){.r10-ring{border:2px solid CanvasText}.r10-bar1 i{background:Highlight}}
+
+/* ===== Round 11: Settings in groups ===== */
+.r11-set{display:grid;gap:10px;margin-bottom:14px}
+.r11-g{padding:0}
+.r11-g>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;min-height:44px}
+.r11-g>summary::-webkit-details-marker{display:none}
+.r11-g>summary span{flex:1;display:grid;gap:2px}
+.r11-g>summary b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:20px;color:var(--ink)}
+.r11-g>summary small{color:var(--mute);font-size:13px}
+.r11-g>summary:focus-visible{outline:2px solid var(--accent,#5b7a3a);outline-offset:2px;border-radius:14px}
+.r11-in{padding:0 16px 14px;display:grid;gap:12px}
+.r11-sub+.r11-sub,.r11-in>.f+.r11-sub,.r11-in>.r11-sub+.f{border-top:1px solid var(--line);padding-top:12px}
+.r11-h{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.r11-top{margin-bottom:10px}
+.r11-sub.r5set{margin-top:0}
+.r11-mood{margin-top:12px}

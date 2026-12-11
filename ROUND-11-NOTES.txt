@@ -1,0 +1,42 @@
+READING GARDEN · ROUND 11: TIDIER · December 11, 2026
+
+This zip includes everything from Rounds 8, 9 and 10, so you can upload just this one.
+
+HOW TO INSTALL
+1. Copy the files in this zip into your app folder (the GitHub repo), replacing the old ones.
+   round11.js is new. app.js, round10.js, garden.css, index.html and sw.js changed.
+2. No new SQL. If you haven't yet, run round8-social.sql and then round10.sql once each
+   in Supabase > SQL Editor (see ROUND-10-NOTES.txt).
+3. Phones pick up the new version on their next open.
+
+WHAT CHANGED
+1. Settings fits on one phone screen.
+   - The garden name and sign-in stay at the top.
+   - Everything else folds into six groups that open with a tap:
+     Your reading, Look and feel, Evenings, Saving and backups, Rating rubrics,
+     and Private, on this phone.
+   - Back up and Keep a copy are one section now, with all three buttons together.
+   - Evenings holds the evening look, the wind-down hour and gentle nudges.
+   - The yearly goal and today's goal sit side by side.
+   - A group stays open while you change things in it.
+2. More menu: 24 entries down to 20.
+   Greenhouse shelf and Pruning are still on the Seeds page. Keep a copy and Gentle nudges
+   are still in Settings. Their pages are unchanged.
+3. The December practice month: its section in Settings hides itself from January 1, 2027.
+   Whatever was chosen for counting December stays as it was.
+4. One check-in: the energy and mood check-in and the reading sounds are on the Garden page only.
+   The Reading diary keeps the rest-day button, and the Comfort shelf no longer repeats the check-in.
+5. One mood picker: Pick by mood (Seeds, or More > Little extras) is the only place.
+   The Seeds page no longer has its own typed mood box.
+   Note: the typed "describe a mood" box only works when the app runs inside Claude, because it
+   asks Claude to choose. On your GitHub Pages site it never showed, and it still won't.
+   The tap-a-mood picker works everywhere.
+
+WHAT I TESTED
+- Phone, iPad and Mac sizes in a headless browser: no errors and no sideways scrolling.
+- Settings: changing the daily goal, the library, the evening look and text size all still save,
+  and open groups stay open after a change.
+- The practice month hides with the clock set to January 3, 2027.
+- The typed mood box shows on Pick by mood when the Claude helper is present.
+NOT TESTED: a real phone, or Settings while signed in with a real account. Any section I didn't
+plan for stays as it was, below the groups.
