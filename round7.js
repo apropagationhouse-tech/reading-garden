@@ -31,6 +31,9 @@ document.addEventListener('load', e => { const t = e.target; if (t.classList && 
 
 const b0 = G.bigFlower;
 G.bigFlower = (b, g) => plate(b, num(g));
+/* Round 15: the genre flowers and botanical plates build on these */
+const hasArt = n => n === ANIM || PAINTED.has(n) || !!ls.get('r7-has-' + slug(n));
+G.r7 = { b0, plate: (b, g) => plate(b, num(g)), vOf, pref, slug, ANIM, PAINTED, SEEDS, has: hasArt, open: () => openPick() };
 function num(v) { const n = parseFloat(v); return isFinite(n) ? n : 0 }
 
 /* play the calendula forward from where it was to where it is now.
@@ -109,19 +112,14 @@ document.addEventListener('click', e => {
 }, true);
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && pick) { pick = null; drawPick() } });
 
-/* ---------- the record and songbird, playing in the corner ---------- */
-const songbird = () => `<span class="r7-song" aria-hidden="true">${still ? '<img src="art7/record-loop.jpg" alt="">' : '<video autoplay loop muted playsinline preload="auto" poster="art7/record-loop.jpg"><source src="art7/record-loop.mp4" type="video/mp4"></video>'}</span>`;
+/* Round 15: the record and songbird in the corner are gone, for a simpler, calmer page */
 
 /* ---------- after each render ---------- */
 const r0 = G.render;
 G.render = function () {
   const out = r0.apply(this, arguments);
   try {
-    const r = document.body.dataset.r, view = $('#view');
     document.documentElement.classList.add('r7');
-    if (view && ['home', 'sky', 'club', 'journal'].includes(r) && !view.querySelector('.r7-song')) {
-      const top = view.querySelector('.hm-top, h1.vt, nav.subs'); if (top) top.insertAdjacentHTML(top.matches('nav.subs') ? 'afterend' : 'beforeend', songbird());
-    }
     wake();
   } catch (e) { console.error('[round7]', e) }
   return out;

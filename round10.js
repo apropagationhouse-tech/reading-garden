@@ -118,7 +118,7 @@ function goalToday() { const g = R().daily; if (!g || !num(g.n)) return null; co
 let AC = null, SN = null, sndK = '';
 function sound(k) {
   if (SN) { const s = SN; SN = null; try { s.g.gain.setTargetAtTime(0, AC.currentTime, .4); setTimeout(() => { try { s.src.stop(); s.lfo && s.lfo.stop() } catch (e) {} }, 1500) } catch (e) {} }
-  sndK = k === sndK ? '' : k; if (!sndK) { draw(); return }
+  sndK = k === sndK ? '' : k; window.dispatchEvent(new CustomEvent('rg-sound', { detail: sndK })); if (!sndK) { draw(); return }
   try {
     AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
     const n = AC.sampleRate * 4, buf = AC.createBuffer(1, n, AC.sampleRate), d = buf.getChannelData(0); let last = 0;
@@ -132,9 +132,11 @@ function sound(k) {
     else { f.type = 'bandpass'; f.frequency.value = 700; f.Q.value = .7; lfo = AC.createOscillator(); const lg = AC.createGain(); lfo.frequency.value = .13; lg.gain.value = 260; lfo.connect(lg); lg.connect(f.frequency); lfo.start() }
     g.gain.value = 0; src.connect(f); f.connect(g); g.connect(AC.destination); src.start(); g.gain.setTargetAtTime(sndK === 'rain' ? .22 : .5, AC.currentTime, 1);
     SN = { src, g, lfo };
-  } catch (e) { sndK = ''; G.toast('Sounds aren’t available in this browser.') }
+  } catch (e) { sndK = ''; window.dispatchEvent(new CustomEvent('rg-sound', { detail: '' })); G.toast('Sounds aren’t available in this browser.') }
   draw();
 }
+/* Round 16: the record player in the cottage window plays these, and can ask for them by name */
+window.RG10S = { sound: k => sound(k), get k() { return sndK } };
 const sounds = () => `<div class="r10-chips" role="group" aria-label="Reading sounds"><span class="note">Reading sounds</span>${[['rain', 'Rain'], ['creek', 'Creek'], ['fire', 'Fire']].map(([k, n]) => `<button class="chip" data-r10="snd" data-k="${k}" aria-pressed="${sndK === k}">${n}</button>`).join('')}</div>`;
 
 /* ---------- the Today panel on the garden page ---------- */

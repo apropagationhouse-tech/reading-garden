@@ -1,0 +1,92 @@
+Reading Garden, Round 16b: Abbie's notes, the record player and the purple martins
+==================================================================================
+
+Round 16b replaces Round 16. Upload only this zip's files; the earlier Round 16 zip isn't needed.
+
+Round 16 sits on top of Round 15, which never went live. So this zip carries Round 15's files too.
+Upload everything in the list below in one go.
+
+What changed, one line for each of Abbie's notes
+ 7. QR code for friends: Book club > Friends shows a QR code for your group. A friend scans it and the
+    garden opens with your code filled in. "Save the card" makes a picture of it for your photos.
+ 8. Feedback flower: the feedback button is now a little flower beside the spark seedling, and its page
+    is called "The feedback flower".
+ 9. Clearer names and plans: each tab has a small caption (Garden: reading now, Seeds: your TBR), every
+    page has a one-line description, the garden says "Currently reading", and More > Helpful things >
+    Ways to grow shows Free with A Propagation House, Seedling, Gardener and Greenhouse.
+10. Goodreads, StoryGraph and Fable: every book and seed has links to all three, and a "Fill in from
+    Open Library" button that fills empty fields.
+11. Stepping stone: a seed with content notes asks "Before you step in" when you plant it, and the book's
+    page shows a little fence with the notes folded away. Seeds can now have content notes too.
+12. Home screen, journaling timer, podcast log: More > Helpful things > Put it on your home screen has
+    steps for iPhone, iPad, Android and computers. The Journal has a journaling timer with a log.
+    More > Your reading > Podcast log keeps episodes, clips and lines (lines can go to Quotes).
+13. Timeline: More > Helpful things > The garden's story shows every update as a vine.
+14. Quotes from anywhere: a quote can come from a therapist, a podcast, a synchronicity, a friend and
+    more, each with its own folder. "Send this line" tucks it into a friend's garden, posts it to your
+    group, or shares it.
+15. Community garden: More > Together > Community garden. Pick a mood and get a bittersweet bloom.
+    Readers can share lines, and each one waits for Keaton's approval before anyone sees it.
+16. Screenshots and back button: paste a screenshot straight into feedback (or tap "Paste a
+    screenshot"). Every inner page has "Back to ..." that returns to the page you came from.
+17. Seeds on the flower page: each flower's plate lists the seeds that will grow it, and the Flower
+    guide lists every seed with its future flower. Book 2, 3, 4 of a series each grow the next variety
+    of the genre's flower (you can turn this off in Settings).
+18-20. Journal templates: More > Your reading > Journal templates. Start from Abbie's chapter-by-chapter
+    journal (her Creative Act example, with all six parts and a 78-area tracker with page numbers), a
+    book report, "A walk through the story", or a quick check-in. "Make it yours" lets you rename it,
+    add, remove and reorder sections, and change the tracker. Paste chapter titles one per line.
+
+21. The record player: a small retro record player sits on a shelf in the cottage window, bottom
+    right of the garden. The record has a faint rainbow, pearly sheen. Tap it to choose Rain, Creek,
+    Fire or Purple martins, or to lift the needle. When a sound starts, the arm swings over and the
+    needle drops; when it stops, the arm lifts and goes back to its rest. A Listen session spins it too.
+22. Purple martins: a white martin house on a tall pole by a little creek, on their Arkansas calendar.
+    Dec 1 to Feb 14: empty, snow on the roof. Feb 15 to Mar 4: one scout on the porch rail.
+    Mar 5 to Jul 20: the colony, gliding low over the meadow at dusk. Jul 21 to Aug 15: they gather.
+    Aug 16 to Aug 31: the last few leave. Sep to Nov: the house stands empty.
+    Your streak still calls more martins in, but only while they are really here, so none fly in winter.
+    Their chatter is a fourth sound chip, off unless you turn it on, and it waits in winter.
+23. Small touches: evening "Songbird dusk" is now "Purple-martin dusk". With Reduce Motion on, the arm,
+    the record and the birds stay still. The intro and help lines point to the record player.
+
+What it does honestly, not fully
+ - Audiobooks: the garden can't play an audiobook itself. Tap Listen and the record spins while it
+   times you; the audiobook plays from your own audiobook app.
+ - The martin chatter is made by the app, not a recording of real martins.
+ - Wallet passes: Apple Wallet and Google Wallet need a paid developer account to sign a pass. The QR
+   card saves to photos instead.
+ - Goodreads, StoryGraph and Fable don't let other apps read their pages, so the garden doesn't scrape
+   them. A saved link becomes a button, and details fill in from Open Library, which is free and open.
+ - Ways to grow is shown only. Nothing is charged, there is no payment, and nothing is locked. The
+   "Donate to the developers" button shows a thank-you note until a donation link is added (one line
+   near the top of round16.js: DONATE_URL).
+ - Community garden: until the SQL below is run, the blooms come from public-domain books (Dickinson,
+   Austen, Alcott, Montgomery and others), and sharing a line says it opens soon.
+ - Seeing which of your feedback ideas "grew" on the timeline needs round10.sql, which also isn't run yet.
+
+Files to upload (Add file > Upload files, then Commit changes)
+  app.js              bridges, plus the martins' real calendar and low flight at dusk
+  garden.css          Round 15 styles (comments now say purple-martin blue)
+  garden-look.js      one comment changed
+  index.html          loads the new files
+  round4.js           "Purple-martin dusk" chip name
+  round7.js           Round 15 changes
+  round10.js          tells the record player when a sound starts or stops
+  round15.js          Round 15, plus series flowers, seeds on plates, quote sources and the feedback flower
+  round16.js          Abbie's notes, plus the story timeline entry for the record player and martins
+  round16.css         Round 16 styles
+  round16-garden.js   new: the record player and the martin house
+  round16-garden.css  new: their styles
+  qrcode.js           makes QR codes (Kazuhiko Arase's MIT-licensed library, unchanged)
+  sw.js               new cache name (garden-r16b-20261211) so phones pick up the update
+
+Not uploaded to GitHub, waiting on Keaton's yes
+  round16-community.sql   adds the community_blooms table and three functions to Supabase. Every
+                          shared line starts as "waiting" and stays hidden until approved. Readers
+                          see only their own lines; others see a line only after approval. At most
+                          10 lines a day per reader. How to approve lines is written at the top.
+                          Tested on a local copy of Postgres 16. Nothing was changed in the live
+                          Supabase project.
+
+No new Edge Function this round.
