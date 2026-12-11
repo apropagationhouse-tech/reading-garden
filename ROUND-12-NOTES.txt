@@ -1,0 +1,43 @@
+Reading Garden, Round 12: sparks that reach the iPad
+
+WHAT WAS WRONG
+The Seed Sanctuary (the seedling button for catching a spark) was built in an
+earlier chat as "reading-garden-round2.zip", but its code never reached GitHub.
+None of the nine uploads in the repository contain it, and the database has no
+saved sparks for anyone. So the live app on the phone and the iPad had no spark
+feature at all, and there was nothing to sync.
+
+WHAT ROUND 12 DOES
+- A small seedling button on every screen. On phones it sits bottom-left above
+  the tabs; on a computer it sits beside the side menu; on the Garden screen it
+  sits in the top row beside "Start a streak" so it never covers the week.
+- Tapping it opens "Catch a spark". Type a thought and tap Keep it. Each spark
+  keeps the date, the screen it came from and the book being read. The three
+  newest show under the box.
+- Seed Sanctuary page: More, then Your reading, then Seed Sanctuary. Every
+  spark by day, with a box to add one. Deleting takes two taps.
+- Sparks have their own synced list ("sparks"), saved to your own account the
+  same way as books and the journal, item by item, so two devices adding sparks
+  at the same moment both keep theirs. A spark caught on the phone shows on the
+  iPad within a second or two while it's open, or the next time it's opened.
+- Private: only the signed-in owner can read them. Friends never see them.
+- Escape closes the sheet, Ctrl or Cmd + Enter keeps a spark, focus stays in
+  the sheet while it's open.
+
+INSTALL
+1. Upload these 6 files to the reading-garden repository, replacing the old ones:
+   app.js, cloud.js, round12.js (new), garden.css, index.html, sw.js
+2. No SQL to run. The database already accepts the new "sparks" list.
+3. On the phone and the iPad, close the app fully and open it again (the
+   service worker is now garden-r12-20261211). Both need to be signed in to the
+   same account.
+4. Catch a spark on the phone, then open Seed Sanctuary on the iPad.
+
+TESTED
+- Two simulated devices (phone 390x844 and iPad 820x1180) sharing one fake
+  account backend: phone spark appeared on the iPad; iPad spark appeared in the
+  phone's open sheet; a delete on the phone reached the iPad; two sparks saved
+  at the same moment on both devices were both kept on both.
+- Garden, Journal, More, Seeds and Settings at phone, iPad and Mac sizes, no
+  sideways scrolling, no page errors. Round 10 and 11 checks still pass.
+- Not tested: the real Supabase account. That needs the upload.

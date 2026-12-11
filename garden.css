@@ -1594,3 +1594,23 @@ body[data-r=home] #view .str{color:var(--ink);border-color:color-mix(in srgb,#c9
 .r11-top{margin-bottom:10px}
 .r11-sub.r5set{margin-top:0}
 .r11-mood{margin-top:12px}
+
+/* ---------- Round 12: Seed Sanctuary ---------- */
+.r12-btn{position:fixed;left:12px;bottom:calc(var(--tab,76px) + var(--sab,0px) + 12px);z-index:14;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 92%,transparent);color:var(--rose);display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 4px 14px rgba(42,44,69,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.r12-btn:hover{transform:translateY(-1px)}.r12-btn:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+.r12-btn[hidden]{display:none}
+@media(min-width:900px){.r12-btn{left:120px;bottom:18px}}
+@media print{.r12-btn{display:none}}
+.r12-sheet{z-index:41}
+.r12-card{max-height:88dvh;overflow:auto}
+.r12-card h2{margin:0 0 4px}
+.r12-lab{display:block;font-weight:600;margin:12px 0 6px}
+.r12-tx{width:100%;min-height:76px;resize:vertical;font:inherit;line-height:1.45}
+.r12-all{margin-left:auto}
+.r12-sub{font-size:16px;margin:16px 0 6px}
+.r12-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.r12-it{position:relative;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--card) 70%,transparent);display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:start}
+.r12-t{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;grid-column:1}
+.r12-m{margin:0;color:var(--mute);font-size:13px;grid-column:1}
+.r12-del{grid-column:2;grid-row:1/3;align-self:center;min-height:44px}
+.r12-btn.r12-in{position:static;flex:none;margin-left:auto;box-shadow:none}

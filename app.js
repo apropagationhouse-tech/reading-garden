@@ -52,15 +52,15 @@ const LIB=new Set(['Library','Libby','Hoopla','Borrowed']);
 
 /* ---------- state + saving ---------- */
 const KEY='reading-tracker-2027';
-let S={goal:52,countTest:true,clubName:'',clubRule:{nth:1,dow:4},books:[],series:[],tbr:[],quotes:[],club:[],days:[],sess:[],journal:[]},BASE=null;
+let S={goal:52,countTest:true,clubName:'',clubRule:{nth:1,dow:4},books:[],series:[],tbr:[],quotes:[],club:[],days:[],sess:[],journal:[],sparks:[]},BASE=null;
 const YFN={};
 const YB=()=>S.books.filter(b=>b.month===TEST?YR===2027&&S.countTest!==false:yearOf(b.month)===YR);
-try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Array.isArray(c.books)){BASE=c._base;delete c._base;S={...S,...c}}if(!Array.isArray(S.club))S.club=[];if(!Array.isArray(S.days))S.days=[];if(!Array.isArray(S.sess))S.sess=[];if(!Array.isArray(S.journal))S.journal=[]}catch(e){}
+try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&Array.isArray(c.books)){BASE=c._base;delete c._base;S={...S,...c}}if(!Array.isArray(S.club))S.club=[];if(!Array.isArray(S.days))S.days=[];if(!Array.isArray(S.sess))S.sess=[];if(!Array.isArray(S.journal))S.journal=[];if(!Array.isArray(S.sparks))S.sparks=[]}catch(e){}
 const stat=$('#savestat');
 let RDB=null,refs=null,dirty=new Set(),busy=false,tmr=null;
 stat.textContent='Saved on this device';
 /* ---------- saving + live sync: every list is merged item by item against the last synced copy, so two devices never overwrite each other ---------- */
-const PARTS=['meta','books','series','tbr','quotes','club','journal','sess','days'];
+const PARTS=['meta','books','series','tbr','quotes','club','journal','sess','days','sparks'];
 const copyOf=x=>x===undefined?undefined:JSON.parse(JSON.stringify(x));
 const canon=x=>Array.isArray(x)?'['+x.map(canon).join()+']':x&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join()+'}':JSON.stringify(x)??'null';
 const same=(a,b)=>canon(a)===canon(b);
@@ -332,7 +332,7 @@ function importGR(text){
 const NTH=['Not a set day','First','Second','Third','Fourth','Last'],DOWS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 function ruleDate(y,mo){const r=S.clubRule;if(!r||!r.nth)return'';let d;if(r.nth===5){const last=new Date(y,mo,0);d=last.getDate()-((last.getDay()-r.dow+7)%7)}else{const f=new Date(y,mo-1,1);d=1+((r.dow-f.getDay()+7)%7)+(r.nth-1)*7}return`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
 function applyRule(){let ch=0;(S.club||[]).forEach(c=>{if(!c.meet||!(c.dayTBD||c.ruled))return;const y=+c.meet.slice(0,4),m=+c.meet.slice(5,7);if(S.clubRule&&S.clubRule.nth){const nd=ruleDate(y,m);if(nd!==c.meet||c.dayTBD){c.meet=nd;c.dayTBD=0;c.ruled=1;ch=1}}else if(c.ruled){c.meet=c.meet.slice(0,8)+'01';c.dayTBD=1;c.ruled=0;ch=1}});if(ch)save('club');return ch}
-function syncIn(v,merge){const A=['books','series','tbr','quotes','club'];let added=0,updated=0;
+function syncIn(v,merge){const A=['books','series','tbr','quotes','club','sparks'];let added=0,updated=0;
  if(!merge){S={...S,...v,goal:num(v.goal)||52,countTest:v.countTest!==false};A.forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!Array.isArray(S.days))S.days=[];if(!S.prompts||typeof S.prompts!=='object')S.prompts={};return`Replaced: ${S.books.length} books, ${S.tbr.length} seeds, ${S.club.length} club picks.`}
  A.forEach(k=>{(v[k]||[]).forEach(it=>{if(!it||typeof it!=='object')return;const low=x=>String(x||'').trim().toLowerCase();const i=S[k].findIndex(x=>x.id===it.id||(k!=='quotes'&&it.title&&low(x.title)===low(it.title)&&low(x.author)===low(it.author)));if(i>=0){S[k][i]={...S[k][i],...it};updated++}else{S[k].push(it);added++}})});
  (Array.isArray(v.days)?v.days:[]).forEach(d=>{if(!d||!d.d)return;const i=S.days.findIndex(x=>x.d===d.d);if(i>=0)S.days[i]={...S.days[i],...d};else S.days.push(d)});
