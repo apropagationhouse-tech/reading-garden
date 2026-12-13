@@ -1,0 +1,113 @@
+--- orig/round15.js	2026-12-13 13:56:47.291184707 +0000
++++ rg/round15.js	2026-12-13 14:04:04.418197482 +0000
+@@ -43,7 +43,9 @@
+   ['Verbena', 'Brazilian vervain', 'Verbena bonariensis', 'Verbenaceae', 'berry', '#b99ad6', '#5d3d8c'],
+   ['Wild Marjoram', 'Wild marjoram', 'Origanum vulgare', 'Lamiaceae', 'berry', '#e8c6dc', '#9a4f80']];
+ const LAT = { 'Viola Imperial Antique Shades': 'Viola × wittrockiana', 'Morning Glory Chocolate': 'Ipomoea nil' };
+-const spOf = v => SP.find(s => v === s[0] || String(v).startsWith(s[0] + ' ')) || SP[0];
++/* Round 17: a heritage plate (its name starts "h:") reads its names and colours from round17-flowers.js */
++const HF = v => G.hf && typeof v === 'string' && v.startsWith('h:') ? G.hf.get(v) : null, HR = new Map();
++const spOf = v => { const h = HF(v); if (h) { if (!HR.has(v)) HR.set(v, [v, h.n, h.l, '', h.k, h.a, h.z]); return HR.get(v) } return SP.find(s => v === s[0] || String(v).startsWith(s[0] + ' ')) || SP[0] };
+ const cvOf = v => { const s = spOf(v); return String(v).startsWith(s[0]) ? String(v).slice(s[0].length).replace(/\s+OG$/, '').trim() : '' };
+ const latOf = v => LAT[v] || spOf(v)[2];
+ 
+@@ -75,18 +77,20 @@
+ const GV = new Map(GN.map(x => [x[0], x])), VP = new Map(GN.map(x => [x[1], { a: x[2], z: x[3] }]));
+ /* colours for a variety someone chose that no genre uses, read from its name */
+ const COL = [['chocolate', '#c9a8a0', '#5a2e2a'], ['terracotta', '#f1cdb8', '#b0634a'], ['lipstick', '#f2a7b8', '#b8204a'], ['cranberr', '#e7a3b0', '#8a2c45'], ['raspberry', '#f6d0dc', '#b33a66'], ['grape', '#cbb0d6', '#5e3470'], ['plum', '#b784b7', '#54264f'], ['blue', '#cdd6f2', '#3d4d94'], ['lavender', '#e6dbf3', '#9477bd'], ['purple', '#e6c3e6', '#8e3f8e'], ['grey', '#e2dcdf', '#8a7f88'], ['salmon', '#fbd3c4', '#e0806a'], ['coral', '#fbc9b8', '#e06c56'], ['apricot', '#fbd9b4', '#dd8256'], ['peach', '#fcdcc4', '#e9946a'], ['orange', '#fdd9a6', '#e8822e'], ['lemon', '#fbefbe', '#dcae47'], ['yellow', '#fbefbe', '#dcae47'], ['lime', '#e8eeb0', '#9aa63a'], ['rose', '#f4d3d3', '#c27b88'], ['pink', '#f8dde3', '#d98aa0'], ['ivory', '#fffdf4', '#e9dcb9'], ['white', '#fbfaf4', '#d9d2bd'], ['pastel', '#f6e1e6', '#c9a0c0']];
+-const palV = v => { if (VP.has(v)) return VP.get(v); const n = String(v).toLowerCase(), c = COL.find(x => n.includes(x[0])); if (c) return { a: c[1], z: c[2] }; const s = spOf(v); return { a: s[5], z: s[6] } };
++const palV = v => { const h = HF(v); if (h) return { a: h.a, z: h.z }; if (VP.has(v)) return VP.get(v); const n = String(v).toLowerCase(), c = COL.find(x => n.includes(x[0])); if (c) return { a: c[1], z: c[2] }; const s = spOf(v); return { a: s[5], z: s[6] } };
+ const kindV = v => spOf(v)[4];
+ 
+ /* which variety a book grows as: the one chosen for it, else its genre's, else the garden's default */
+-const genreV = b => { for (const g of gl(b && b.genre)) if (GV.has(g)) return GV.get(g)[1]; return '' };
++/* Round 17: each reader can give a genre a different flower (saved in their own garden); this is the one it grows now */
++const effG = g => (G.hf && G.hf.pick && G.hf.pick(g)) || GV.get(g)[1];
++const genreV = b => { for (const g of gl(b && b.genre)) if (GV.has(g)) return effG(g); return '' };
+ /* Round 16: books in a series move through the varieties of their genre's flower, one per book number
+    (Book 1 is the genre's own flower, Book 2 the next variety of the same plant, and so on). */
+ const serOn = () => !(S().r16 && S().r16.serOff);
+ const famOf = v => { const sp = spOf(v); return R7.SEEDS.filter(x => spOf(x) === sp) };
+ const serV = b => { const n = Math.round(num(b && b.seriesNo)), g = genreV(b); if (!serOn() || !g || n < 2 || !(b.series || '').trim()) return ''; const F = famOf(g); if (F.length < 2) return ''; const i = Math.max(0, F.indexOf(g)); return F[(i + n - 1) % F.length] };
+ const vFor = b => (b && b.v7) || serV(b) || genreV(b) || R7.pref();
+-const genresOf = v => GN.filter(x => x[1] === v).map(x => x[0]);
++const genresOf = v => GN.filter(x => effG(x[0]) === v).map(x => x[0]);
+ const nameOf = v => spOf(v)[1];
+ 
+ /* the meadow, the harvest and every small flower follow the variety too */
+@@ -99,6 +103,10 @@
+ G.bigFlower = (b, g) => {
+   g = num(g); const v = vFor(b || {});
+   if (R7.has(v)) return R7.plate({ ...(b || {}), v7: v }, g).replace(/<span class="r7-cap">[\s\S]*?<\/span>/, SPACER);
++  /* Round 17: a heritage plate develops from a faint print to full colour as the book is read; drawn in ink if it can't load */
++  const H = HF(v);
++  if (H) { const off = `onerror="this.parentNode.classList.add('rhf-off')"`;
++    return `<span class="r7-bloom rhf-grow" data-b="${esc((b && b.id) || 'demo')}" style="--g:${g.toFixed(3)}"><span class="r7-win r15-win rhf-win" role="img" aria-label="${esc(H.n)}, a heritage plate"><img class="rhf-gh" alt="" decoding="async" src="${esc(H.src)}" ${off}><img class="rhf-lit" alt="" decoding="async" src="${esc(H.src)}" ${off}><span class="rhf-fall" aria-hidden="true">${R7.b0(b, g)}</span><i class="r7-light"></i></span>${SPACER}</span>` }
+   /* until a painting exists, the plant is drawn in ink and wash over a faint pencil sketch of the grown flower */
+   const ghost = g < .99 ? `<span class="r15-ghost" aria-hidden="true">${R7.b0(b, 1).replace(/ role="img" aria-label="[^"]*"/, '')}</span>` : '';
+   return `<span class="r7-bloom r15-drawn" data-b="${esc((b && b.id) || 'demo')}" style="--g:${g.toFixed(3)}"><span class="r7-win r15-win">${ghost}${R7.b0(b, g)}<i class="r7-light"></i></span>${SPACER}</span>`;
+@@ -106,7 +114,7 @@
+ 
+ /* the name under the flower: common name, cultivar, genre and Latin name, like the label on a plate */
+ function nameBtn(b) {
+-  const v = vFor(b), gs = gl(b.genre).filter(g => GV.has(g) && GV.get(g)[1] === v), gen = gs[0] || gl(b.genre)[0] || '', cv = cvOf(v);
++  const v = vFor(b), gs = gl(b.genre).filter(g => GV.has(g) && effG(g) === v), gen = gs[0] || gl(b.genre)[0] || '', cv = cvOf(v);
+   return `<button class="r15-name" data-r15="plate" data-v="${esc(v)}" data-id="${esc(b.id || '')}" aria-label="${esc(`${nameOf(v)}${cv ? ' ' + cv : ''}${gen ? ', the flower for ' + gen : ''}. Open its plate`)}"><span class="r15-n1"><b>${esc(nameOf(v))}</b>${cv ? ` <span class="r15-cv">‘${esc(cv)}’</span>` : ''}</span><span class="r15-n2">${gen ? `${esc(gen)} · ` : ''}<i>${esc(latOf(v))}</i></span></button>`;
+ }
+ 
+@@ -114,7 +122,7 @@
+ const H5 = window.RG5 || {};
+ const miniSVG = (b, h = 90, cls = '') => H5.mini ? `<svg class="r15-mini ${cls}" viewBox="-62 ${-h - 92} 124 ${h + 98}" aria-hidden="true">${H5.mini(b, h)}</svg>` : '';
+ const art = v => R7.has(v) ? `art7/v/${R7.slug(v)}.webp` : '';
+-const thumb = (v, h = 90) => art(v) ? `<img class="r15-art" alt="" loading="lazy" src="${art(v)}">` : miniSVG({ v7: v, genre: genresOf(v) }, h);
++const thumb = (v, h = 90) => HF(v) ? `<span class="rhf-th">${G.hf.img(HF(v), 'r15-art rhf-img')}${miniSVG({ v7: v }, h, 'rhf-fb')}</span>` : art(v) ? `<img class="r15-art" alt="" loading="lazy" src="${art(v)}">` : miniSVG({ v7: v, genre: genresOf(v) }, h);
+ /* a plate's figure: a whole plant in ink and wash, with a still watercolour edge */
+ const WASH = '<filter id="r15wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>';
+ function figure(v) {
+@@ -130,26 +138,28 @@
+ /* ---------- the plate ---------- */
+ const booksWith = v => (S().books || []).filter(b => vFor(b) === v);
+ const seedsWith = v => (S().tbr || []).filter(t => t.status !== 'read' && vFor(t) === v);
+-const plateNo = v => { const i = GN.findIndex(x => x[1] === v); return i >= 0 ? i + 1 : GN.length + Math.max(1, R7.SEEDS.indexOf(v) + 1) };
++const plateNo = v => { const h = HF(v); if (h) return GN.length + R7.SEEDS.length + G.hf.list.indexOf(h) + 1; const i = GN.findIndex(x => x[1] === v); return i >= 0 ? i + 1 : GN.length + Math.max(1, R7.SEEDS.indexOf(v) + 1) };
+ let back = null;
+ function closePlate() { const o = $('#r15ov'); if (o) { o.remove(); if (back && back.isConnected) try { back.focus({ preventScroll: true }) } catch (e) {} back = null } }
+ function openPlate(v) {
+-  if (!v) return; const gs = genresOf(v), notes = GN.filter(x => x[1] === v).map(x => x[4]), cv = cvOf(v), L = booksWith(v), SD = seedsWith(v);
++  if (!v) return; const H = HF(v), gs = genresOf(v), notes = GN.filter(x => x[1] === v && effG(x[0]) === v).map(x => x[4]), cv = cvOf(v), L = booksWith(v), SD = seedsWith(v);
+   const read = L.filter(G.isRead), now = L.filter(b => !G.isRead(b));
+   let o = $('#r15ov'); if (!o) { back = document.activeElement; o = document.createElement('div'); o.id = 'r15ov'; o.className = 'r4ov r15ov'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); document.body.append(o) }
+-  o.setAttribute('aria-label', `${nameOf(v)}, botanical plate`);
++  o.setAttribute('aria-label', `${nameOf(v)}, botanical plate`); o.dataset.v = v;
+   const sn = b => b.series && num(b.seriesNo) ? `${b.series} #${num(b.seriesNo)}` : '';
+   const row = b => `<button class="r15-br" data-r6="book" data-r15="book" data-id="${esc(b.id)}">${miniSVG(b, 54)}<span><b>${esc(b.title)}</b><span class="note">${esc([b.author, sn(b), G.isRead(b) ? (b.finished ? 'Finished ' + String(b.finished) : 'Read') : 'Growing now'].filter(Boolean).join(' · '))}</span></span></button>`;
+   const srow = t => `<button class="r15-br r16-seedrow" data-edit="tbr" data-r15="book" data-id="${esc(t.id)}"><span class="r16-seedic" aria-hidden="true"></span><span><b>${esc(t.title)}</b><span class="note">${esc([t.author, sn(t), 'A seed, waiting'].filter(Boolean).join(' · '))}</span></span></button>`;
+   o.innerHTML = `<div class="r4sheet r15sheet"><button class="r6x" data-r15="close" aria-label="Close">×</button>
+    <div class="r15-plate"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${WASH}</defs></svg><p class="r15-pn">Plate ${ROM(plateNo(v))}</p>
+-    <div class="r15-pf">${art(v) ? `<img class="r15-pimg" alt="A painting of ${esc(nameOf(v))}" src="${art(v)}">` : figure(v)}</div>
++    ${H ? `<div class="r15-pf rhf-pf"><img class="r15-pimg rhf-pimg" alt="A botanical plate of ${esc(H.n)}" decoding="async" src="${esc(H.src)}" onerror="this.parentNode.classList.add('rhf-off')"><span class="rhf-fb">${figure(v)}</span></div>
++    <h2 class="r15-lat" id="r15pt">${esc(H.l || H.n)}</h2><p class="r15-fam">${H.l ? `${esc(H.n)} · ` : ''}Biodiversity Heritage Library</p>${G.rhfcredit(H)}</div>`
++    : `<div class="r15-pf">${art(v) ? `<img class="r15-pimg" alt="A painting of ${esc(nameOf(v))}" src="${art(v)}">` : figure(v)}</div>
+     <div class="r15-dets">${[['I', 'Flower', 'flower'], ['II', 'Bud', 'bud'], ['III', 'Leaf', 'leaf']].map(([n, w, p]) => `<figure>${det(v, p)}<figcaption>${n}. ${w}</figcaption></figure>`).join('')}</div>
+-    <h2 class="r15-lat" id="r15pt">${esc(latOf(v))}</h2>${cv ? `<p class="r15-pcv">‘${esc(cv)}’</p>` : ''}<p class="r15-fam">${esc(spOf(v)[3])} · ${esc(nameOf(v))}</p></div>
+-   <p class="r15-grows">${gs.length ? `The flower for <b>${esc(gs.join(' and '))}</b>.` : 'Chosen for a book in your garden.'}</p>${notes.length ? `<p class="note">${esc(notes[0])}</p>` : ''}
++    <h2 class="r15-lat" id="r15pt">${esc(latOf(v))}</h2>${cv ? `<p class="r15-pcv">‘${esc(cv)}’</p>` : ''}<p class="r15-fam">${esc(spOf(v)[3])} · ${esc(nameOf(v))}</p></div>`}
++   <p class="r15-grows">${gs.length ? `The flower for <b>${esc(gs.join(' and '))}</b>.` : H ? 'From the heritage library. No genre grows it yet.' : GN.some(x => x[1] === v) ? `The first flower for <b>${esc(GN.filter(x => x[1] === v).map(x => x[0]).join(' and '))}</b>. You gave ${GN.filter(x => x[1] === v).length > 1 ? 'those genres' : 'it'} a different flower.` : 'Chosen for a book in your garden.'}</p>${notes.length ? `<p class="note">${esc(notes[0])}</p>` : ''}
+    <h3>In your garden</h3>${L.length ? `<p class="note">${[read.length ? pl(read.length, 'book') + ' read' : '', now.length ? now.length + ' growing now' : ''].filter(Boolean).join(', ')}.</p><div class="r15-bl">${[...now, ...read.sort((a, c) => String(c.finished || '').localeCompare(String(a.finished || '')))].map(row).join('')}</div>` : `<p class="note">No books have grown this flower yet. ${gs.length ? `The next ${esc(gs[0].toLowerCase())} book you plant will.` : ''}</p>`}
+    ${SD.length ? `<h3>Seeds waiting to grow it</h3><p class="note">${pl(SD.length, 'book')} in your Seeds (your TBR). Tap one to open it.</p><div class="r15-bl">${SD.map(srow).join('')}</div>` : ''}${famOf(v).length > 1 ? `<p class="note r16-famn">In a series, each book grows the next variety of ${esc(nameOf(v).toLowerCase())}: ${famOf(v).map(x => `‘${esc(cvOf(x) || nameOf(x))}’`).join(', ')}.</p>` : ''}
+-   <div class="row r15-acts"><a class="btn" href="#flora" data-r15="guide">See every flower</a></div></div>`;
++   ${G.rhfplate ? G.rhfplate(v) : ''}<div class="row r15-acts"><a class="btn" href="#flora" data-r15="guide">See every flower</a></div></div>`;
+   const f = o.querySelector('.r6x'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30);
+ }
+ document.addEventListener('click', e => {
+@@ -173,7 +183,9 @@
+ V.flora = () => {
+   const B = S().books || [], T = (S().tbr || []).filter(t => t.status !== 'read'), cnt = v => B.filter(b => vFor(b) === v).length + T.filter(t => vFor(t) === v).length, seen = new Set();
+   const rows = GN.filter(x => { if (seen.has(x[1])) return false; seen.add(x[1]); return true }).map(x => card(x[1], genresOf(x[1]).join(' · '), cnt(x[1])));
+-  const own = [...new Set(B.map(vFor).filter(v => !VP.has(v)))];
++  const own = [...new Set(B.map(vFor).filter(v => !VP.has(v) && !genresOf(v).length))];
++  if (G.rhfgenres) return `<section class="panel r15-intro"><p>Every genre grows its own flower. You can give any genre a different one, from your pet-safe seed list or from the heritage library of old botanical plates.</p><p class="note">Your choices are saved with your garden. To grow one book as a different flower, open the garden and tap the brush.</p></section>
++   ${G.rhfgenres(cnt, card)}${G.r16guide ? G.r16guide() : ''}${own.length ? `<h2 class="r15-h">Chosen by you</h2><div class="r15-grid">${own.map(v => card(v, 'Your choice', cnt(v))).join('')}</div>` : ''}${G.rhflib(card)}`;
+   return `<section class="panel r15-intro"><p>Every genre grows its own flower, chosen from your pet-safe seed list. Tap a plate to see which books grew it.</p><p class="note">To grow a book as a different flower, open the garden and tap the brush.</p></section>
+    <div class="r15-grid">${rows.join('')}</div>${G.r16guide ? G.r16guide() : ''}${own.length ? `<h2 class="r15-h">Chosen by you</h2><div class="r15-grid">${own.map(v => card(v, 'Your choice', cnt(v))).join('')}</div>` : ''}`;
+ };

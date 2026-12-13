@@ -1,0 +1,29 @@
+Reading Garden, Round 17: heritage flowers for every genre (13 December 2026)
+
+What it does
+- Flower guide now opens with "Your genre flowers": all 23 genres, each with a Choose button.
+- Choose opens a picker with 42 heritage plates (Biodiversity Heritage Library, via rawpixel on Flickr)
+  and the 57 pet-safe seed varieties, with a search box. "Use the default" puts the genre's first flower back;
+  "Use every default" (tap twice) resets all genres.
+- Every plate also has "Grow it for a genre".
+- Every book of that genre, read or growing, shows the chosen flower: garden window, meadow, minis,
+  harvest key, plates. A book with its own flower from the brush keeps it. Series books step through
+  varieties of the chosen flower when it is a seed variety.
+- The guide ends with "The heritage library" and a credits list (title, source book, Flickr link, CC BY 2.0).
+
+Saving and privacy
+- Choices are saved in the reader's own garden (meta, key r16.gf), which already syncs through the
+  existing docs table. Row-level security there already limits each row to its owner.
+  No new SQL and nothing to run in Supabase.
+
+Images
+- Plates load from live.staticflickr.com only when shown (small 240px for cards, 500px for the plate and
+  garden window). They are not stored offline; with no connection the drawn ink-and-wash flower shows instead.
+
+Files
+- New: round17-flowers.js, round17-flowers.css, this note, round17-round15.diff (what changed in round15.js).
+- Changed: round15.js, index.html, sw.js.
+- index.html and sw.js here already include the other Round 17 zip (round17.js, round17.css), with the
+  cache name garden-r17b-20261213. So upload Reading_Garden_Round_17.zip first, then this zip on top.
+  The service worker stores every listed file, so both rounds' files need to be on the site.
+- Class names and data attributes use the prefix rhf so they don't clash with round17.js.
