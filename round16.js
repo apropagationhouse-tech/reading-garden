@@ -529,5 +529,7 @@ document.addEventListener('click', async e => {
 });
 
 /* tapping the stepping-stone sheet's backdrop or Escape closes it; journaling time keeps counting across pages */
+/* Round 17 reads the journal templates through this. */
+G.r16t = { state: () => tm, entries: TE, template: tOf, pages: entryPages, story: STORY };
 G.render();
 })();

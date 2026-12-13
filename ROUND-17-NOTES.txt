@@ -1,0 +1,46 @@
+Reading Garden, Round 17: a quieter page, and links with pictures
+=================================================================
+
+Round 17 sits on top of Round 16b, which is already on GitHub. Upload the five files below.
+
+First, where Abbie's 20 notes from December 11 stand
+ Notes 2, 4, 5 and 6 went into Round 15, and notes 7 to 20 went into Round 16b (see ROUND-16-NOTES.txt).
+ Round 17 finishes the last two:
+
+ 3. "Remove the graphic from the upper right corner." Round 15 took the record and songbird off the
+    garden. The inner pages still had painted flowers in two corners: the daffodil and songbird spray
+    at the top right and the record bouquet at the bottom left (the moon and stamp in the evening).
+    They're gone now, so each screen has one painting, the garden's own. One rule at the top of
+    round17.css brings them back if you miss them.
+
+21. "An image for the hyperlink in the customizable templates, for playlists and other links."
+    Every journal page, in every template (the Creative Act journal too), now ends with
+    "Links and playlists". Tap "+ Add a link", paste the link and name it if you like.
+    Each link shows as a picture card that opens the link.
+     - Choose a picture: any photo from your phone or iPad. It's made small and kept in your private
+       journal files (the same private place journal photos go). Only you can see it.
+     - YouTube links show the video's own picture by themselves.
+     - Spotify and Vimeo links ask that site for the cover and the title (their public oEmbed address).
+     - With no picture, the card shows a soft wash with the first letter of the site.
+    Up to 12 links on a page. "Change" edits one; "Remove" takes two taps.
+
+Files to upload (Add file > Upload files, then Commit changes)
+  round17.js    new: the link cards, and the Round 17 entry on "The garden's story"
+  round17.css   new: the link card styles, and the rule that hides the corner flowers
+  round16.js    one line added at the very end, so Round 17 can read the journal templates
+  index.html    loads round17.css and round17.js
+  sw.js         new cache name (garden-r17-20261213) so phones pick up the update
+
+No SQL this round. Nothing was changed in Supabase.
+
+Database, December 13 (run on the live project with Keaton's yes)
+  round8-social.sql, round10.sql and round16-community.sql are now live, in that order.
+  That turns on friends, who's online (with the invisible switch), seeds between friends,
+  chapter talk, feedback replies and screenshots, and sharing lines to the community garden.
+  Shared lines wait as 'waiting' in community_blooms until the gardener approves them.
+
+What I couldn't check here
+  I tested in a headless browser without pictures: adding, changing, removing, links kept per page,
+  YouTube pictures, a bad link refused, and every main page still opens with no new errors.
+  I couldn't see the pages rendered, try choosing a photo, or reach Spotify and Vimeo from here.
+  Worth a look on the iPad after uploading.

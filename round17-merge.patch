@@ -1,0 +1,43 @@
+diff --git a/index.html b/index.html
+index 9a1bdc9..055417c 100644
+--- a/index.html
++++ b/index.html
+@@ -1,6 +1,6 @@
+ <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Reading Garden</title>
+ <meta name="robots" content="noindex"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reading Garden"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="theme-color" content="#f8ecd4">
+-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="round16.css"><link rel="stylesheet" href="round16-garden.css"></head><body data-r="home">
++<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="garden.css"><link rel="stylesheet" href="round16.css"><link rel="stylesheet" href="round16-garden.css"><link rel="stylesheet" href="round17.css"></head><body data-r="home">
+ 
+ <header class="top"><div class="wrap">
+  <div class="hd"><div><h1>My 2027 reading garden</h1><p id="sub">Every book you finish takes root here. Taller stems mean more pages; more leaves mean a higher rating.</p></div>
+@@ -22,4 +22,4 @@
+ 
+ <script src="config.js"></script><script src="supabase.js"></script><script src="cloud.js"></script><script src="app.js"></script><script src="round4.js"></script><script src="round5.js"></script><script src="garden-flowers.js"></script><script src="garden-look.js"></script><script src="round6-keepsakes.js"></script><script src="round6.js"></script><script src="round7.js"></script><script src="round8.js"></script><script src="round9.js"></script>
+ <script src="round10.js"></script>
+-<script src="round11.js"></script><script src="round12.js"></script><script src="round15.js"></script><script src="qrcode.js"></script><script src="round16.js"></script><script src="round16-garden.js"></script></body></html>
+\ No newline at end of file
++<script src="round11.js"></script><script src="round12.js"></script><script src="round15.js"></script><script src="qrcode.js"></script><script src="round16.js"></script><script src="round16-garden.js"></script><script src="round17.js"></script></body></html>
+\ No newline at end of file
+diff --git a/round16.js b/round16.js
+index 43683a3..91ebc58 100644
+--- a/round16.js
++++ b/round16.js
+@@ -529,5 +529,7 @@ document.addEventListener('click', async e => {
+ });
+ 
+ /* tapping the stepping-stone sheet's backdrop or Escape closes it; journaling time keeps counting across pages */
++/* Round 17 reads the journal templates through this. */
++G.r16t = { state: () => tm, entries: TE, template: tOf, pages: entryPages, story: STORY };
+ G.render();
+ })();
+diff --git a/sw.js b/sw.js
+index 2553328..97d9b70 100644
+--- a/sw.js
++++ b/sw.js
+@@ -1,5 +1,5 @@
+ /* Keeps the app working offline. Asks the network first, so new versions arrive by themselves. */
+-const V='garden-r16b-20261211',F=["index.html", "garden.css", "round9.js","round10.js","round11.js","round12.js", "round15.js", "round16.js", "qrcode.js", "round16.css","round16-garden.js","round16-garden.css", "round8.js", "app.js", "round4.js", "round5.js", "garden-look.js", "garden-flowers.js", "round6.js", "round6-keepsakes.js", "round7.js", "art7/bloom-0.jpg", "art7/bloom-1.jpg", "art7/bloom-2.jpg", "art7/bloom-3.jpg", "art7/bloom-4.jpg", "art7/bloom-5.jpg", "art7/bloom-6.jpg", "art7/bloom-7.jpg", "art7/bloom-8.jpg", "art7/bloom-9.jpg", "art7/bloom-10.jpg", "art/bouquet.webp", "art/spray.webp", "art/medallion.webp", "art/butterfly.webp", "art/stamp.webp", "art/moon.webp", "art/card.webp", "cloud.js", "config.js", "manifest.webmanifest", "supabase.js", "astronomy.js", "barlow-condensed-latin-600-normal.woff2", "barlow-latin-400-normal.woff2", "barlow-latin-500-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2", "marcellus-latin-400-normal.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
++const V='garden-r17-20261213',F=["index.html", "garden.css", "round9.js","round10.js","round11.js","round12.js", "round15.js", "round16.js", "qrcode.js", "round16.css","round16-garden.js","round16-garden.css","round17.js","round17.css", "round8.js", "app.js", "round4.js", "round5.js", "garden-look.js", "garden-flowers.js", "round6.js", "round6-keepsakes.js", "round7.js", "art7/bloom-0.jpg", "art7/bloom-1.jpg", "art7/bloom-2.jpg", "art7/bloom-3.jpg", "art7/bloom-4.jpg", "art7/bloom-5.jpg", "art7/bloom-6.jpg", "art7/bloom-7.jpg", "art7/bloom-8.jpg", "art7/bloom-9.jpg", "art7/bloom-10.jpg", "art/bouquet.webp", "art/spray.webp", "art/medallion.webp", "art/butterfly.webp", "art/stamp.webp", "art/moon.webp", "art/card.webp", "cloud.js", "config.js", "manifest.webmanifest", "supabase.js", "astronomy.js", "barlow-condensed-latin-600-normal.woff2", "barlow-latin-400-normal.woff2", "barlow-latin-500-normal.woff2", "barlow-latin-600-normal.woff2", "barlow-latin-700-normal.woff2", "marcellus-latin-400-normal.woff2", "icon-180.png", "icon-192.png", "icon-512.png"];
+ self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(['./',...F].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
+ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V&&x.startsWith('garden-')).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin||/\.mp4$/.test(u.pathname))return;
