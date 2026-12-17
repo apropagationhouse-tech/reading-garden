@@ -1,0 +1,105 @@
+/* Reading Garden, Round 18 field look (carried into Round 19): collector's seals and the field-journal tokens.
+   The tokens below are the field-journal design system ("archival field journal meets cozy pastoral").
+   They do nothing on their own. The everyday look changes only when Settings > "Try the field-journal
+   look" puts data-field on <html>. Delete the PREVIEW block at the bottom to drop the preview. */
+
+@font-face{font-family:Fraunces;font-weight:400;src:url(fraunces-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Fraunces;font-weight:400;font-style:italic;src:url(fraunces-latin-400-italic.woff2);font-display:swap}
+@font-face{font-family:Fraunces;font-weight:600;src:url(fraunces-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:400;src:url(inter-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:500;src:url(inter-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Inter;font-weight:600;src:url(inter-latin-600-normal.woff2);font-display:swap}
+
+/* ---------- the field-journal tokens ---------- */
+:root{
+ /* paper: never pure white */
+ --fj-cream:#f7f2e7; --fj-vellum:#efe6d5; --fj-sand:#e4d7c1;
+ /* ink: never pure black */
+ --fj-ink:#2c2823;      /* espresso, 13.1:1 on cream */
+ --fj-umber:#635a4e;    /* secondary text, 6.1:1 on cream */
+ /* botanicals: sage and olive are fills only (3.3:1 and 3.2:1 on cream); moss carries green text */
+ --fj-sage:#7a8b69; --fj-moss:#4e5d42; --fj-olive:#8c8a5b;
+ /* lantern glow: fills with espresso lettering (6.1:1 on amber), never white lettering (2.4:1) */
+ --fj-amber:#d99b43; --fj-candle:#ebc374;
+ /* field accents, used sparingly. Periwinkle stands in for the purple martins; teal stays for the record */
+ --fj-periw:#7d82a8; --fj-terra:#b87a62; --fj-teal:#6f9f9c; --fj-martin:#34386e; --fj-lav:#9a86c0;
+ /* text-safe versions of the accents (4.5:1 or better on cream) */
+ --fj-periw-ink:#5a5f8a; --fj-terra-ink:#9a5c45; --fj-olive-ink:#6b6a3f; --fj-teal-ink:#3f6f6b;
+ /* lines and depth */
+ --fj-hair:color-mix(in srgb,#635a4e 32%,transparent);
+ --fj-double:0 0 0 1px var(--fj-hair),inset 0 0 0 4px var(--fj-cream),inset 0 0 0 5px color-mix(in srgb,#635a4e 22%,transparent);
+ --fj-umbra:0 1px 2px rgba(44,40,35,.06),0 10px 24px -14px rgba(44,40,35,.22);
+ --fj-r:14px; --fj-arch:999px 999px 14px 14px;
+ /* type: two families. Fraunces for titles, italic Latin names and small-caps labels; Inter for everything you tap */
+ --fj-display:Fraunces,Georgia,"Times New Roman",serif; --fj-ui:Inter,system-ui,-apple-system,sans-serif;
+ --fj-track:.08em;
+ /* paper grain, drawn once */
+ --fj-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .39 0 0 0 0 .35 0 0 0 0 .3 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* dusk: moss and martin ink instead of a flat dark mode */
+:root[data-eve]{
+ --fj-cream:#232b26; --fj-vellum:#1c2420; --fj-sand:#2c3630;
+ --fj-ink:#efe6d3; --fj-umber:#bdb3a0; --fj-sage:#a9b996; --fj-moss:#c3d2ad; --fj-amber:#e7b062; --fj-candle:#f0cf86;
+ --fj-periw:#a7abd0; --fj-periw-ink:#b9bde0; --fj-terra-ink:#e0a58e; --fj-olive-ink:#cfcb94; --fj-teal-ink:#9cc9c4;
+ --fj-hair:color-mix(in srgb,#efe6d3 18%,transparent);
+ --fj-double:0 0 0 1px var(--fj-hair),inset 0 0 0 4px var(--fj-cream),inset 0 0 0 5px color-mix(in srgb,#efe6d3 14%,transparent);
+ --fj-umbra:0 1px 2px rgba(0,0,0,.25),0 12px 26px -14px rgba(0,0,0,.6);
+}
+
+
+/* ---------- 2. collector's seals ---------- */
+.r17-count{font-size:15px;color:var(--mute);margin:2px 0 14px}.r17-count b{font-size:22px;color:var(--ink);font-family:Marcellus,Georgia,serif;font-weight:400}
+.r17-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:14px 10px;margin-top:10px}
+.r17-sf{margin:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+.r17-sf svg{transform:rotate(var(--tilt,0deg))}
+.r17-sf figcaption b{display:block;font-size:14px;line-height:1.25}
+.r17-sf figcaption small{display:block;font-size:12px;color:var(--mute);line-height:1.35;margin-top:2px;max-width:17ch}
+.r17-seal{display:block;overflow:visible}
+.r17-wax{fill:var(--sc);filter:drop-shadow(0 2px 1px rgba(44,40,35,.18)) drop-shadow(0 6px 8px rgba(44,40,35,.12))}
+.r17-seal.on .r17-r1{fill:none;stroke:color-mix(in srgb,#f7f2e7 70%,transparent);stroke-width:1.2}
+.r17-seal.on .r17-r2{fill:color-mix(in srgb,#000 10%,var(--sc));stroke:color-mix(in srgb,#f7f2e7 55%,transparent);stroke-width:.9;stroke-dasharray:1.5 2}
+.r17-st{font:600 8.4px/1 Inter,Barlow,system-ui,sans-serif;letter-spacing:.14em;fill:#f7f2e7}
+.r17-ic path{fill:none;stroke:#f7f2e7;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.r17-seal:not(.on) .r17-slot{fill:color-mix(in srgb,var(--line) 30%,transparent);stroke:var(--line);stroke-width:1.2;filter:drop-shadow(0 -1px 0 rgba(255,255,255,.5)) drop-shadow(0 1px 1px rgba(80,60,20,.12))}
+.r17-seal:not(.on) .r17-slot2{fill:none;stroke:var(--line);stroke-width:1;stroke-dasharray:2 3}
+.r17-seal:not(.on) .r17-st{fill:var(--mute);opacity:.75}
+.r17-seal:not(.on) .r17-ic path{stroke:var(--mute);opacity:.35;stroke-width:3}
+.r17-sf.fresh svg{animation:r17press .9s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes r17press{0%{transform:scale(1.35) rotate(-12deg);opacity:0}55%{transform:scale(.94) rotate(var(--tilt,0deg));opacity:1}100%{transform:scale(1) rotate(var(--tilt,0deg))}}
+.r17-celseal{display:flex;justify-content:center;margin:4px 0 6px}
+:root[data-eve] .r17-seal:not(.on) .r17-slot{filter:none}
+
+/* =========================================================================
+   PREVIEW: the field-journal look. Only with data-field on <html> (Settings).
+   It re-points the garden's own colors and type at the tokens, so every page follows.
+   ========================================================================= */
+:root[data-field][data-field][data-field]:not([data-cel]){
+ --bg:var(--fj-vellum);--card:var(--fj-cream);--blush:var(--fj-sand);--line:color-mix(in srgb,#635a4e 26%,var(--fj-cream));--edge:#c9b89a;
+ --ink:var(--fj-ink);--mute:var(--fj-umber);--rose:var(--fj-moss);--terra:var(--fj-terra-ink);--gold:#a8782c;--gilt:#c49a45;--on:var(--fj-ink);
+}
+:root[data-field][data-field][data-field][data-eve]:not([data-cel]){
+ --bg:#1c2420;--card:#232b26;--blush:#2c3630;--line:#3a453e;--edge:#4c5850;--ink:#efe6d3;--mute:#bdb3a0;--rose:#c3d2ad;--terra:#e0a58e;--gold:#e7b062;--on:#2c2823;
+}
+html[data-field]:not([data-cel]){background-color:var(--bg)}
+:root[data-field]:not([data-cel]) body{font-family:var(--fj-ui)!important}
+:root[data-field]:not([data-cel]) main::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:var(--fj-grain);opacity:.9;mix-blend-mode:multiply}
+:root[data-field][data-eve]:not([data-cel]) main::before{mix-blend-mode:screen;opacity:.35}
+:root[data-field]:not([data-cel]) main>.wrap{position:relative;z-index:1}
+:root[data-field][data-field]:not([data-cel]) :is(h1,h2,h3,.vt,.panel h2,.sec,.r17-count b,details.sgrp>summary){font-family:var(--fj-display)!important;font-weight:400!important;letter-spacing:-.005em}
+:root[data-field]:not([data-cel]) h1.vt small,:root[data-field]:not([data-cel]) .vt small{font-style:italic;color:var(--fj-umber)}
+/* panels become specimen cards: paper, a double hairline, a soft umbra */
+:root[data-field][data-field]:not([data-cel]) .panel{background:var(--fj-cream);border:0;border-radius:var(--fj-r);box-shadow:var(--fj-double),var(--fj-umbra)}
+/* micro-labels: notes and small captions in tracked small caps */
+:root[data-field]:not([data-cel]) .r16-desc{font-family:var(--fj-display);font-style:italic;color:var(--fj-umber)}
+:root[data-field]:not([data-cel]) :is(.r17-lab,label:not(.ck):not(.btn)){letter-spacing:var(--fj-track);font-variant-caps:all-small-caps;font-size:13px}
+/* lantern-amber main buttons with espresso lettering; quiet buttons are paper with an ink hairline */
+:root[data-field][data-field]:not([data-cel]) .btn.p:not(.seed *){background:var(--fj-amber);border-color:color-mix(in srgb,#2c2823 35%,var(--fj-amber));color:#2c2823!important;box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 6px 14px -8px rgba(217,155,67,.8)}
+:root[data-field][data-field]:not([data-cel]) .btn:not(.p):not(.seed *){background:var(--fj-cream);border-color:var(--fj-hair);color:var(--fj-ink)}
+:root[data-field][data-field]:not([data-cel]) .chip{background:var(--fj-cream);border-color:var(--fj-hair);color:var(--fj-ink)}
+:root[data-field][data-field]:not([data-cel]) .chip[aria-pressed=true]{background:color-mix(in srgb,var(--fj-sage) 26%,var(--fj-cream));border-color:var(--fj-moss);color:var(--fj-moss)}
+:root[data-field][data-field]:not([data-cel]) .in{background-color:color-mix(in srgb,var(--fj-cream) 70%,#fff 30%);border-color:var(--fj-hair);color:var(--fj-ink)}
+:root[data-field][data-eve]:not([data-cel]) .in{background-color:var(--fj-vellum)}
+:root[data-field]:not([data-cel]) .in:focus-visible,:root[data-field]:not([data-cel]) .btn:focus-visible{outline:2px solid var(--fj-amber);outline-offset:2px}
+:root[data-field]:not([data-cel]) nav.tabs{background:color-mix(in srgb,var(--fj-vellum) 92%,transparent);border-color:var(--fj-hair)}
+/* picture links and seals pick up the specimen feel */
+:root[data-field]:not([data-cel]) .r17-st{font-family:var(--fj-display);font-weight:600}

@@ -122,7 +122,9 @@ function nameBtn(b) {
 const H5 = window.RG5 || {};
 const miniSVG = (b, h = 90, cls = '') => H5.mini ? `<svg class="r15-mini ${cls}" viewBox="-62 ${-h - 92} 124 ${h + 98}" aria-hidden="true">${H5.mini(b, h)}</svg>` : '';
 const art = v => R7.has(v) ? `art7/v/${R7.slug(v)}.webp` : '';
-const thumb = (v, h = 90) => HF(v) ? `<span class="rhf-th">${G.hf.img(HF(v), 'r15-art rhf-img')}${miniSVG({ v7: v }, h, 'rhf-fb')}</span>` : art(v) ? `<img class="r15-art" alt="" loading="lazy" src="${art(v)}">` : miniSVG({ v7: v, genre: genresOf(v) }, h);
+/* Round 18: a painted botanical plate, when one has been made for this flower (round18.js keeps the list) */
+const P18 = v => (G.r18 && G.r18.plate(v)) || '';
+const thumb = (v, h = 90) => HF(v) ? `<span class="rhf-th">${G.hf.img(HF(v), 'r15-art rhf-img')}${miniSVG({ v7: v }, h, 'rhf-fb')}</span>` : art(v) ? `<img class="r15-art" alt="" loading="lazy" src="${art(v)}">` : P18(v) ? `<img class="r15-art r18-thumb" alt="" loading="lazy" src="${P18(v)}">` : miniSVG({ v7: v, genre: genresOf(v) }, h);
 /* a plate's figure: a whole plant in ink and wash, with a still watercolour edge */
 const WASH = '<filter id="r15wash" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>';
 function figure(v) {
@@ -153,6 +155,8 @@ function openPlate(v) {
    <div class="r15-plate"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${WASH}</defs></svg><p class="r15-pn">Plate ${ROM(plateNo(v))}</p>
     ${H ? `<div class="r15-pf rhf-pf"><img class="r15-pimg rhf-pimg" alt="A botanical plate of ${esc(H.n)}" decoding="async" src="${esc(H.src)}" onerror="this.parentNode.classList.add('rhf-off')"><span class="rhf-fb">${figure(v)}</span></div>
     <h2 class="r15-lat" id="r15pt">${esc(H.l || H.n)}</h2><p class="r15-fam">${H.l ? `${esc(H.n)} · ` : ''}Biodiversity Heritage Library</p>${G.rhfcredit(H)}</div>`
+    : P18(v) ? `<div class="r15-pf r18-pf"><img class="r18-pimg" alt="A botanical plate of ${esc(nameOf(v))}" src="${P18(v)}"></div>
+    <div class="r15-dets">${[['I', 'Flower', 'flower'], ['II', 'Bud', 'bud'], ['III', 'Leaf', 'leaf']].map(([n, w, p]) => `<figure>${det(v, p)}<figcaption>${n}. ${w}</figcaption></figure>`).join('')}</div>`
     : `<div class="r15-pf">${art(v) ? `<img class="r15-pimg" alt="A painting of ${esc(nameOf(v))}" src="${art(v)}">` : figure(v)}</div>
     <div class="r15-dets">${[['I', 'Flower', 'flower'], ['II', 'Bud', 'bud'], ['III', 'Leaf', 'leaf']].map(([n, w, p]) => `<figure>${det(v, p)}<figcaption>${n}. ${w}</figcaption></figure>`).join('')}</div>
     <h2 class="r15-lat" id="r15pt">${esc(latOf(v))}</h2>${cv ? `<p class="r15-pcv">‘${esc(cv)}’</p>` : ''}<p class="r15-fam">${esc(spOf(v)[3])} · ${esc(nameOf(v))}</p></div>`}

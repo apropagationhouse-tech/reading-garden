@@ -173,8 +173,9 @@ V.birth = () => { const mine = myMonth(), m = bm != null ? bm : mine != null ? m
 
 /* ================= 4. Art from your days ================= */
 const PAL = { day: { bg: '#f3e6cc', paper: '#fdf3e1', ink: '#2b2d4a', mute: '#6a6656', leaf: '#4f6b3a', terra: '#a8322d', gold: '#c09235', line: '#dcc9a0', halo: '#efe0c2', slip: '#fffaf0', moon: '#e9dcc0', dark: '#3a3d5e', art: 1 },
+  cloud: { bg: '#f4e4dc', paper: '#fffaf3', ink: '#5b3f47', mute: '#9a7a7c', leaf: '#a9ae94', terra: '#c9787f', gold: '#e8b394', line: '#efd6cc', halo: '#f9e3d8', slip: '#fffaf4', moon: '#fdf0e4', dark: '#cfa7a8', cloud: 1 },
   dusk: { bg: '#151829', paper: '#1d2236', ink: '#f1ead8', mute: '#b6b0c8', leaf: '#9cc28a', terra: '#e08a7a', gold: '#e2bf6c', line: '#3a3f5c', halo: '#262c46', slip: '#272d47', moon: '#f1e7c6', dark: '#0f1120' } };
-let pal = 'day', mode = 'day', aDay = null, aMon = null, aYr = null, fontCSS = '';
+let pal = 'day', mode = 'day', aDay = null, aMon = null, aYr = null, fontCSS = '', aWk = null, uSeed = 1;
 let embed = false;
 /* watercolor pieces from Keaton's art sheet. On screen they load from art/; for saving and printing they are inlined so the picture is complete. */
 const ART = { bouquet: [445, 465], spray: [400, 550], butterfly: [74, 68] }, artData = {};
@@ -207,8 +208,20 @@ const bloom = (x, y, r, c, P) => `<g transform="translate(${x} ${y})">${[0, 72, 
 function slip(x, y, w, kind, text, P, rot) { const L = wrapT(text, Math.floor(w / 12.5), 3), h = 58 + L.length * 30;
   return `<g transform="translate(${x} ${y}) rotate(${rot})"><rect width="${w}" height="${h}" rx="6" fill="${P.slip}" stroke="${P.line}" stroke-width="2"/><rect x="${w / 2 - 34}" y="-10" width="68" height="22" fill="${P.gold}" opacity=".35"/><text x="18" y="38" class="r4s" font-size="20" fill="${kind === 'Synchronicity' ? P.terra : P.mute}" letter-spacing="2">${esc(kind.toUpperCase())}</text><text x="18" y="72" class="r4b" font-size="24" fill="${P.ink}">${tspans(L, 18, 30)}</text></g>` }
 const PHASE = deg => ['New moon','Waxing crescent','First quarter','Waxing gibbous','Full moon','Waning gibbous','Last quarter','Waning crescent'][Math.floor(((deg + 22.5) % 360 + 360) % 360 / 45)];
-const frame = (P, W, H) => `<rect width="${W}" height="${H}" fill="${P.bg}"/><rect x="36" y="36" width="${W - 72}" height="${H - 72}" rx="26" fill="${P.paper}" stroke="${P.line}" stroke-width="3"/>`;
-const foot = () => ''; /* no watermark on prints */
+/* Round 19: the cloud mural (Abbie's note 25): a soft portrait sky of rose, ivory and peach behind the paper */
+function mural(P, W, H) { const r = rng('clouds' + W + H), puffs = [];
+  for (let i = 0; i < 9; i++) { const cx = 60 + r() * (W - 120), cy = 60 + r() * (H - 120), w = 220 + r() * 320;
+    puffs.push(`<g opacity="${(.5 + r() * .4).toFixed(2)}" fill="${[P.slip, P.halo, '#fbe9df', '#f6d9cf'][i % 4]}">${[0, 1, 2, 3].map(j => `<ellipse cx="${(cx + (j - 1.5) * w * .28).toFixed(0)}" cy="${(cy - (j % 2 ? w * .1 : 0)).toFixed(0)}" rx="${(w * (.26 + r() * .12)).toFixed(0)}" ry="${(w * (.16 + r() * .08)).toFixed(0)}"/>`).join('')}</g>`) }
+  return `<defs><linearGradient id="r19sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7dcd3"/><stop offset=".45" stop-color="#fbeee4"/><stop offset="1" stop-color="#f3d3c4"/></linearGradient><filter id="r19soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="26"/></filter></defs>
+   <rect width="${W}" height="${H}" fill="url(#r19sky)"/><circle cx="${W * .72}" cy="${H * .18}" r="${W * .2}" fill="#fff4e6" opacity=".7" filter="url(#r19soft)"/><g filter="url(#r19soft)">${puffs.join('')}</g>` }
+/* the little seedling and flower that sit on every print */
+const seedling = (x, y, s, P) => `<g transform="translate(${x} ${y}) scale(${s})" fill="none" stroke="${P.leaf}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-26"/><path d="M0 -16C-4 -28 -16 -30 -22 -26C-18 -16 -8 -14 0 -16Z" fill="${P.leaf}" fill-opacity=".45"/><path d="M0 -22C4 -34 16 -36 22 -32C18 -22 8 -20 0 -22Z" fill="${P.leaf}" fill-opacity=".45"/><path d="M-14 0H14"/></g>`;
+const blossom = (x, y, s, P) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0V-24" stroke="${P.leaf}" stroke-width="3" stroke-linecap="round" fill="none"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cy="-9" rx="6" ry="9" transform="translate(0 -30) rotate(${a})" fill="${P.terra}" opacity=".85"/>`).join('')}<circle cy="-30" r="4.5" fill="${P.gold}"/></g>`;
+const frame = (P, W, H) => P.cloud
+  ? mural(P, W, H) + `<rect x="36" y="36" width="${W - 72}" height="${H - 72}" rx="26" fill="${P.paper}" fill-opacity=".5" stroke="${P.line}" stroke-width="3"/>` + [[70, 140, .9], [W - 92, 300, .7], [66, H * .55, .7], [W - 70, H * .7, .9]].map(([x, y, k], i) => i % 2 ? blossom(x, y, k, P) : seedling(x, y, k, P)).join('')
+  : `<rect width="${W}" height="${H}" fill="${P.bg}"/><rect x="36" y="36" width="${W - 72}" height="${H - 72}" rx="26" fill="${P.paper}" stroke="${P.line}" stroke-width="3"/>`;
+const foot = (P, W, H) => P ? seedling(W / 2 - 22, H - 52, .8, P) + blossom(W / 2 + 22, H - 50, .8, P) : ''; /* no watermark, only the seedling and the flower */
+const tap = d => embed ? '' : ` class="r4tap" data-r4d="${d}" role="button" tabindex="0" aria-label="Open the print for ${esc(d)}"`;
 function dayArt(d, P) { const I = dayInfo(d), W = 1200, H = 1500, r = rng(d), M = moments(I), dt = dOf(d);
   let s = frame(P, W, H) + `<text x="${W / 2}" y="150" text-anchor="middle" class="r4s" fill="${P.mute}" letter-spacing="6">${dt.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()}</text><text x="${W / 2}" y="240" text-anchor="middle" class="r4t" font-size="84" fill="${P.ink}">${MON[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}</text>`;
   s += moonAt(I.deg, W / 2 - 96, 283, 15, P) + `<text x="${W / 2 - 70}" y="292" class="r4b" font-size="24" fill="${P.mute}">${PHASE(I.deg)}</text>`;
@@ -225,7 +238,7 @@ function monthArt(y, m, P) { const W = 1200, H = 1500, n = daysIn(y, m), first =
   let s = frame(P, W, H) + `<text x="${W / 2}" y="160" text-anchor="middle" class="r4s" fill="${P.mute}" letter-spacing="6">${y}</text><text x="${W / 2}" y="250" text-anchor="middle" class="r4t" font-size="96" fill="${P.ink}">${MON[m]}</text>` + artImg('butterfly', 960, 120, 76);
   ['S','M','T','W','T','F','S'].forEach((c, i) => s += `<text x="${x0 + i * (tw + 6) + tw / 2}" y="${y0 - 14}" text-anchor="middle" class="r4s" font-size="20" fill="${P.mute}">${c}</text>`);
   L.forEach((I, i) => { const p = first + i, x = x0 + (p % 7) * (tw + 6), yy = y0 + Math.floor(p / 7) * (th + 6), busy = I.pages || I.done.length || I.syn || I.card != null;
-    s += `<g transform="translate(${x} ${yy})"><rect width="${tw}" height="${th}" rx="12" fill="${busy ? P.slip : P.paper}" stroke="${P.line}" stroke-width="1.5"/><text x="12" y="28" class="r4b" font-size="20" fill="${P.mute}">${i + 1}</text>`;
+    s += `<g transform="translate(${x} ${yy})"${tap(I.d)}><rect width="${tw}" height="${th}" rx="12" fill="${busy ? P.slip : P.paper}" stroke="${P.line}" stroke-width="1.5"/><text x="12" y="28" class="r4b" font-size="20" fill="${P.mute}">${i + 1}</text>`;
     if (I.pages) s += `<rect x="${tw - 16}" y="${th - 10 - 80 * I.pages / mx}" width="6" height="${80 * I.pages / mx}" rx="3" fill="${P.leaf}" opacity=".7"/>`;
     if (I.card != null) s += `<g transform="translate(${tw / 2 - 30} ${th / 2 - 34}) scale(.6)" fill="none" stroke="${P.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${G.DECK[I.card][2]}"/></g>`;
     else s += moonAt(I.deg, tw / 2, th / 2 + 6, 18, P);
@@ -240,6 +253,48 @@ function monthArt(y, m, P) { const W = 1200, H = 1500, n = daysIn(y, m), first =
   const tot = L.reduce((a, I) => a + I.pages, 0), bks = L.reduce((a, I) => a + I.done.length, 0);
   s += `<text x="${W / 2}" y="${H - 108}" text-anchor="middle" class="r4b" font-size="24" fill="${P.ink}">${[bks ? bks + (bks === 1 ? ' book finished' : ' books finished') : '', tot ? tot.toLocaleString() + ' pages' : '', L.filter(I => I.card != null).length ? L.filter(I => I.card != null).length + ' cards drawn' : ''].filter(Boolean).join('  ·  ')}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Collage for ${MON[m]} ${y}">${fontStyle()}${s}${foot(P, W, H)}</svg>` }
+/* Round 19: a week collage (Abbie's note 24) */
+const weekOf = d => { const t = dOf(d); t.setDate(t.getDate() - t.getDay()); return iso(t) };
+const addD = (d, n) => { const t = dOf(d); t.setDate(t.getDate() + n); return iso(t) };
+const shortD = d => { const t = dOf(d); return `${MON[t.getMonth()].slice(0, 3)} ${t.getDate()}` };
+function weekArt(w, P) { const W = 1200, H = 1500, L = Array.from({ length: 7 }, (_, i) => dayInfo(addD(w, i))), r = rng('w' + w), tw = 500, th = 242, x0 = 90, y0 = 300, mx = Math.max(1, ...L.map(I => I.pages)), end = dOf(addD(w, 6));
+  let s = frame(P, W, H) + `<text x="${W / 2}" y="150" text-anchor="middle" class="r4s" fill="${P.mute}" letter-spacing="6">A WEEK IN THE GARDEN</text><text x="${W / 2}" y="240" text-anchor="middle" class="r4t" font-size="70" fill="${P.ink}">${shortD(w)} to ${shortD(addD(w, 6))}, ${end.getFullYear()}</text>` + artImg('butterfly', 990, 96, 66);
+  L.forEach((I, i) => { const x = x0 + (i % 2) * (tw + 20), yy = y0 + Math.floor(i / 2) * (th + 16), dt = dOf(I.d), M = moments(I).filter(([k]) => k !== 'Read');
+    s += `<g transform="translate(${x} ${yy}) rotate(${((r() - .5) * 1.6).toFixed(2)} ${tw / 2} ${th / 2})"${tap(I.d)}><rect width="${tw}" height="${th}" rx="16" fill="${P.slip}" stroke="${P.line}" stroke-width="2"/>
+     <text x="22" y="40" class="r4s" font-size="20" fill="${P.mute}" letter-spacing="3">${dt.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase()}</text><text x="22" y="82" class="r4t" font-size="38" fill="${P.ink}">${MON[dt.getMonth()]} ${dt.getDate()}</text>`;
+    if (I.card != null) s += `<g transform="translate(${tw - 92} 16) scale(.72)" fill="none" stroke="${P.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${G.DECK[I.card][2]}"/></g>`; else s += moonAt(I.deg, tw - 58, 52, 22, P);
+    if (I.pages) s += `<rect x="22" y="${th - 26}" width="${(tw - 44) * I.pages / mx}" height="8" rx="4" fill="${P.leaf}" opacity=".7"/><text x="22" y="${th - 36}" class="r4b" font-size="18" fill="${P.mute}">${I.pages} pages</text>`;
+    I.done.slice(0, 4).forEach((_, j) => s += bloom(tw - 30 - j * 26, th - 34, 11, P.terra, P));
+    M.slice(0, 2).forEach(([k, t], j) => s += `<text x="22" y="${118 + j * 46}" class="r4s" font-size="16" fill="${k === 'Synchronicity' ? P.terra : P.mute}" letter-spacing="2">${esc(k.toUpperCase())}</text><text x="22" y="${140 + j * 46}" class="r4b" font-size="21" fill="${P.ink}">${esc(clip(t, 40))}</text>`);
+    if (!M.length && !I.pages) s += `<text x="22" y="132" class="r4b" font-size="20" fill="${P.mute}">A quiet day</text>`;
+    s += '</g>' });
+  { const x = x0 + tw + 20, yy = y0 + 3 * (th + 16), tc = topCard(L), bks = L.reduce((a, I) => a + I.done.length, 0), pg = L.reduce((a, I) => a + I.pages, 0), syn = L.filter(I => I.syn).length;
+    s += `<g transform="translate(${x} ${yy})"><rect width="${tw}" height="${th}" rx="16" fill="${P.halo}" stroke="${P.gold}" stroke-width="2"/><text x="22" y="44" class="r4s" font-size="20" fill="${P.mute}" letter-spacing="3">THE WEEK</text>
+     <text x="22" y="92" class="r4b" font-size="24" fill="${P.ink}">${bks} ${bks === 1 ? 'book' : 'books'} finished</text><text x="22" y="128" class="r4b" font-size="24" fill="${P.ink}">${pg.toLocaleString()} pages</text><text x="22" y="164" class="r4b" font-size="24" fill="${P.ink}">${syn} ${syn === 1 ? 'day' : 'days'} with a little sign</text>
+     ${tc != null ? cardBox(tc, tw - 132, 26, 108, P, false) + `<text x="${tw - 78}" y="${th - 22}" text-anchor="middle" class="r4s" font-size="15" fill="${P.mute}" letter-spacing="2">CARD OF THE WEEK</text>` : ''}</g>` }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Collage for the week of ${esc(w)}">${fontStyle()}${s}${foot(P, W, H)}</svg>` }
+/* Round 19: the universe picks twelve keepsake days (Abbie's note 24), with a playful numerology note */
+function keepDays() { const s = S(), n = night(), set = new Set();
+  (s.days || []).forEach(x => { if (+x.p || +x.m || x.n) set.add(x.d) }); Object.keys(n.dreams || {}).forEach(d => set.add(d)); Object.keys(n.syn || {}).forEach(d => set.add(d)); Object.keys(n.cards || {}).forEach(d => set.add(d));
+  (s.journal || []).forEach(j => j.d && set.add(j.d)); (s.books || []).forEach(b => { if (G.isRead(b) && /^\d{4}-\d\d-\d\d$/.test(b.finished || '')) set.add(b.finished) }); (s.club || []).forEach(c => c.meet && set.add(c.meet));
+  const T = G.todayISO(); return [...set].filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && d <= T).sort() }
+const uDays = seed => { const L = keepDays(), r = rng('u' + seed), a = L.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1));[a[i], a[j]] = [a[j], a[i]] } return a.slice(0, 12).sort() };
+const NUM = { 0: ['the open circle', 'Everything is still possible. The first theme is waiting to be noticed.'], 1: ['beginnings', 'A new chapter is asking to be started, and you get to go first.'], 2: ['partnership', 'Balance and quiet company. Something wants to be shared with someone.'],
+  3: ['joy and expression', 'Play, color and talk. Say the lovely thing out loud.'], 4: ['roots', 'Steady ground. The habits you’re building are holding you up.'], 5: ['change', 'Curiosity and a little adventure. Try the book you wouldn’t usually pick.'],
+  6: ['home and care', 'Tending, nesting and love. Let your reading corner hold you.'], 7: ['inner wisdom', 'Solitude and deep questions. The answer is in the margins.'], 8: ['abundance', 'Things are growing on their own. Notice how much you already have.'],
+  9: ['completion', 'A circle closing gently. Something can be finished and let go.'], 11: ['intuition', 'A master number. Your hunches are louder than usual, so listen.'], 22: ['the master builder', 'A master number. Big dreams with real roots under them.'], 33: ['the master teacher', 'A master number. What you love is meant to be shared.'] };
+const reduceN = n => { const steps = [n]; while (n > 9 && n !== 11 && n !== 22 && n !== 33) { n = String(n).split('').reduce((a, c) => a + +c, 0); steps.push(n) } return [n, steps] };
+function uniArt(seed, P) { const W = 1200, H = 1500, D = uDays(seed), r = rng('ua' + seed), tw = 320, th = 196, x0 = 80, y0 = 290, all = keepDays(), themes = all.reduce((a, d) => a + moments(dayInfo(d)).length, 0), [nn, steps] = reduceN(themes), [nm, msg] = NUM[nn];
+  let s = frame(P, W, H) + `<text x="${W / 2}" y="150" text-anchor="middle" class="r4s" fill="${P.mute}" letter-spacing="6">CHOSEN BY THE UNIVERSE</text><text x="${W / 2}" y="240" text-anchor="middle" class="r4t" font-size="80" fill="${P.ink}">${D.length === 12 ? 'Twelve' : D.length || 'No'} keepsake ${D.length === 1 ? 'day' : 'days'}</text>` + artImg('butterfly', 990, 96, 66);
+  D.forEach((d, i) => { const I = dayInfo(d), x = x0 + (i % 3) * (tw + 20), yy = y0 + Math.floor(i / 3) * (th + 16), M = moments(I), top = M.find(([k]) => k === 'Synchronicity') || M.find(([k]) => k !== 'Read') || M[0], dt = dOf(d);
+    s += `<g transform="translate(${x} ${yy}) rotate(${((r() - .5) * 2.4).toFixed(2)} ${tw / 2} ${th / 2})"${tap(d)}><rect width="${tw}" height="${th}" rx="16" fill="${P.slip}" stroke="${P.line}" stroke-width="2"/><text x="20" y="42" class="r4t" font-size="30" fill="${P.ink}">${MON[dt.getMonth()].slice(0, 3)} ${dt.getDate()}</text><text x="20" y="70" class="r4b" font-size="18" fill="${P.mute}">${dt.getFullYear()}</text>`;
+    s += I.card != null ? `<g transform="translate(${tw - 78} 14) scale(.62)" fill="none" stroke="${P.ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="${G.DECK[I.card][2]}"/></g>` : moonAt(I.deg, tw - 48, 46, 20, P);
+    if (top) s += `<text x="20" y="${th - 74}" class="r4s" font-size="15" fill="${top[0] === 'Synchronicity' ? P.terra : P.mute}" letter-spacing="2">${esc(top[0].toUpperCase())}</text><text x="20" y="${th - 46}" class="r4b" font-size="19" fill="${P.ink}">${tspans(wrapT(top[1], 28, 2), 20, 24)}</text>`;
+    s += '</g>' });
+  if (!D.length) s += `<text x="${W / 2}" y="700" text-anchor="middle" class="r4b" font-size="28" fill="${P.mute}">Log a day, a dream or a little sign, and the universe will have something to choose from.</text>`;
+  const by = 1150; s += `<g transform="translate(90 ${by})"><rect width="1020" height="210" rx="20" fill="${P.halo}" stroke="${P.gold}" stroke-width="2"/><text x="40" y="58" class="r4s" font-size="20" fill="${P.mute}" letter-spacing="3">${themes.toLocaleString()} ${themes === 1 ? 'THEME' : 'THEMES'} LOGGED${steps.length > 1 ? '  ·  ' + steps.join(' → ') : ''}</text>
+   <text x="40" y="112" class="r4t" font-size="44" fill="${P.ink}">${nn}, ${esc(nm)}</text><text x="40" y="160" class="r4b" font-size="24" fill="${P.ink}">${tspans(wrapT(msg, 76, 2), 40, 30)}</text></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Twelve keepsake days chosen at random">${fontStyle()}${s}${foot(P, W, H)}</svg>` }
 function yearArt(y, P) { const W = 1200, H = 1500, r = rng('y' + y), tw = 320, th = 250, x0 = 80, y0 = 290, bm2 = myMonth();
   let s = frame(P, W, H) + `<text x="${W / 2}" y="160" text-anchor="middle" class="r4s" fill="${P.mute}" letter-spacing="6">A YEAR IN THE GARDEN</text><text x="${W / 2}" y="250" text-anchor="middle" class="r4t" font-size="100" fill="${P.ink}">${y}</text>` + artImg('butterfly', 960, 120, 76), tb = 0, tp = 0, tcd = 0;
   for (let m = 0; m < 12; m++) { const L = Array.from({ length: daysIn(y, m) }, (_, i) => dayInfo(iso(new Date(y, m, i + 1)))), x = x0 + (m % 3) * (tw + 20), yy = y0 + Math.floor(m / 3) * (th + 16), tc = topCard(L), bks = L.flatMap(I => I.done), pg = L.reduce((a, I) => a + I.pages, 0), syn = L.find(I => I.syn);
@@ -253,18 +308,20 @@ function yearArt(y, P) { const W = 1200, H = 1500, r = rng('y' + y), tw = 320, t
     s += '</g>' }
   s += `<text x="${W / 2}" y="${H - 108}" text-anchor="middle" class="r4b" font-size="24" fill="${P.ink}">${tb} ${tb === 1 ? 'book' : 'books'}  ·  ${tp.toLocaleString()} pages  ·  ${tcd} cards drawn</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Collage for ${y}">${fontStyle()}${s}${foot(P, W, H)}</svg>` }
-const saveRow = k => `<div class="chips r4pal" role="group" aria-label="Colours"><button class="chip" data-r4="pal" data-v="day" aria-pressed="${pal === 'day'}">Cream paper</button><button class="chip" data-r4="pal" data-v="dusk" aria-pressed="${pal === 'dusk'}">Purple-martin dusk</button></div><div class="r4acts"><button class="btn p" data-r4="png" data-v="${k}">Save picture</button><button class="btn" data-r4="print" data-v="${k}">Print</button></div><p class="note" id="r4sm" role="status">${k === 'birth' ? 'Saves a large picture, sharp enough for a 5 by 7 print.' : 'Saves a large picture, sharp enough for an 8 by 10 print.'}</p>`;
+const saveRow = k => `<div class="chips r4pal" role="group" aria-label="Colours"><button class="chip" data-r4="pal" data-v="day" aria-pressed="${pal === 'day'}">Cream paper</button><button class="chip" data-r4="pal" data-v="dusk" aria-pressed="${pal === 'dusk'}">Purple-martin dusk</button><button class="chip" data-r4="pal" data-v="cloud" aria-pressed="${pal === 'cloud'}">Cloud mural</button></div><div class="r4acts"><button class="btn p" data-r4="png" data-v="${k}">Save picture</button><button class="btn" data-r4="print" data-v="${k}">Print</button>${k === 'art' ? `<button class="btn" data-r4="hang">Hang on the gallery wall</button>` : ''}</div><p class="note" id="r4sm" role="status">${k === 'birth' ? 'Saves a large picture, sharp enough for a 5 by 7 print.' : 'Saves a large picture, sharp enough for an 8 by 10 print.'}</p>`;
 function artSVG(k) { const P = PAL[pal]; if (k === 'birth') { const mine = myMonth(); return birthCard(bm != null ? bm : mine != null ? mine : new Date().getMonth(), P) }
-  return mode === 'day' ? dayArt(aDay, P) : mode === 'month' ? monthArt(aYr, aMon, P) : yearArt(aYr, P) }
-V.art = () => { const T = G.todayISO(), now = new Date(); if (!aDay) aDay = T; if (aMon == null) aMon = now.getMonth(); if (aYr == null) aYr = now.getFullYear();
+  return mode === 'day' ? dayArt(aDay, P) : mode === 'week' ? weekArt(aWk, P) : mode === 'uni' ? uniArt(uSeed, P) : mode === 'month' ? monthArt(aYr, aMon, P) : yearArt(aYr, P) }
+V.art = () => { const T = G.todayISO(), now = new Date(); if (!aDay) aDay = T; if (!aWk) aWk = weekOf(T); if (aMon == null) aMon = now.getMonth(); if (aYr == null) aYr = now.getFullYear();
   const syn = (night().syn || {})[aDay] || '', yrs = []; for (let y = Math.max(2027, now.getFullYear()); y >= 2026; y--) yrs.push(y);
-  const ctl = mode === 'day' ? `<label class="r4f">Day<input class="in" type="date" id="r4day" value="${aDay}" max="${T}"></label><label class="r4f">Synchronicities and little signs<textarea class="in" id="r4syn" rows="3" placeholder="The word from the book showed up on a sign…">${esc(syn)}</textarea></label><p class="note">One per line. They’re saved to this day and show on the print and in the month and year collages.</p>`
-    : `<div class="row r4f">${mode === 'month' ? `<select class="in" id="r4mon" aria-label="Month">${MON.map((x, i) => `<option value="${i}"${i === aMon ? ' selected' : ''}>${x}</option>`).join('')}</select>` : ''}<select class="in" id="r4yr" aria-label="Year">${yrs.map(y => `<option${y === aYr ? ' selected' : ''}>${y}</option>`).join('')}</select></div><p class="note">${mode === 'month' ? 'Each day shows its oracle card or the moon, a bar for pages, a bloom for every book finished, and a star for a synchronicity.' : 'Each month shows its most drawn card and a bloom for every book finished.'}</p>`;
-  return `<div class="r4two"><div><div class="chips r4mode" role="group" aria-label="Kind of art">${[['day', 'Day print'], ['month', 'Month collage'], ['year', 'Year collage']].map(([k, n]) => `<button class="chip" data-r4="mode" data-v="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}</div><section class="panel">${ctl}</section>${saveRow('art')}</div><div class="r4poster" id="r4art">${artSVG('art')}</div></div>` };
+  const ctl = mode === 'week' ? `<label class="r4f">Any day in the week<input class="in" type="date" id="r4wk" value="${aWk}" max="${T}"></label><p class="note">Seven days on one page, Sunday to Saturday. Tap a day to open its print.</p>`
+    : mode === 'uni' ? `<p class="note">Twelve of your keepsake days, picked at random, with a note on the number of themes you’ve logged. Tap a day to open its print.</p><div class="row" style="margin:10px 0 0"><button class="btn" data-r4="shuffle">Ask the universe again</button></div>`
+    : mode === 'day' ? `<label class="r4f">Day<input class="in" type="date" id="r4day" value="${aDay}" max="${T}"></label><label class="r4f">Synchronicities and little signs<textarea class="in" id="r4syn" rows="3" placeholder="The word from the book showed up on a sign…">${esc(syn)}</textarea></label><p class="note">One per line. They’re saved to this day and show on the print and in the month and year collages.</p>`
+    : `<div class="row r4f">${mode === 'month' ? `<select class="in" id="r4mon" aria-label="Month">${MON.map((x, i) => `<option value="${i}"${i === aMon ? ' selected' : ''}>${x}</option>`).join('')}</select>` : ''}<select class="in" id="r4yr" aria-label="Year">${yrs.map(y => `<option${y === aYr ? ' selected' : ''}>${y}</option>`).join('')}</select></div><p class="note">${mode === 'month' ? 'Each day shows its oracle card or the moon, a bar for pages, a bloom for every book finished, and a star for a synchronicity. Tap a day to open its print.' : 'Each month shows its most drawn card and a bloom for every book finished.'}</p>`;
+  return `<div class="r4two"><div><div class="chips r4mode" role="group" aria-label="Kind of art">${[['day', 'Day print'], ['week', 'Week collage'], ['month', 'Month collage'], ['year', 'Year collage'], ['uni', 'The universe picks']].map(([k, n]) => `<button class="chip" data-r4="mode" data-v="${k}" aria-pressed="${mode === k}">${n}</button>`).join('')}</div><section class="panel">${ctl}</section>${saveRow('art')}${wallN() ? `<p class="note"><a href="#wall">See your gallery wall (${wallN()})</a></p>` : ''}</div><div class="r4poster" id="r4art">${artSVG('art')}</div></div>` };
 async function toPNG(k) { const m = $('#r4sm'), say = t => { if (m) m.textContent = t }; say('Painting…');
   try { await Promise.all([loadFonts(), loadArt()]); embed = true; let svg; try { svg = artSVG(k) } finally { embed = false } const im = new Image(); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg); await im.decode();
     const c = document.createElement('canvas'); c.width = im.naturalWidth * 2; c.height = im.naturalHeight * 2; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
-    const bl = await new Promise(r => c.toBlob(r, 'image/png')), name = k === 'birth' ? `Birth-month-${MON[bm != null ? bm : myMonth() != null ? myMonth() : new Date().getMonth()]}.png` : mode === 'day' ? `Reading-Garden-${aDay}.png` : mode === 'month' ? `Reading-Garden-${MON[aMon]}-${aYr}.png` : `Reading-Garden-${aYr}.png`;
+    const bl = await new Promise(r => c.toBlob(r, 'image/png')), name = k === 'birth' ? `Birth-month-${MON[bm != null ? bm : myMonth() != null ? myMonth() : new Date().getMonth()]}.png` : mode === 'day' ? `Reading-Garden-${aDay}.png` : mode === 'week' ? `Reading-Garden-week-of-${aWk}.png` : mode === 'uni' ? `Reading-Garden-twelve-days.png` : mode === 'month' ? `Reading-Garden-${MON[aMon]}-${aYr}.png` : `Reading-Garden-${aYr}.png`;
     const file = typeof File === 'function' ? new File([bl], name, { type: 'image/png' }) : null;
     if (G.DL) { await G.DL.save({ filename: name, data: bl }); say('Saved.') }
     else if (file && matchMedia('(pointer:coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name.replace(/\.png$/, '').replace(/-/g, ' ') }); say('Ready. Choose “Save Image” to keep it in Photos.') }
@@ -277,19 +334,41 @@ async function printIt(k) { await Promise.all([loadFonts(), loadArt()]); let p =
 function saveSyn(v) { const s = S(); s.night = s.night || {}; const syn = { ...(s.night.syn || {}) }; v = v.slice(0, 1500); if (v.trim()) syn[aDay] = v; else delete syn[aDay]; s.night.syn = syn; G.save('meta') }
 const redrawArt = () => { const a = $('#r4art'); if (a) a.innerHTML = artSVG('art') };
 
+/* ================= 4b. Round 19: the gallery wall ================= */
+/* saved prints are kept as a few settings, not pictures, so they stay small and travel with the garden */
+const WALL = () => { const s = S(); if (!s.r16 || typeof s.r16 !== 'object') s.r16 = {}; if (!Array.isArray(s.r16.wall)) s.r16.wall = []; return s.r16.wall };
+const wallN = () => { const s = S(); return (s.r16 && Array.isArray(s.r16.wall)) ? s.r16.wall.length : 0 };
+const specNow = () => ({ id: G.uid(), k: mode, d: aDay, w: aWk, m: aMon, y: aYr, u: uSeed, p: pal, at: Date.now() });
+const okSpec = x => x && ['day', 'week', 'month', 'year', 'uni'].includes(x.k) && PAL[x.p];
+function specSVG(x) { const was = [mode, aDay, aWk, aMon, aYr, uSeed, pal]; try { mode = x.k; aDay = x.d || G.todayISO(); aWk = x.w || weekOf(aDay); aMon = +x.m || 0; aYr = +x.y || new Date().getFullYear(); uSeed = +x.u || 1; pal = x.p; return artSVG('art') } finally { [mode, aDay, aWk, aMon, aYr, uSeed, pal] = was } }
+const specName = x => x.k === 'day' ? (() => { const t = dOf(x.d); return `${MON[t.getMonth()]} ${t.getDate()}, ${t.getFullYear()}` })() : x.k === 'week' ? `The week of ${shortD(x.w || weekOf(x.d || G.todayISO()))}` : x.k === 'month' ? `${MON[+x.m]} ${x.y}` : x.k === 'uni' ? 'Twelve days from the universe' : String(x.y);
+let wallDel = '';
+V.wall = () => { const L = WALL().filter(okSpec);
+  return L.length ? `<p class="note r19-wn">Every print you hang stays up to date as your days fill in. Tap one to open it.</p><div class="r19-wall" role="list">${L.map((x, i) => `<figure class="r19-fr${i % 5 === 0 ? ' big' : ''}" role="listitem" style="--tilt:${((i * 37) % 7 - 3) * .35}deg"><button class="r19-fo" data-r4="wopen" data-x="${esc(x.id)}" aria-label="Open ${esc(specName(x))}"><span class="r19-mat">${specSVG(x)}</span></button><figcaption>${esc(specName(x))}<button class="plainb" data-r4="wdel" data-x="${esc(x.id)}">${wallDel === x.id ? 'Tap again to take it down' : 'Take down'}</button></figcaption></figure>`).join('')}</div>`
+    : `<section class="panel"><h2>Your gallery wall is empty</h2><p>Make a print under Keepsake prints, then choose “Hang on the gallery wall”. Day prints, weeks, months, years and the universe’s picks can all hang here in gold frames.</p><div class="row"><a class="btn p" href="#art">Make a print</a></div></section>` };
+
 /* ================= 5. Wiring ================= */
-G.TABS.push(['scan', 'Scan a book'], ['art', 'Keepsake prints'], ['birth', 'Birth flowers']);
-G.MOREG.splice(1, 0, ['Make something', [['scan', 'Scan a book', 'Add one with the camera'], ['art', 'Keepsake prints', 'Your days as prints and collages'], ['birth', 'Birth flowers', 'A flower and stone for every month']]]);
+G.TABS.push(['scan', 'Scan a book'], ['art', 'Keepsake prints'], ['birth', 'Birth flowers'], ['wall', 'Gallery wall']);
+G.MOREG.splice(1, 0, ['Make something', [['scan', 'Scan a book', 'Add one with the camera'], ['art', 'Keepsake prints', 'Your days as prints and collages'], ['wall', 'Gallery wall', 'Your saved prints, framed in gold'], ['birth', 'Birth flowers', 'A flower and stone for every month']]]);
 const t0 = V.tbr; if (t0) V.tbr = (...a) => t0(...a).replace(/(<button class="btn p" data-new="tbr">[^<]*<\/button>)/, '$1<a class="btn r4sb" href="#scan">Scan a book</a>');
 document.addEventListener('click', e => { const t = e.target.closest('[data-r4]'); if (!t) { if (e.target.id === 'r4ov') closeScan(); return } const a = t.dataset.r4, v = t.dataset.v;
   if (a === 'cam' || a === 'again') startCam(); else if (a === 'close') closeScan(); else if (a === 'add') addFrom(t.dataset.t);
   else if (a === 'open') { closeScan(); G.openEd(t.dataset.t, t.dataset.id) }
   else if (a === 'mode') { mode = v; G.render() } else if (a === 'pal') { pal = v; G.render() } else if (a === 'bm') { bm = +v; G.render() }
-  else if (a === 'png') toPNG(v); else if (a === 'print') printIt(v) });
+  else if (a === 'png') toPNG(v); else if (a === 'print') printIt(v)
+  else if (a === 'shuffle') { uSeed = (uSeed % 9973) + 1 + Math.floor(Math.random() * 50); redrawArt() }
+  else if (a === 'hang') { const L = WALL(); if (L.length >= 40) { G.toast('The wall holds 40 prints. Take one down to hang another.'); return } L.unshift(specNow()); G.save('meta'); G.toast('Hung on your gallery wall.'); G.render() }
+  else if (a === 'wopen') { const x = WALL().find(y => y.id === t.dataset.x); if (!x) return; mode = x.k; aDay = x.d || aDay; aWk = x.w || aWk; aMon = +x.m; aYr = +x.y; uSeed = +x.u || 1; pal = x.p; location.hash = '#art' }
+  else if (a === 'wdel') { if (wallDel !== t.dataset.x) { wallDel = t.dataset.x; G.render(); return } const L = WALL(), i = L.findIndex(y => y.id === t.dataset.x); if (i >= 0) L.splice(i, 1); wallDel = ''; G.save('meta'); G.render() } });
+/* Round 19: a day on a collage opens its own print (Abbie's note 23) */
+const openDay = el => { const d = el.dataset.r4d; if (!/^\d{4}-\d\d-\d\d$/.test(d)) return; aDay = d; mode = 'day'; G.render(); const p = $('#r4art'); if (p && p.getBoundingClientRect().top < 0) p.scrollIntoView({ block: 'start' }) };
+document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('[data-r4d]'); if (g && g.closest('#r4art')) openDay(g) });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.dataset && e.target.dataset.r4d) { e.preventDefault(); openDay(e.target) } });
 document.addEventListener('submit', e => { if (e.target.id !== 'r4isbnf') return; e.preventDefault(); const c = cleanISBN($('#r4isbn').value); if (!c) { $('#r4im').textContent = 'That doesn’t look like an ISBN. Check the digits and try again.'; return } lookUp(c) });
 document.addEventListener('change', e => { const t = e.target;
   if (t.id === 'r4photo' && t.files[0]) { fromPhoto(t.files[0]); t.value = '' }
   else if (t.id === 'r4day' && t.value) { aDay = t.value > G.todayISO() ? G.todayISO() : t.value; G.render() }
+  else if (t.id === 'r4wk' && t.value) { aWk = weekOf(t.value > G.todayISO() ? G.todayISO() : t.value); G.render() }
   else if (t.id === 'r4mon') { aMon = +t.value; redrawArt() } else if (t.id === 'r4yr') { aYr = +t.value; redrawArt() } });
 let synT = 0; document.addEventListener('input', e => { if (e.target.id !== 'r4syn') return; const v = e.target.value; clearTimeout(synT); synT = setTimeout(() => { saveSyn(v); redrawArt() }, 500) });
 document.addEventListener('focusout', e => { if (e.target.id === 'r4syn') { clearTimeout(synT); saveSyn(e.target.value); redrawArt() } });
@@ -298,6 +377,6 @@ addEventListener('hashchange', closeScan); document.addEventListener('visibility
 /* bridge for the keepsakes add-on (round6-keepsakes.js) */
 window.RG4 = { svg: async () => { await loadFonts(); if (typeof loadArt === 'function') await loadArt()
  embed = true
- try { return artSVG('art') } finally { embed = false } }, get mode() { return mode }, get day() { return aDay }, get mon() { return aMon }, get yr() { return aYr }, get pal() { return pal }, PAL, dayInfo, moments, MON }
-if (['scan', 'art', 'birth'].includes(location.hash.slice(1)) || location.hash === '#more' || location.hash === '#tbr') G.render();
+ try { return artSVG('art') } finally { embed = false } }, get mode() { return mode }, get day() { return aDay }, get wk() { return aWk }, get uDays() { return uDays(uSeed) }, get mon() { return aMon }, get yr() { return aYr }, get pal() { return pal }, PAL, dayInfo, moments, MON }
+if (['scan', 'art', 'birth', 'wall'].includes(location.hash.slice(1)) || location.hash === '#more' || location.hash === '#tbr') G.render();
 })();

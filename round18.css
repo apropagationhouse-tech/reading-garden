@@ -1,0 +1,51 @@
+/* Reading Garden, Round 18: the field-journal look for everyone.
+   Round 17 holds the tokens (--fj-*) and the look itself; this file makes it whole. */
+
+/* ---------- 1. two fonts. The garden's older font names now point at Fraunces and Inter,
+   so every page, card and sticker follows without touching each rule. ---------- */
+@font-face{font-family:Marcellus;font-weight:400;src:url(fraunces-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:400;src:url(inter-latin-400-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:500;src:url(inter-latin-500-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:600;src:url(inter-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:Barlow;font-weight:700;src:url(inter-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:600;src:url(fraunces-latin-600-normal.woff2);font-display:swap}
+@font-face{font-family:"Barlow Condensed";font-weight:400;src:url(fraunces-latin-400-normal.woff2);font-display:swap}
+
+/* ---------- 2 and 3. one palette: the record player and the martins join the field journal ---------- */
+:root[data-field][data-field][data-field]:not([data-cel]){
+ --teal:#6f9f9c; --lav:#8f92b8; --bird:#34386e; --daff:#d99b43; --gold:#a8782c; --gilt:#c49a45;
+ --iri:linear-gradient(100deg,#8fb3ad,#a3a7c9 48%,#ebc374);
+ --record:conic-gradient(from 210deg,#8fb3ad,#a3a7c9,#ebc374,#9cbdb6,#b2b5d3,#e2bd78,#8fb3ad);
+ --grooves:repeating-radial-gradient(circle,rgba(44,40,35,.10) 0 1px,transparent 1.2px 3.4px);
+ --print:var(--fj-umbra); --lift:var(--fj-umbra);
+ --frame:inset 0 0 0 5px var(--fj-cream),inset 0 0 0 6px color-mix(in srgb,#635a4e 30%,transparent);
+ --halo:0 0 0 4px color-mix(in srgb,var(--fj-amber) 30%,transparent);
+ --well:color-mix(in srgb,var(--fj-cream) 70%,#fff 30%);
+ --wood:#8a6a4a; --vleaf:var(--fj-sage); --hill1:#b7c2a2; --hill2:#d6dcc3;
+}
+/* ---------- 4. dusk: the same garden at evening, moss and martin ink rather than a flat dark mode ---------- */
+:root[data-field][data-field][data-field][data-eve]:not([data-cel]){
+ --teal:#8fbfba; --lav:#b2b5d8; --daff:#e7b062; --gilt:#d9b66a;
+ --iri:linear-gradient(100deg,#8fbfba,#b2b5d8 48%,#f0cf86);
+ --record:conic-gradient(from 210deg,#7fa9a3,#9a9ec6,#d9b56e,#86afa8,#a5a8cc,#cfa962,#7fa9a3);
+ --grooves:repeating-radial-gradient(circle,rgba(0,0,0,.18) 0 1px,transparent 1.2px 3.4px);
+ --frame:inset 0 0 0 5px var(--card),inset 0 0 0 6px color-mix(in srgb,#efe6d3 16%,transparent);
+ --well:#1c2420; --wood:#6a523c; --vleaf:#7f9a74; --hill1:#2c3a31; --hill2:#34443a;
+ color-scheme:dark;
+}
+html[data-field][data-eve]:not([data-cel]),html[data-field][data-eve]:not([data-cel]) body{background-color:#1c2420}
+
+/* ---------- headings, numbers and labels ---------- */
+:root[data-field]:not([data-cel]) :is(h1,h2,h3):not(.r15-plate *){color:var(--ink)}
+:root[data-field]:not([data-cel]) .note{color:var(--mute)}
+:root[data-field]:not([data-cel]) nav.tabs a[aria-current]{color:var(--fj-moss)}
+:root[data-field]:not([data-cel]) nav.tabs a[aria-current] .r16-cap{color:var(--fj-umber)}
+
+/* ---------- 5. the painted plates ---------- */
+.r18-pf{margin:0 auto 10px}
+.r18-pimg{display:block;width:min(420px,100%);aspect-ratio:1;object-fit:cover;border-radius:3px;
+ box-shadow:0 0 0 1px rgba(99,90,78,.28),0 0 0 6px #f7f2e7,0 0 0 7px rgba(99,90,78,.22),0 14px 26px -14px rgba(44,40,35,.45)}
+.r15-art.r18-thumb{object-position:50% 56%}
+.r15sheet:has(.r18-pimg)::before{display:none}
+.r15sheet:has(.r18-pimg) .r15-plate{padding-top:14px}
+:root[data-eve] .r15sheet:has(.r18-pimg) .r6x{color:#3b2f22}

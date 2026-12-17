@@ -1,0 +1,33 @@
+READING GARDEN, ROUND 19
+Built 2026-12-17 from Abbie's notes in the app (feedback rows 22 to 29) and her emails.
+
+WHAT'S NEW
+1. The Round 18 look comes along. The field palette, the new fonts, the Calendula plate and the seals are all in this folder.
+2. Journal now has a Templates tab next to Quote bank, Highlights and Prompts.
+3. The Creative Act reading journal. This is Abbie's template, rebuilt with her setup steps, "Choose an area of thought", the opening poem, annotations, what stood out, process questions, questions to carry forward, one small action, and a revisit after 7 days.
+   - She can choose from all 78 areas of thought (early, middle or late), pick one at random (finished ones are skipped), or pick one herself.
+   - Each finished chapter is marked done. A chapter shows as "ready to revisit" 7 days after she types her action.
+   - "Copy this journal as text" and "Copy the blank template" put the whole journal on the clipboard, so she can paste it anywhere.
+4. Search. Use the box at the top of More, "Search" in the More menu, or the button in the journal header. It searches books, seeds, journal entries, quotes, template journals, dreams, synchronicities and the reading diary. Tap a result to open it.
+5. Dream readings. On the Night page, "Read this dream with my chart" reads the dream with that night's moon, the symbols in it, and her natal Moon and Neptune. Earlier dreams can be read too. It's for reflection and fun.
+6. Gallery wall (More > Make something). Hang any keepsake art in gold frames on a wall. "Hang on the wall" is on the keepsake page.
+7. Keepsakes: the week collage, "The universe picks" (12 random keepsake days plus a number), and a cloud palette. Tap any day in the week or universe art to open that day as its own print.
+8. A journal entry's first photo now shows as a big header picture at the top of the entry.
+9. Phone sideways: the tabs move to a slim rail on the left, so the page has room. iPad sideways shows a wider gallery wall.
+
+WHAT TO UPLOAD
+Upload everything in this folder to the reading-garden repo, replacing what's there. Files that are new or changed since Round 17:
+  New:     round18.js, round18.css, round18-field.css, round18-seals.js,
+           round19.js, round19.css, ROUND-19-NOTES.txt,
+           plates/calendula-ivory-princess.webp (keep it in the plates folder),
+           fraunces-latin-400-normal.woff2, fraunces-latin-400-italic.woff2,
+           fraunces-latin-600-normal.woff2, inter-latin-400-normal.woff2,
+           inter-latin-500-normal.woff2, inter-latin-600-normal.woff2
+  Changed: index.html, sw.js, manifest.webmanifest, round4.js,
+           round6-keepsakes.js, round15.js
+
+Upload this folder instead of the Round 18 zip, not alongside it. Round 19 already has everything from Round 18, with fixes on top.
+
+No database step is needed. Round 19 has no SQL, and everything new is saved in the app's own data.
+
+After uploading, open the app once while online. The new cache name is garden-r19-20261217. If an old version still shows, close the app fully and open it again.

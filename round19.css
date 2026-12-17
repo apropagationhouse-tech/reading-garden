@@ -1,0 +1,86 @@
+/* Reading Garden, Round 19 */
+
+/* ---------- gallery wall ---------- */
+.r19-wn{margin:0 0 14px}
+.r19-wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px;padding:22px 14px 10px;border-radius:18px;background:radial-gradient(120% 80% at 50% 0,rgba(255,250,238,.9),rgba(236,226,206,.55)),var(--card);border:1px solid var(--line)}
+.r19-fr{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px;transform:rotate(var(--tilt,0deg))}
+.r19-fr.big{grid-column:span 2}
+.r19-fo{all:unset;cursor:pointer;display:block;width:100%;padding:9px;border-radius:4px;box-sizing:border-box;
+ background:linear-gradient(135deg,#b8892f 0%,#f1d48a 22%,#a8792a 45%,#e9c877 68%,#9c6f24 100%);
+ box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 0 0 1px rgba(90,60,20,.45),0 10px 22px -10px rgba(60,40,10,.55)}
+.r19-fo:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.r19-mat{display:block;padding:10px;background:#fbf7ee;box-shadow:inset 0 0 0 1px rgba(120,90,40,.25),inset 0 2px 6px rgba(80,60,20,.18)}
+.r19-mat svg{display:block;width:100%;height:auto}
+.r19-fr figcaption{font-size:13px;text-align:center;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:2px;transform:rotate(calc(var(--tilt,0deg) * -1))}
+.r19-fr figcaption .plainb{font-size:12px;color:var(--mute);text-decoration:underline;padding:4px 6px;min-height:28px}
+@media(max-width:420px){.r19-wall{grid-template-columns:1fr 1fr;gap:18px 12px;padding:16px 10px}.r19-fo{padding:6px}.r19-mat{padding:6px}}
+
+/* ---------- tap a day on a collage ---------- */
+#r4art .r4tap{cursor:pointer}
+#r4art .r4tap:hover{opacity:.86}
+#r4art .r4tap:focus-visible{outline:3px solid var(--gold,#b8892f);outline-offset:2px}
+
+/* ---------- journal: photo headers ---------- */
+article.panel:has(> .r19-hero){display:flex;flex-direction:column;padding-top:0;overflow:hidden}
+article.panel > .r19-hero{order:-1;margin:0 -16px 12px;display:block}
+article.panel:has(> .r19-hero) > .note{margin-top:2px}
+.r19-hero .r6f{display:block;width:100%;padding:0;border:0;border-radius:0;aspect-ratio:16/9;max-height:none;background:var(--blush)}
+.r19-hero .r6f img{width:100%;height:100%;object-fit:cover;display:block;border-radius:0}
+
+/* ---------- Creative Act panel ---------- */
+.r19-ca{margin:14px 0 6px;padding:14px;border-radius:14px;background:var(--blush);border:1px solid var(--line)}
+.r19-ca h3{margin:0 0 8px}
+.r19-ca h3 small{font-weight:400}
+.r19-ca .chips{display:flex;flex-wrap:wrap;gap:6px}
+.r19-ca .chip small{opacity:.7;font-size:11px}
+.r19-carow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.r19-carow select{flex:1 1 220px;width:auto;min-width:0}
+.r19-pick{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.r19-pick p{margin:0}
+.r19-rv{margin:10px 0 0}
+.r19-due{margin-top:10px}.r19-due .note{margin:0 0 4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- search ---------- */
+.r19-sb{position:sticky;top:0;z-index:3;padding:6px 0 10px;background:var(--bg)}
+.r19-sb input{font-size:17px;padding:12px 14px}
+.r19-fg h2{font-size:18px}
+.r19-fg ul{list-style:none;margin:0;padding:0}
+.r19-fg li+li{border-top:1px solid var(--line)}
+.r19-hit{display:flex;flex-direction:column;gap:2px;width:100%;text-align:left;padding:10px 2px;min-height:44px}
+.r19-hit .note{font-size:13px}
+.r19-fs{font-size:14px;color:var(--ink);opacity:.85}
+.r19-fs mark,.r19-hit mark{background:color-mix(in srgb,var(--gold,#e0b84f) 45%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.r19-sbtn{display:inline-flex;align-items:center;gap:6px}.r19-sbtn svg{width:16px;height:16px}
+.r19-msb{display:flex;gap:8px;margin:0 0 14px}.r19-msb input{flex:1}
+
+/* ---------- dream readings ---------- */
+.r19-drb{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 0}
+.r19-dr{margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+.r19-dr h3{margin:0 0 6px}
+.r19-dr p{margin:6px 0}
+.r19-dr ul{margin:4px 0 8px;padding-left:20px}
+
+/* ---------- sideways: phones held landscape ---------- */
+@media (orientation:landscape) and (max-height:520px){
+ #sub{display:none}
+ .hd h1{font-size:26px}
+ .bench{max-height:150px}
+ .shelf{max-height:150px}
+ main{padding-top:10px}
+ body{padding-bottom:0 !important;padding-left:calc(92px + env(safe-area-inset-left)) !important}
+ .shellx nav.tabs{position:fixed !important;inset:0 auto 0 0 !important;width:calc(92px + env(safe-area-inset-left));height:100dvh;margin:0;padding:0 0 0 env(safe-area-inset-left);border:0;border-right:1px solid var(--line);border-top:0;display:flex;align-items:center;z-index:20;background:var(--bg);transform:none !important}
+ .shellx nav.tabs #tabs{flex-direction:column;gap:4px;padding:6px 0;overflow-y:auto;max-height:100dvh;position:static}
+ .shellx nav.tabs #tabs a{width:80px;min-height:54px;font-size:12.5px;justify-content:center;flex-direction:column}
+ .shellx main>.wrap{padding-left:16px;padding-right:calc(16px + env(safe-area-inset-right))}
+ :root{--tab:0px}
+ #tmchip,.toast{bottom:12px}
+ .r12-btn{left:auto;right:calc(66px + env(safe-area-inset-right));bottom:12px}
+ .r15-fb{left:auto;right:calc(12px + env(safe-area-inset-right));bottom:12px}
+ .r19-sb{top:0}
+}
+/* iPads held sideways: use the width */
+@media (orientation:landscape) and (min-width:1000px){
+ .r16-tf .r16-fs{break-inside:avoid}
+ .r19-wall{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+}
