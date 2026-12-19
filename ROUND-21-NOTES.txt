@@ -1,0 +1,90 @@
+READING GARDEN, ROUND 21: A FLOWER ON THE DESK FOR EACH BOOK
+Built 2026-12-18 on top of Round 19, from Keaton's Dec 17 idea and his Dec 18 choices:
+both sources, the desk card now, a synced copy of keepsakes, and bouquets allowed in the jar.
+(Round 20, the book club round, is still only a plan. This round doesn't touch the book club.)
+
+WHAT'S NEW
+1. Each book gets its own flower.
+   - When a seed is planted, a sheet asks "Choose this book's flower". "Not now" skips it, and
+     "Don't ask when I plant" turns the question off (it syncs).
+   - The sheet has three places to choose from:
+     a. Search the Biodiversity Heritage Library: a live search of the library's scans on
+        Wikimedia Commons. Type a name, common or Latin, or tap one of the
+        16 flower names under the box. Only public domain, CC0 and CC BY plates are shown, so
+        prints and shirts stay simple. Share-alike and non-commercial plates are left out.
+     b. On the shelf: the 41 heritage plates already in the app, including the 11 posies
+        (small mixed bouquets), which can go in the jar.
+     c. From your seed list: the 57 pet-safe varieties, drawn in ink and wash.
+   - After a plate is chosen, "Frame the bloom": drag the square onto the flower, pull its
+     corner or use the slider to size it. "Use the whole plate" skips that. A searched plate
+     also gets a name and, if known, a Latin name.
+   - The brush in the garden has a new button, "Heritage plates and the desk flower", that
+     opens the same sheet.
+   - The chosen flower is the book's flower everywhere: the garden stem, the plate window,
+     the meadow and the pressed flower. A book with no choice keeps its genre flower.
+
+2. The desk. Under the book's title in the garden there's a small desk row: the flower in its
+   glass jar, a tiny easel, and how far the painting has come. Tap it to open the desk:
+   - The bloom stands cut, in full bloom, in a small glass jar with water and two stems.
+     The app lifts the pale paper off the plate so only the bloom stands in the jar.
+     "Show the plate as a card" leans the plate against the jar instead, for old scans that
+     don't cut out cleanly.
+   - The easel painting starts as a pencil outline. Colour washes in from the middle of the
+     bloom outward, in uneven patches, as she reads. Pages are used when the book has them;
+     an audiobook uses minutes listened against its length; otherwise it fills a little each
+     sitting. The last page brings the whole bloom in.
+   - Coming back to the desk plays a short fill from where she last saw it. Reduce motion
+     turns that off. Nothing animates in the background.
+   - "Move the square", "See the whole plate" and "Change the flower" are on the desk. The
+     plate's credit is always shown.
+
+3. Finishing a book. When a book is marked read, its bloom is pressed (flattened, its colour
+   softened and browned a little, on a cream card with paper fibres, the title, author, date
+   and the plate's credit) and the finished painting is saved.
+   - Both appear in Keepsakes (More > Make something > Keepsake prints), in a new section
+     "Pressed and painted", with Save buttons.
+   - The Pressed flowers page shows the pressed bloom in place of the drawn flower, and its
+     Share button shares the pressed card.
+   - The synced copy: when she's signed in, the pressed card, the painting and the framed
+     plate are copied into her own private folder in the journal files storage that already
+     exists (journal-files/<her id>/desk/). Another phone or iPad can show them from there.
+     It uses her existing 100 MB space, about 300 KB a book. No new SQL, nothing public.
+
+Every book that's growing now gets a desk flower, so it will be pressed when it's read.
+Books read before this round aren't pressed.
+
+CREDIT
+- Shelf plates: "After a plate from the Biodiversity Heritage Library, enhanced by rawpixel
+  (CC BY 2.0). Cut out, painted and pressed in Reading Garden." (CC BY asks for the change note.)
+- Searched plates keep their own title, artist, license and a link to their Commons page.
+
+WHAT TO UPLOAD
+Upload everything in this folder to the reading-garden repo, replacing what's there, the same
+way as Round 19. Files that are new or changed since Round 19:
+  New:     round21-desk.js, round21-desk.css, ROUND-21-NOTES.txt
+  Changed: index.html (one stylesheet and one script added at the end),
+           sw.js (new cache name and the two new files),
+           round15.js (one line: plates whose names start "c:" are read like heritage plates)
+
+WHAT I COULDN'T CHECK HERE
+- I had no browser in this build, so there are no screenshots this round and the screens
+  haven't been seen yet. The code passes syntax checks, and the cutting, painting and
+  pressing steps were run on a test plate outside the app.
+- My build machine can't reach Wikimedia Commons or Flickr, so the live search and loading a
+  plate's pixels (CORS) are untested. If a plate's pixels can't be read on a phone, the desk
+  still shows it, with a simpler wash on the easel, and that book's flower can't be pressed;
+  Keepsakes says so for that book.
+- The shelf is still the 41 plates. Growing it to about 150 needs Commons or Flickr access I
+  don't have here; the live search and the 16 flower names cover the rest for now.
+- Shelf thumbnails aren't kept offline. The current book's framed plate and every finished
+  pair are kept on the device, so the desk and Keepsakes work offline.
+
+HOW IT'S STORED (for later rounds)
+- book.v7: the flower, as before ('h:' shelf plates, 'c:<Commons file>' searched plates, or a
+  seed name). book.hf: a searched plate's details (image links on upload.wikimedia.org only,
+  page, license, credit, colours). book.r21: the crop square, the card choice, and done
+  (when pressed, the storage paths).
+- On the device: IndexedDB 'rg21', store 'img': 'pl:<book>' framed plate, 'pr:<book>' pressed
+  card, 'pt:<book>' painting.
+- G.r21 exposes deskOf, progOf, openPicker, openDesk and the drawing helpers. The desk lives
+  in the garden dock for now and can move into the Library room when that's built.

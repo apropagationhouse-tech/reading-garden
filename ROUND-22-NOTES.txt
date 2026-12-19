@@ -1,0 +1,46 @@
+READING GARDEN, ROUND 22: THE ENERGY GARDEN, IN THE LAB
+Built 2026-12-19 on top of Round 21, from the App Concept doc's Energy Garden tab, with all
+eight choices settled (Keaton picked the scale, words on the bed and an optional daily limit;
+Claude picked the rest at his ask, and Abbie can change any of them).
+Energy Accounting is by Maja Toudal and Dr Tony Attwood. This is a self-awareness tool, not medical care.
+
+WHERE IT IS
+- More > In the house > Energy Garden (or the address ending #energy).
+- The Library room isn't in the app yet. When it is, its aquarium opens the garden with
+  RG.r22.open().
+
+WHAT IT DOES
+- The Lab's south glass with two raised beds. What fills you is planted, what drains you is
+  harvested into the basket. The bed you see is the day's balance; harvesting thins every plant
+  evenly, and a day in the red lays straw over the soil.
+- The seed box starts with Abbie's 64 starter packets on the 1 to 10 scale. 47 of them have a
+  range (a social gathering is 2 to 8, for example). Tap a packet to plant or harvest it at its
+  starting value; press and hold to set today's value inside its range.
+- The slate says the day in words. Tap it for the account: planted, harvested, the closing
+  balance and, only if one is set, the daily limit as a thin line. Entries can be nudged within
+  their range or removed.
+- Close the day asks the book's two questions. An answer can be kept as a seed for tomorrow.
+- Use › to plan a day ahead. Planned plants are drawn in pencil and wash in when confirmed.
+- The season bed shows six weeks, one row a day, and plain counts for the last 14 days.
+- A resting day (in the red, past the daily limit, or two or more early signs): the leaves fold,
+  the glass goes grey, the lantern is lit and one small stay-in-the-room deposit is offered.
+  The first one asks once whether the other rooms should go gentler too (RG.r22.gentle()).
+- Barometer (Abbie's 8 early signs), watering can (morning and evening, 0 to 10, plus a note),
+  seed box (edit packets, ranges, kinds, ways to soften or enrich, the optional limit, the plant
+  names for each kind of energy, the name stake), almanac (how it works, backup and restore).
+- Restore takes a backup copied from Abbie's November Energy Garden page too.
+
+HOW IT'S STORED
+- S.r16.eg = {activities, days, limit, settings}, inside meta, so it syncs between her devices
+  the same way Round 19 does. No new SQL, nothing shared, nothing in Friends or the community garden.
+
+WHAT TO UPLOAD
+Everything in this folder. New since Round 21: round22-energy.js, round22-energy.css,
+ROUND-22-NOTES.txt. Changed: index.html (one stylesheet and one script at the end), sw.js (new
+cache name garden-r22-20261219 and the two new files). Round 21 is inside this zip too.
+
+WHAT I COULDN'T CHECK HERE
+- No real browser: the screens haven't been seen on a phone. The app was loaded in a test page
+  (jsdom) where the Energy Garden opened, planting, harvesting, the account, the seed box editor
+  and the season bed all worked, and Round 22 added no new errors. Press and hold, fonts,
+  colours on a real screen and syncing between devices are untested.

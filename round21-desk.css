@@ -1,0 +1,84 @@
+/* Reading Garden, Round 21: the desk flower, the easel, the picker and the pressed pair */
+
+/* ---------- the desk row in the garden's dock ---------- */
+.r21-row{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 2px;padding:6px 10px;border:1px solid color-mix(in srgb,var(--gilt,#b48d46) 35%,transparent);border-radius:16px;background:color-mix(in srgb,var(--card,#fff) 85%,#f3ead6);color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.r21-row:focus-visible{outline:2px solid var(--teal,#3c7a6e);outline-offset:2px}
+.r21-mj{position:relative;width:34px;height:52px;flex:none}
+.r21-mj .r21-glass{position:absolute;left:0;bottom:0;width:34px;height:auto}
+.r21-mj .r21-bl{position:absolute;left:50%;bottom:30px;width:40px;height:40px;object-fit:contain;transform:translateX(-50%) rotate(-4deg)}
+.r21-mj.card .r21-bl{width:24px;height:24px;bottom:6px;left:auto;right:-6px;transform:rotate(6deg);border:2px solid #fbf6ec;box-shadow:0 1px 3px rgba(0,0,0,.25);background:#fbf6ec;object-fit:cover}
+.r21-me{position:relative;width:40px;height:52px;flex:none;background:linear-gradient(#8a6a46,#8a6a46) 50% 100%/3px 14px no-repeat}
+.r21-mc{position:absolute;left:2px;top:2px;width:36px;height:36px;border:2px solid #8a6a46;border-radius:2px;background:#f7f1e3;overflow:hidden;box-shadow:0 1px 3px rgba(60,40,20,.25)}
+.r21-mc img,.r21-mc svg{display:block;width:100%;height:100%;object-fit:cover}
+.r21-rt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.r21-rt b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.r21-rt small{color:var(--mute);font-size:.86em}
+.r21-wait{display:block;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--gilt,#b48d46) 25%,transparent),transparent 70%);animation:r21pulse 1.6s ease-in-out infinite}
+@keyframes r21pulse{50%{opacity:.4}}
+@media(max-height:600px){.r21-row{margin-top:6px;padding:3px 8px}.r21-mj,.r21-me{transform:scale(.8);margin:-5px -3px}}
+
+/* ---------- the desk, opened ---------- */
+.r21sheet{max-width:560px}
+.r21-scene{position:relative;height:300px;margin:12px -18px 8px;overflow:hidden;background:linear-gradient(180deg,#efe4cf 0%,#e8dbc2 64%,#a77d55 64%,#8f6a46 100%)}
+.r21-scene::before{content:"";position:absolute;inset:0 0 36% 0;background:radial-gradient(70% 90% at 80% 0%,rgba(255,236,190,.55),transparent 70%)}
+.r21-top{position:absolute;left:0;right:0;top:64%;height:10px;background:linear-gradient(#c19a6c,#a77d55);box-shadow:0 2px 4px rgba(60,40,20,.25)}
+.r21-ez{position:absolute;left:12%;bottom:10%;width:46%;height:86%}
+.r21-legs{position:absolute;inset:auto 0 0 0;width:100%;height:100%}
+.r21-cv{position:absolute;left:10%;top:6%;width:80%;aspect-ratio:1;border:5px solid #8a6a46;border-radius:3px;background:#f7f1e3;box-shadow:0 4px 10px rgba(60,40,20,.3);overflow:hidden}
+.r21-cv canvas,.r21-cv svg,.r21-cv .r21-wait{display:block;width:100%;height:100%;border-radius:0}
+.r21-jar{position:absolute;right:13%;top:64%;width:22%;max-width:120px;transform:translateY(-100%)}
+.r21-jar .r21-glass{position:relative;display:block;width:100%;height:auto;z-index:2}
+.r21-jar .r21-bl{position:absolute;left:50%;bottom:78%;width:150%;height:auto;max-height:180px;object-fit:contain;transform:translateX(-50%) rotate(-5deg);transform-origin:50% 100%;z-index:1;filter:drop-shadow(0 3px 4px rgba(60,40,20,.2));animation:r21sway 7s ease-in-out infinite}
+.r21-jar .r21-bl.posy{width:175%}
+.r21-jar .r21-blw{aspect-ratio:1;mix-blend-mode:multiply;-webkit-mask:radial-gradient(circle,#000 55%,transparent 72%);mask:radial-gradient(circle,#000 55%,transparent 72%)}
+.r21-jar .r21-wait{position:absolute;left:50%;bottom:80%;width:110%;aspect-ratio:1;height:auto;transform:translateX(-50%)}
+.r21-jar.card .r21-glass .r21-st{opacity:.7}
+.r21-card{position:absolute;right:62%;bottom:2%;width:120%;aspect-ratio:1;transform:rotate(-7deg);background:#fbf6ec;border:5px solid #fbf6ec;box-shadow:0 3px 8px rgba(60,40,20,.3);z-index:3;overflow:hidden}
+.r21-card img,.r21-card svg{display:block;width:100%;height:100%;object-fit:contain}
+.r21-scene.done .r21-jar .r21-glass .r21-st{display:none}
+@keyframes r21sway{50%{transform:translateX(-50%) rotate(-2deg)}}
+@media(prefers-reduced-motion:reduce){.r21-jar .r21-bl,.r21-wait{animation:none}}
+:root[data-eve] .r21-scene{background:linear-gradient(180deg,#d9cbb0 0%,#cdbd9f 64%,#8a6646 64%,#73543a 100%)}
+:root[data-eve] .r21-scene::before{background:radial-gradient(60% 80% at 20% 10%,rgba(255,210,140,.45),transparent 70%)}
+.r21-nm{margin:4px 0 0;font-size:1.1em}.r21-nm i{color:var(--mute)}
+.r21-act{flex-wrap:wrap;gap:8px;margin:12px 0}
+.r21-cr2{margin-top:2px}
+
+/* ---------- the picker ---------- */
+.r21-sf .row{gap:8px;flex-wrap:nowrap}.r21-sf .in{flex:1;min-width:0}
+.r21-chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.r21-chip{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;font:inherit;font-size:.92em;cursor:pointer}
+.r21-chip[aria-pressed="true"]{background:var(--teal,#3c7a6e);border-color:var(--teal,#3c7a6e);color:#fff}
+.r21-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px;margin:8px 0 14px}
+.r21-t{display:flex;flex-direction:column;gap:4px;padding:6px;border:1px solid color-mix(in srgb,var(--ink) 12%,transparent);border-radius:12px;background:color-mix(in srgb,var(--card) 90%,#f3ead6);color:var(--ink);font:inherit;font-size:.84em;text-align:left;cursor:pointer;line-height:1.2}
+.r21-t[aria-pressed="true"]{border-color:var(--teal,#3c7a6e);box-shadow:0 0 0 2px var(--teal,#3c7a6e)}
+.r21-t img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;background:#f3ead6}
+.r21-t img.off{visibility:hidden}
+.r21-t span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.r21-t small{color:var(--mute)}
+.r21-br{margin:8px 0 0}
+
+/* ---------- the square around the bloom ---------- */
+.r21-crop{position:relative;width:100%;margin:10px auto;background:#f3ead6;border-radius:8px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.r21-crop > p{padding:40px 16px;text-align:center}
+.r21-ci{display:block;width:100%;height:100%;object-fit:fill;pointer-events:none}
+.r21-sq{position:absolute;box-sizing:border-box;border:2px solid #fff;box-shadow:0 0 0 2000px rgba(20,24,18,.45),0 0 0 1px rgba(0,0,0,.4) inset;cursor:move;touch-action:none}
+.r21-sq:focus-visible{outline:3px solid var(--teal,#3c7a6e);outline-offset:2px}
+.r21-hd{position:absolute;right:-12px;bottom:-12px;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid var(--teal,#3c7a6e);cursor:nwse-resize;touch-action:none}
+#r21cs{width:100%}
+
+/* ---------- pressing ---------- */
+.r21-fly{position:fixed;left:50%;top:40%;width:160px;height:auto;z-index:80;pointer-events:none;transform:translate(-50%,-50%);filter:sepia(.4) drop-shadow(0 6px 10px rgba(0,0,0,.25));animation:r21fly 2.1s ease-in forwards}
+@keyframes r21fly{0%{opacity:0;transform:translate(-50%,-30%) scale(1.05) rotate(-4deg)}20%{opacity:1}70%{opacity:1;transform:translate(-50%,-50%) scale(1,.55) rotate(-8deg)}100%{opacity:0;transform:translate(-50%,-50%) scale(.9,.4) rotate(-8deg)}}
+
+/* ---------- Keepsakes and Pressed flowers ---------- */
+.r21-pairs{display:grid;gap:16px;margin-top:10px}
+.r21-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r21-two img{width:100%;border-radius:6px;background:#f3ead6;box-shadow:0 2px 6px rgba(60,40,20,.18)}
+.r21-two img[src="data:,"],.r21-prc[src="data:,"]{visibility:hidden}
+.r21-pair h3{margin:8px 0 0}.r21-pair .row{gap:8px;flex-wrap:wrap}
+.prc.r21-has > svg{display:none}
+.r21-prc{display:block;width:min(100%,360px);margin:0 auto 8px;border-radius:6px;box-shadow:0 3px 10px rgba(60,40,20,.2)}
+.prc:not(.r21-has) .r21-prc{display:none}
+.r21-sd{margin:6px 0 14px}.r21-sd summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+.r21-ts > svg,.r21-ts > img,.r21-ts .r15-art,.r21-ts .rhf-th{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border-radius:8px;background:#f7f1e3}

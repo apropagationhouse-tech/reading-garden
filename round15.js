@@ -44,7 +44,7 @@ const SP = [
   ['Wild Marjoram', 'Wild marjoram', 'Origanum vulgare', 'Lamiaceae', 'berry', '#e8c6dc', '#9a4f80']];
 const LAT = { 'Viola Imperial Antique Shades': 'Viola × wittrockiana', 'Morning Glory Chocolate': 'Ipomoea nil' };
 /* Round 17: a heritage plate (its name starts "h:") reads its names and colours from round17-flowers.js */
-const HF = v => G.hf && typeof v === 'string' && v.startsWith('h:') ? G.hf.get(v) : null, HR = new Map();
+const HF = v => G.hf && typeof v === 'string' && /^[hc]:/.test(v) ? G.hf.get(v) : null, HR = new Map();  /* Round 21: 'c:' plates come from a live search */
 const spOf = v => { const h = HF(v); if (h) { if (!HR.has(v)) HR.set(v, [v, h.n, h.l, '', h.k, h.a, h.z]); return HR.get(v) } return SP.find(s => v === s[0] || String(v).startsWith(s[0] + ' ')) || SP[0] };
 const cvOf = v => { const s = spOf(v); return String(v).startsWith(s[0]) ? String(v).slice(s[0].length).replace(/\s+OG$/, '').trim() : '' };
 const latOf = v => LAT[v] || spOf(v)[2];
